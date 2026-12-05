@@ -1,0 +1,16 @@
+[project]
+name = "etf-regime-lab"
+version = "0.0.1"
+requires-python = ">=3.12,<3.13"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

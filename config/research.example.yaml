@@ -1,0 +1,66 @@
+# NON-OPERATIONAL example, not approved. Nulls must be resolved before empirical runs.
+project: etf-regime-lab
+mode: research_only
+market:
+  exchange: TWSE
+  timezone: Asia/Taipei
+  currency: TWD
+  frequency: 1d
+universe:
+  signal_instrument: '0050'
+  benchmark: '0050'
+  trade_instruments: ['0050']
+  optional_research_instruments: ['00631L', '00632R']
+data:
+  primary_provider: null
+  reference_provider: null
+  start_date: null
+  end_date: null
+  snapshot_id: null
+  terms_verified: false
+  raw_prices_for_fills: true
+features:
+  price_volume: {enabled: true, windows: null}
+  deviation: {enabled: true, windows: null}
+  volatility: {enabled: true, windows: null}
+labels:
+  family: forward_return_neutral_band
+  horizon_sessions: null
+  neutral_band: null
+validation:
+  train_dates: null
+  walk_forward_folds: null
+  purge_sessions: null
+  locked_holdout_dates: null
+  selection_metric: null
+  max_trials: null
+  random_seed: 42
+  holdout_unlocked: false
+strategy:
+  model: rule_score
+  regimes: [BULL, FLAT, BEAR]
+  thresholds: null
+  cooldown_sessions: null
+  baseline_policy: long_cash
+  # illustrative baseline; BEAR/FLAT map to cash, invalid data is handled separately
+  regime_mapping:
+    BULL: {'0050': 1.0}
+    FLAT: {cash: 1.0}
+    BEAR: {cash: 1.0}
+risk:
+  allow_margin: false
+  allow_short_selling: false
+  allow_leveraged_etfs: false
+  max_gross_exposure: 1.0
+  max_drawdown: null
+  stale_data_policy: block_new_exposure
+  existing_position_on_invalid_data: null
+execution:
+  backend: simulated_only
+  live_enabled: false
+  fill_convention: next_feasible_session_open
+  initial_capital_twd: null
+  commission_schedule: null
+  transaction_tax_schedule: null
+  slippage_bps: null
+  cash_yield: null

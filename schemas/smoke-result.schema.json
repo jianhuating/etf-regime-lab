@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_version", "input_sha256", "lock_sha256", "commit", "python_version", "rows"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "dataset_version": {"const": "synthetic-v1"},
+    "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "python_version": {"type": "string", "pattern": "^3\\.12\\.[0-9]+$"},
+    "rows": {
+      "type": "array", "minItems": 6, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["day", "close", "average", "signal", "exposure", "return", "equity"],
+        "properties": {
+          "day": {"type": "integer", "minimum": 1, "maximum": 6},
+          "close": {"type": "integer", "minimum": 1},
+          "average": {"type": ["number", "null"]},
+          "signal": {"enum": [0, 1]},
+          "exposure": {"enum": [0, 1]},
+          "return": {"type": "number"},
+          "equity": {"type": "number"}
+        }
+      }
+    }
+  }
+}

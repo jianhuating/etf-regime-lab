@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["baseline", "candidate", "bundle_sha256", "dataset_sha256", "lock_sha256", "result_sha256", "frozen_at", "checks"],
+  "properties": {
+    "baseline": {"$ref": "#/$defs/commit"},
+    "candidate": {"$ref": "#/$defs/commit"},
+    "bundle_sha256": {"$ref": "#/$defs/hash"},
+    "dataset_sha256": {"$ref": "#/$defs/hash"},
+    "lock_sha256": {"$ref": "#/$defs/hash"},
+    "result_sha256": {"$ref": "#/$defs/hash"},
+    "frozen_at": {"type": "string", "format": "date-time"},
+    "checks": {
+      "type": "object",
+      "required": ["locked_sync", "lint", "format", "pytest", "smoke"],
+      "additionalProperties": false,
+      "properties": {
+        "locked_sync": {"$ref": "#/$defs/outcome"},
+        "lint": {"$ref": "#/$defs/outcome"},
+        "format": {"$ref": "#/$defs/outcome"},
+        "pytest": {"$ref": "#/$defs/outcome"},
+        "smoke": {"$ref": "#/$defs/outcome"}
+      }
+    }
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "outcome": {"enum": ["pass", "fail", "unrun"]}
+  }
+}

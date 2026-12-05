@@ -78,11 +78,13 @@ the shared lab directory. To run only the adapter in the locked environment:
 ```sh
 fixture=../datasets/dev/m1b-adapter-v1
 .venv/bin/python -m scripts.m1b --data-class synthetic \
-  --source "$fixture/source.json" --sessions "$fixture/sessions.csv" \
-  --actions "$fixture/actions.csv" --suspensions "$fixture/suspensions.csv" \
+  --input-dir "$fixture" \
   --config config/m1b/synthetic.json --output .output/m1b-synthetic
 ```
 
+The input directory must contain `source.json`, `sessions.csv`,
+`actions.csv` and `suspensions.csv`. Alternatively, pass all four paths
+with `--source`, `--sessions`, `--actions` and `--suspensions`.
 Use a run subdirectory under `.output/`. The command leaves the saved
 provider response in place. It emits validated OHLCV under `normalized/`
 alongside the supplied sessions, actions and suspensions. The remaining

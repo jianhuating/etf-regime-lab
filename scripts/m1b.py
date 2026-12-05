@@ -220,13 +220,34 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("source", "sessions", "actions", "suspensions", "config", "output"):
+    input_files = {
+        "source": "source.json",
+        "sessions": "sessions.csv",
+        "actions": "actions.csv",
+        "suspensions": "suspensions.csv",
+    }
+    parser.add_argument(
+        "--input-dir", type=Path, help="directory with standard input filenames"
+    )
+    for name in input_files:
+        parser.add_argument(f"--{name}", type=Path)
+    for name in ("config", "output"):
         parser.add_argument(f"--{name}", required=True, type=Path)
     parser.add_argument(
         "--data-class", required=True, choices=("synthetic", "historical")
     )
+    args = parser.parse_args()
+    explicit = [name for name in input_files if getattr(args, name) is not None]
+    if args.input_dir is not None:
+        if explicit:
+            parser.error("--input-dir cannot be combined with individual input paths")
+        for name, filename in input_files.items():
+            setattr(args, name, args.input_dir / filename)
+    elif len(explicit) != len(input_files):
+        parser.error("provide --input-dir or all four individual input paths")
+
     try:
-        run(parser.parse_args())
+        run(args)
     except (
         ValueError,
         OSError,

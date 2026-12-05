@@ -34,3 +34,9 @@ baseline and verification results. Open only the assigned clone. M1A received se
 The owner approved combining the Work ledger and Antigravity verification
 approach. See ADR-007 and the owner workspace STATUS.md for the published
 baseline and final check evidence. Historical data remains gated on M1B.
+
+## Integrated M1B baseline
+
+The owner approved integrating the Work offline adapter and adding the
+Antigravity-style input-directory option. See ADR-008 and owner status
+for the published tag, verification evidence, and M1 exit decision.

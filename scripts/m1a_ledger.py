@@ -1,0 +1,140 @@
+"""Run the three long-or-cash baselines in session event order."""
+
+from collections import defaultdict, deque
+from dataclasses import dataclass, field
+from decimal import Decimal
+from fractions import Fraction
+
+ZERO = Decimal(0)
+
+
+@dataclass
+class Position:
+    cash: Decimal
+    shares: int = 0
+    mark: Decimal | None = None
+    receivables: dict = field(default_factory=lambda: defaultdict(Decimal))
+
+    def apply_actions(self, symbol, session, actions):
+        dividend = actions.get((symbol, session, "dividend"))
+        entitlement = ZERO
+        if dividend:
+            entitlement = self.shares * dividend.amount
+            self.receivables[dividend.payment] += entitlement
+        payment = self.receivables.pop(session, ZERO)
+        self.cash += payment
+
+        split = actions.get((symbol, session, "split"))
+        share_change = 0
+        if split:
+            shares = self.shares * Fraction(split.amount)
+            if shares.denominator != 1:
+                raise ValueError(
+                    f"split creates unsupported fractional shares: {symbol} {session}"
+                )
+            share_change = int(shares) - self.shares
+            self.shares = int(shares)
+            if self.mark is not None:
+                self.mark /= split.amount
+        return share_change, entitlement, payment
+
+    def trade(self, target, bar, config, strategy, symbol, session):
+        if bar is None or not bar.open_available or target == bool(self.shares):
+            return None
+        direction = 1 if target else -1
+        price = bar.open * (1 + direction * config.slippage)
+        fee = config.commission_per_fill
+        quantity = (
+            max(0, int(Fraction(self.cash - fee) // Fraction(price)))
+            if target
+            else self.shares
+        )
+        if not quantity:
+            return None
+        cash_change = -direction * price * quantity - fee
+        if self.cash + cash_change < ZERO:
+            raise ValueError(
+                f"commission exceeds available sale proceeds: {symbol} {session}"
+            )
+        self.cash += cash_change
+        self.shares += direction * quantity
+        return {
+            "strategy": strategy,
+            "date": session.isoformat(),
+            "symbol": symbol,
+            "side": "buy" if target else "sell",
+            "quantity": quantity,
+            "raw_price": bar.open,
+            "price": price,
+            "commission": fee,
+            "slippage_cost": abs(price - bar.open) * quantity,
+            "cash_change": cash_change,
+        }
+
+
+def signals(sessions, bars, actions, config):
+    window = deque(maxlen=config.sma_window)
+    basis = Fraction(1)
+    symbol = config.signal_symbol
+    for session in sessions:
+        split = actions.get((symbol, session, "split"))
+        if split:
+            basis *= Fraction(split.amount)
+        bar = bars.get((symbol, session))
+        if bar is None:
+            window.clear()
+            yield None
+            continue
+        # Normalize past closes using only splits effective by each observation.
+        # A comparison to their mean is invariant to the current basis multiplier.
+        close = Fraction(bar.close) * basis
+        window.append(close)
+        yield int(
+            len(window) == config.sma_window and close * len(window) > sum(window)
+        )
+
+
+def simulate(sessions, bars, actions, config):
+    daily, fills = [], []
+    close_signals = list(signals(sessions, bars, actions, config))
+    for strategy, symbol in (
+        ("B0", None),
+        ("B1", config.comparison_symbol),
+        ("B2", config.traded_symbol),
+    ):
+        position = Position(config.starting_cash)
+        target = strategy == "B1"
+        for session, signal in zip(sessions, close_signals):
+            bar = bars.get((symbol, session))
+            share_change, entitlement, payment = position.apply_actions(
+                symbol, session, actions
+            )
+            fill = position.trade(target, bar, config, strategy, symbol, session)
+            if fill:
+                fills.append(fill)
+            if bar:
+                position.mark = bar.close
+            if strategy == "B2":
+                # Missing signals cancel new entries and preserve any pending exit.
+                target = (
+                    target and bool(position.shares) if signal is None else bool(signal)
+                )
+            daily.append(
+                {
+                    "strategy": strategy,
+                    "date": session.isoformat(),
+                    "symbol": symbol,
+                    "close_signal": signal if strategy == "B2" else None,
+                    "target_after_close": int(target),
+                    "open_available": int(bar.open_available) if bar else 0,
+                    "mark": position.mark,
+                    "stale_mark": int(position.mark is not None and bar is None),
+                    "shares": position.shares,
+                    "split_share_change": share_change,
+                    "dividend_entitlement": entitlement,
+                    "dividend_paid": payment,
+                    "cash": position.cash,
+                    "nav": position.cash + position.shares * (position.mark or ZERO),
+                }
+            )
+    return daily, fills

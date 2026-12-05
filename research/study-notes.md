@@ -9,3 +9,19 @@
 
 ## Append per milestone / experiment
 Date, question, evidence/run IDs, observation, interpretation, contrary evidence, limitation, decision, and next hypothesis. Distinguish observations from explanations. Include unsuccessful experiments and changed assumptions.
+
+## 2026-12-05 — M1A synthetic ledger
+
+E00 synthetic evidence is recorded in the run registry and M1A acceptance
+tests. The initial case ended at TWD 1,000 cash, 800 buy-and-hold NAV, and
+620 timing NAV. Mapping timing to SYN-B halved the fill quantity in the
+frozen example and produced the same NAV path. The two TWD 1 fills lowered
+timing NAV to 618. The corporate case preserved NAV at the split and ended
+at TWD 1,300 after payment, with 200 shares and TWD 100 cash.
+
+The unavailable-open case shows why a pending target must be reconsidered
+after each close. Carrying the day-two buy through the day-three cash
+signal would create an invalid day-four entry. Prefix runs preserved
+all earlier decisions and balances. These fixtures validate event order
+and reconciliation. Historical coverage, realizable costs, rights and
+performance remain open for the full M1 gate.

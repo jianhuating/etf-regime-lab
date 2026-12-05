@@ -1,0 +1,13 @@
+{
+  "currency": "TWD",
+  "starting_cash": 1000,
+  "sma_window": 2,
+  "signal_symbol": "SYN-A",
+  "traded_symbol": "SYN-A",
+  "comparison_symbol": "SYN-A",
+  "commission_per_fill": 0,
+  "slippage": 0,
+  "bars": "corporate-bars.csv",
+  "actions": "actions.csv",
+  "sessions_end": "2026-01-07"
+}

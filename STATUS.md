@@ -5,6 +5,7 @@ Updated: 2026-12-05 | Specification v0.1
 | Milestone | State | Evidence |
 |---|---|---|
 | M0 Research-to-spec scaffold | Complete (document creation only) | README, specs, research digest, config and templates |
+| M0.5 Dual-agent development infrastructure | Baselined | Owner workspace STATUS.md records validation |
 | M1 Data and baseline foundation | Awaiting owner decision review | No implementation |
 | M2 Signal and label exploration | Not started | — |
 | M3 Regime and model validation | Not started | — |
@@ -12,11 +13,12 @@ Updated: 2026-12-05 | Specification v0.1
 | M5 Research dashboard and paper replay | Not started | — |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-Current task: present M1 decisions; do not start code until approval. Existing ETF framework integration, actual data rights and environment remain unverified. No empirical run exists. All example config choices are proposals; none represents an approved trading policy.
+Current task: verify the M0.5 setup in the assigned clone and stop. Future M1
+decisions cover existing framework reuse, data rights, baseline design and
+tests. Example config choices are proposals. No empirical run exists.
 
-Next required artifacts: M1 decision proposal, source/license verification, baseline design and test plan. After approval, data manifest, deterministic baseline run, tests and M1 gate report.
-
-Latest snapshot: initial scaffold (no Git commit assigned). Study notes: `research/study-notes.md`. Record subsequent changes here rather than relying on chat history.
+Study notes: `research/study-notes.md`. Record subsequent changes here
+rather than relying on chat history.
 
 ## M0.5 dual-agent setup
 

@@ -48,9 +48,10 @@ JSON and the frozen submission manifest.
    evaluation clones, the owner fetches each bundle with
    `git fetch /absolute/private/path/candidate.bundle HEAD` and checks out
    `FETCH_HEAD` detached. Set ETF_LAB_ROOT to the lab directory and re-run
-   the same locked checks and baseline oracle using the same fixture.
-   Keep the owner’s harness and any future private inputs outside the
-   execution boundary available to candidate code. Check provenance and
+   the same locked checks using the same fixture. Use the owner’s preserved
+   baseline rubric and oracle independently of candidate-provided checks.
+   Review the code before running it, and isolate future private inputs
+   and the owner’s harness from candidate write access. Check provenance and
    record all failures, including failed recreation. Candidate-provided
    pass claims are supporting evidence.
 4. Apply the same pass/fail gates to both. If both pass, compare reproducibility,

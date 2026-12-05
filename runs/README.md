@@ -67,3 +67,46 @@ and run `./scripts/check_m1a`. The command verifies the shared checksums,
 recreates the locked environment offline, runs Ruff, pytest and the M0.5
 smoke check, and writes all five M1A cases. It repeats the initial case at
 the same output path and compares the manifest and data artifacts.
+
+## M1B offline FinMind adapter
+
+Run `UV_OFFLINE=1 ./scripts/check_m1b` to verify both frozen fixtures,
+run the integrated M1A checks and the M1B oracle tests, and repeat the
+M1B command byte for byte. In evaluation clones, set `ETF_LAB_ROOT` to
+the shared lab directory. To run only the adapter in the locked environment:
+
+```sh
+fixture=../datasets/dev/m1b-adapter-v1
+.venv/bin/python -m scripts.m1b --data-class synthetic \
+  --source "$fixture/source.json" --sessions "$fixture/sessions.csv" \
+  --actions "$fixture/actions.csv" --suspensions "$fixture/suspensions.csv" \
+  --config config/m1b/synthetic.json --output .output/m1b-synthetic
+```
+
+Use a run subdirectory under `.output/`. The command leaves the saved
+provider response in place. It emits validated OHLCV under `normalized/`
+alongside the supplied sessions, actions and suspensions. The remaining
+outputs are `daily-nav.csv`, `fills.csv`, `data-quality.json` and
+`manifest.json`. The manifest records the provider and dataset, exact
+arguments, input, config, lock and output SHA-256 hashes, commit, row
+counts, and ledger reconciliation.
+
+- Use one symbol across all three roles. Provide an ordered session
+  calendar with `date` and a suspension CSV with `symbol,date`. An
+  empty suspension or actions file still requires its header. A
+  suspension retains the session, prevents fills and resets SMA
+  warm-up through the missing signal bar. A missing bar with no
+  suspension, or a bar on a documented suspension, fails validation.
+- The actions CSV uses the M1A fields and accepts optional
+  `payment_available_at` for a dividend. Supply a timezone-aware ISO 8601
+  timestamp on the payment date when supported by evidence. A timestamp
+  strictly before 09:00 Asia/Taipei permits credit before the open.
+  Otherwise the adapter credits at the payment session close.
+  Entitlement uses the pre-ex-date close shares, including when a
+  split shares the ex date. Raw bar prices are unchanged.
+- The owner can use `--data-class historical` locally with the authorized
+  saved response and an owner-supplied config and input files. The
+  execution convention is identical to the synthetic adapter run.
+  Coverage and source completeness depend on the supplied calendar,
+  action and suspension records. The shared fixture is fabricated
+  and demonstrates ledger behavior only.

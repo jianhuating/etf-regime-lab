@@ -15,14 +15,13 @@ class Position:
     mark: Decimal | None = None
     receivables: dict = field(default_factory=lambda: defaultdict(Decimal))
 
-    def apply_actions(self, symbol, session, actions):
+    def apply_actions(self, symbol, session, actions, dividends_before_open):
         dividend = actions.get((symbol, session, "dividend"))
         entitlement = ZERO
         if dividend:
             entitlement = self.shares * dividend.amount
-            self.receivables[dividend.payment] += entitlement
-        payment = self.receivables.pop(session, ZERO)
-        self.cash += payment
+            before_open = dividends_before_open or dividend.available_before_open
+            self.receivables[dividend.payment, before_open] += entitlement
 
         split = actions.get((symbol, session, "split"))
         share_change = 0
@@ -36,7 +35,12 @@ class Position:
             self.shares = int(shares)
             if self.mark is not None:
                 self.mark /= split.amount
-        return share_change, entitlement, payment
+        return share_change, entitlement
+
+    def pay_dividends(self, session, *, before_open):
+        payment = self.receivables.pop((session, before_open), ZERO)
+        self.cash += payment
+        return payment
 
     def trade(self, target, bar, config, strategy, symbol, session):
         if bar is None or not bar.open_available or target == bool(self.shares):
@@ -94,7 +98,7 @@ def signals(sessions, bars, actions, config):
         )
 
 
-def simulate(sessions, bars, actions, config):
+def simulate(sessions, bars, actions, config, *, dividends_before_open=True):
     daily, fills = [], []
     close_signals = list(signals(sessions, bars, actions, config))
     for strategy, symbol in (
@@ -106,14 +110,16 @@ def simulate(sessions, bars, actions, config):
         target = strategy == "B1"
         for session, signal in zip(sessions, close_signals):
             bar = bars.get((symbol, session))
-            share_change, entitlement, payment = position.apply_actions(
-                symbol, session, actions
+            share_change, entitlement = position.apply_actions(
+                symbol, session, actions, dividends_before_open
             )
+            payment = position.pay_dividends(session, before_open=True)
             fill = position.trade(target, bar, config, strategy, symbol, session)
             if fill:
                 fills.append(fill)
             if bar:
                 position.mark = bar.close
+            payment += position.pay_dividends(session, before_open=False)
             if strategy == "B2":
                 # Missing signals cancel new entries and preserve any pending exit.
                 target = (
@@ -140,7 +146,9 @@ def simulate(sessions, bars, actions, config):
     return daily, fills
 
 
-def reconcile(sessions, bars, actions, config, daily, fills):
+def reconcile(
+    sessions, bars, actions, config, daily, fills, *, dividends_before_open=True
+):
     """Replay cash and shares from input actions and exported fills."""
     records = {(row["strategy"], row["date"]): row for row in daily}
     pending_fills = {(fill["strategy"], fill["date"]): fill for fill in fills}
@@ -161,8 +169,9 @@ def reconcile(sessions, bars, actions, config, daily, fills):
             dividend = actions.get((symbol, session, "dividend"))
             entitlement = shares * dividend.amount if dividend else ZERO
             if dividend:
-                payments[dividend.payment] += entitlement
-            paid = payments.pop(session, ZERO)
+                before_open = dividends_before_open or dividend.available_before_open
+                payments[dividend.payment, before_open] += entitlement
+            paid = payments.pop((session, True), ZERO)
             cash += paid
 
             previous_shares = shares
@@ -207,8 +216,15 @@ def reconcile(sessions, bars, actions, config, daily, fills):
                 shares += direction * quantity
                 cash += delta
 
+            if cash < ZERO or shares < 0:
+                raise ValueError(
+                    f"ledger reconciliation found an unfunded open fill: {key}"
+                )
             if bar:
                 mark = bar.close
+            close_payment = payments.pop((session, False), ZERO)
+            cash += close_payment
+            paid += close_payment
             expected = {
                 "symbol": symbol,
                 "shares": shares,

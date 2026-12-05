@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+umask 077
+fixture="$lab/datasets/dev/m1b-adapter-v1"
+(cd "$fixture" && shasum -a 256 -c SHA256SUMS)
+./scripts/check_m1a
+
+runs=$(mktemp -d .output/m1b-check.XXXXXX)
+run_adapter() {
+    .venv/bin/python -m scripts.m1b --data-class synthetic \
+        --source "$fixture/source.json" --sessions "$fixture/sessions.csv" \
+        --actions "$fixture/actions.csv" --suspensions "$fixture/suspensions.csv" \
+        --config config/m1b/synthetic.json --output "$runs/run"
+}
+
+run_adapter
+cp -R "$runs/run" "$runs/first"
+run_adapter
+diff -r "$runs/first" "$runs/run"
+printf 'M1B checks passed. Evidence: %s\n' "$runs"

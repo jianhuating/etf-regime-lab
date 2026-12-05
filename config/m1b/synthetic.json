@@ -1,0 +1,10 @@
+{
+  "currency": "TWD",
+  "starting_cash": 1000,
+  "sma_window": 1,
+  "signal_symbol": "0050",
+  "traded_symbol": "0050",
+  "comparison_symbol": "0050",
+  "commission_per_fill": 0,
+  "slippage": 0
+}

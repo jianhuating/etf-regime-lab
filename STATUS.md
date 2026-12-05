@@ -1,12 +1,13 @@
 # Project status / handoff
 
-Updated: 2026-12-05 | Specification v0.1
+Updated: 2026-12-06 | Specification v0.1
 
 | Milestone | State | Evidence |
 |---|---|---|
 | M0 Research-to-spec scaffold | Complete (document creation only) | README, specs, research digest, config and templates |
 | M0.5 Dual-agent development infrastructure | Baselined | Owner workspace STATUS.md records validation |
 | M1A Synthetic data and baseline ledger | Implementation verified | ADR-006, acceptance tests, local run registry |
+| M1B Offline FinMind adapter | Synthetic candidate for owner freeze | `./scripts/check_m1b`, local handoff |
 | Full M1 Data and baseline foundation | Pending separate approval and evidence | Historical source rights, coverage, and baseline validation |
 | M2 Signal and label exploration | Not started | — |
 | M3 Regime and model validation | Not started | — |
@@ -14,7 +15,7 @@ Updated: 2026-12-05 | Specification v0.1
 | M5 Research dashboard and paper replay | Not started | — |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-Current gate: candidate commit, then owner freeze and independent evaluation.
+Current gate: M1B candidate commit, owner freeze and independent evaluation.
 See `decisions/ADR-006.md`, `runs/README.md`, and the clone-local
 `.output/session-summary.md`. No historical baseline run exists.
 

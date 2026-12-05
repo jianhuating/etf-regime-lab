@@ -2,10 +2,11 @@
 
 import csv
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, datetime, time
 from decimal import Decimal, InvalidOperation
 from itertools import pairwise
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 @dataclass(frozen=True)
@@ -102,6 +103,7 @@ class Action:
     effective: date
     payment: date | None
     amount: Decimal
+    available_before_open: bool = False
 
 
 def number(value, field):
@@ -147,6 +149,20 @@ def load_sessions(path, end):
     return sessions
 
 
+def parse_ohlcv(values, context):
+    opening, high, low, close, volume = (
+        number(value, field)
+        for field, value in zip(
+            ("open", "high", "low", "close", "volume"), values, strict=True
+        )
+    )
+    if not (0 < low <= min(opening, close) <= max(opening, close) <= high):
+        raise ValueError(f"invalid OHLC prices: {context}")
+    if volume < 0 or volume != volume.to_integral_value():
+        raise ValueError(f"volume must be a nonnegative integer: {context}")
+    return opening, high, low, close, volume
+
+
 def load_bars(path, calendar):
     bars = {}
     last_date = {}
@@ -160,15 +176,9 @@ def load_bars(path, calendar):
         if symbol in last_date and session <= last_date[symbol]:
             raise ValueError(f"duplicate or out-of-order bar: {symbol} {session}")
         last_date[symbol] = session
-        opening, high, low, close, volume = (
-            number(row[key], key) for key in fields[2:]
+        opening, _, _, close, _ = parse_ohlcv(
+            (row[field] for field in fields[2:]), f"{symbol} {session}"
         )
-        if not (0 < low <= min(opening, close) <= max(opening, close) <= high):
-            raise ValueError(f"invalid OHLC prices: {symbol} {session}")
-        if volume < 0 or volume != volume.to_integral_value():
-            raise ValueError(
-                f"volume must be a nonnegative integer: {symbol} {session}"
-            )
         available = row.get("open_available", "1")
         if available not in {"0", "1"}:
             raise ValueError(f"open_available must be 0 or 1: {symbol} {session}")
@@ -176,7 +186,19 @@ def load_bars(path, calendar):
     return bars
 
 
-def load_actions(path, calendar, symbols):
+def payment_before_open(timestamp, payment):
+    if not timestamp:
+        return False
+    available = datetime.fromisoformat(timestamp)
+    if available.utcoffset() is None:
+        raise ValueError("payment_available_at requires an ISO 8601 timezone offset")
+    local = available.astimezone(ZoneInfo("Asia/Taipei"))
+    if local.date() != payment:
+        raise ValueError("payment_available_at must be on the Taipei payment date")
+    return local.time() < time(9)
+
+
+def load_actions(path, calendar, symbols, *, allow_payment_availability=False):
     actions = {}
     fields = (
         "symbol",
@@ -186,7 +208,8 @@ def load_actions(path, calendar, symbols):
         "ratio",
         "cash_per_share",
     )
-    for row in rows(path, fields):
+    optional = ("payment_available_at",) if allow_payment_availability else ()
+    for row in rows(path, fields, optional):
         symbol, kind = row["symbol"], row["type"]
         effective = day(row["effective_date"])
         key = symbol, effective, kind
@@ -196,7 +219,10 @@ def load_actions(path, calendar, symbols):
             raise ValueError(
                 f"corporate action has unknown symbol or effective date: {key}"
             )
-        if kind == "split" and not row["payment_date"] and not row["cash_per_share"]:
+        availability = row.get("payment_available_at", "")
+        if kind == "split" and not any(
+            (row["payment_date"], row["cash_per_share"], availability)
+        ):
             amount = number(row["ratio"], "ratio")
             payment = None
         elif kind == "dividend" and not row["ratio"]:
@@ -212,7 +238,14 @@ def load_actions(path, calendar, symbols):
             )
         if amount <= 0:
             raise ValueError(f"corporate action amount must be positive: {key}")
-        actions[key] = Action(symbol, kind, effective, payment, amount)
+        actions[key] = Action(
+            symbol,
+            kind,
+            effective,
+            payment,
+            amount,
+            payment_before_open(availability, payment),
+        )
     return actions
 
 

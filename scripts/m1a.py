@@ -47,6 +47,26 @@ def write_json(path, payload):
         stream.write("\n")
 
 
+def write_ledger_csv(output_dir, daily, fills):
+    write_csv(output_dir / "daily-nav.csv", daily[0].keys(), daily)
+    write_csv(
+        output_dir / "fills.csv",
+        (
+            "strategy",
+            "date",
+            "symbol",
+            "side",
+            "quantity",
+            "raw_price",
+            "price",
+            "commission",
+            "slippage_cost",
+            "cash_change",
+        ),
+        fills,
+    )
+
+
 def run(config_path, input_dir, output_dir):
     output_root = (Path.cwd() / ".output").resolve()
     if not output_dir.resolve().is_relative_to(output_root):
@@ -122,23 +142,7 @@ def run(config_path, input_dir, output_dir):
         "stale_mark_count": sum(row["stale_mark"] for row in daily),
     }
     output_dir.mkdir(parents=True, exist_ok=True)
-    write_csv(output_dir / "daily-nav.csv", daily[0].keys(), daily)
-    write_csv(
-        output_dir / "fills.csv",
-        (
-            "strategy",
-            "date",
-            "symbol",
-            "side",
-            "quantity",
-            "raw_price",
-            "price",
-            "commission",
-            "slippage_cost",
-            "cash_change",
-        ),
-        fills,
-    )
+    write_ledger_csv(output_dir, daily, fills)
     write_json(output_dir / "data-quality.json", quality)
     manifest["artifact_sha256"] = {
         name: sha256(output_dir / name)

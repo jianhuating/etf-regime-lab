@@ -27,3 +27,9 @@ Owner approved the current Codex workspace with independent clones, owner
 exchange and an empty holdout. See decisions/ADR-005.md and
 specs/00-m0.5-dual-agent.md. The owner’s top-level STATUS.md records the
 baseline and verification results. Open only the assigned clone. M1A received separate authorization in the owner brief.
+
+## Integrated M1A baseline
+
+The owner approved combining the Work ledger and Antigravity verification
+approach. See ADR-007 and the owner workspace STATUS.md for the published
+baseline and final check evidence. Historical data remains gated on M1B.

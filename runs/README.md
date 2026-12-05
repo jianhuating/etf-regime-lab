@@ -59,3 +59,11 @@ repeating the original command.
 The acceptance tests also derive unavailable or missing execution
 sessions from the shared inputs. These runs establish synthetic accounting
 and timing behavior only.
+
+## Integrated verification
+
+From a writable evaluation clone, set `ETF_LAB_ROOT` to the project root
+and run `./scripts/check_m1a`. The command verifies the shared checksums,
+recreates the locked environment offline, runs Ruff, pytest and the M0.5
+smoke check, and writes all five M1A cases. It repeats the initial case at
+the same output path and compares the manifest and data artifacts.

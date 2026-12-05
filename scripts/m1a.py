@@ -13,7 +13,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from scripts.m1a_inputs import Config, load_inputs
-from scripts.m1a_ledger import simulate
+from scripts.m1a_ledger import reconcile, simulate
 
 
 def sha256(path):
@@ -55,6 +55,7 @@ def run(config_path, input_dir, output_dir):
     config = Config.parse(json.loads(config_path.read_text(encoding="utf-8")))
     sessions, bars, actions = load_inputs(input_dir, config)
     daily, fills = simulate(sessions, bars, actions, config)
+    reconcile(sessions, bars, actions, config, daily, fills)
     input_names = ["sessions.csv", config.bars]
     if config.actions:
         input_names.append(config.actions)
@@ -67,6 +68,7 @@ def run(config_path, input_dir, output_dir):
         "commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
+        "ledger_reconciliation": "passed",
         "worktree_clean": not subprocess.check_output(
             ["git", "status", "--porcelain"], text=True
         ).strip(),
@@ -82,6 +84,7 @@ def run(config_path, input_dir, output_dir):
             "cash_yield": 0,
             "whole_shares": True,
             "slippage_convention": "fraction of raw open, adverse on each side",
+            "dividend_cash_convention": "available before the payment-date open",
             "fee_convention": "flat TWD per executed fill",
             "baseline_mapping": {
                 "B0": "cash",

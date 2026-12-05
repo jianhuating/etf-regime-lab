@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 import pytest
 
-from scripts.m1a_inputs import Config, day, load_bars, load_inputs
-from scripts.m1a_ledger import simulate
+from scripts.m1a_inputs import Action, Config, day, load_bars, load_inputs
+from scripts.m1a_ledger import reconcile, simulate
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = Path(os.environ.get("ETF_LAB_ROOT", ROOT.parent))
@@ -202,3 +202,73 @@ def test_dividend_uses_prior_close_shares_and_waits_for_payment():
     assert last["dividend_entitlement"] == 100
     assert last["dividend_paid"] == last["cash"] == 0
     assert last["nav"] == 1200
+
+
+def test_b1_uses_comparison_symbol_when_returns_diverge():
+    config, (sessions, bars, actions) = setup_case("alternate")
+    last_traded = config.traded_symbol, sessions[-1]
+    bars[last_traded] = replace(bars[last_traded], close=Decimal(25))
+    daily, fills = simulate(sessions, bars, actions, config)
+    assert strategy_rows(fills, "B1")[0]["symbol"] == config.comparison_symbol
+    assert [row["nav"] for row in strategy_rows(daily, "B1")] == [1000, 1200, 900, 800]
+
+
+def test_missing_signal_requires_two_new_consecutive_closes():
+    config, (sessions, bars, actions) = setup_case("alternate")
+    sessions.append(day("2026-01-09"))
+    symbol = config.signal_symbol
+    del bars[symbol, sessions[2]]
+    bars[symbol, sessions[3]] = replace(bars[symbol, sessions[3]], close=Decimal(14))
+    bars[symbol, sessions[4]] = replace(bars[symbol, sessions[3]], close=Decimal(15))
+    daily, _ = simulate(sessions, bars, actions, config)
+    assert [row["close_signal"] for row in strategy_rows(daily, "B2")] == [
+        0,
+        1,
+        None,
+        0,
+        1,
+    ]
+
+
+def test_dividend_cash_is_available_for_payment_date_open():
+    config, (sessions, bars, actions) = setup_case("initial")
+    payment = day("2026-01-09")
+    sessions.append(payment)
+    symbol = config.traded_symbol
+    fourth = sessions[3]
+    bars[symbol, fourth] = replace(bars[symbol, fourth], close=Decimal(10))
+    bars[symbol, payment] = replace(bars[symbol, fourth], close=Decimal(11))
+    actions[symbol, fourth, "dividend"] = Action(
+        symbol, "dividend", fourth, payment, Decimal(1)
+    )
+    daily, fills = simulate(sessions, bars, actions, config)
+    reconcile(sessions, bars, actions, config, daily, fills)
+    assert strategy_rows(daily, "B2")[-1]["dividend_paid"] == 76
+    assert strategy_rows(fills, "B2")[-1]["quantity"] == 87
+
+
+def test_runtime_reconciliation_rejects_tampered_artifacts():
+    config, (sessions, bars, actions) = setup_case("corporate")
+    daily, fills = simulate(sessions, bars, actions, config)
+    reconcile(sessions, bars, actions, config, daily, fills)
+    with pytest.raises(ValueError, match="invalid fill costs"):
+        reconcile(
+            sessions,
+            bars,
+            actions,
+            config,
+            daily,
+            [
+                {**fills[0], "cash_change": 0},
+            ],
+        )
+    daily[-1]["nav"] += 1
+    with pytest.raises(ValueError, match="ledger reconciliation failed"):
+        reconcile(sessions, bars, actions, config, daily, fills)
+
+
+def test_unavailable_open_config_runs_without_a_timing_fill():
+    config, inputs = setup_case("unavailable-open")
+    daily, fills = simulate(*inputs, config)
+    assert [row["nav"] for row in strategy_rows(daily, "B2")] == [1000] * 4
+    assert strategy_rows(fills, "B2") == []

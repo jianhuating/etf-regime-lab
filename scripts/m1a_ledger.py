@@ -138,3 +138,94 @@ def simulate(sessions, bars, actions, config):
                 }
             )
     return daily, fills
+
+
+def reconcile(sessions, bars, actions, config, daily, fills):
+    """Replay cash and shares from input actions and exported fills."""
+    records = {(row["strategy"], row["date"]): row for row in daily}
+    pending_fills = {(fill["strategy"], fill["date"]): fill for fill in fills}
+    if len(records) != len(daily) or len(pending_fills) != len(fills):
+        raise ValueError("ledger reconciliation found duplicate records or fills")
+
+    for strategy, symbol in (
+        ("B0", None),
+        ("B1", config.comparison_symbol),
+        ("B2", config.traded_symbol),
+    ):
+        cash, shares, mark = config.starting_cash, 0, None
+        payments = defaultdict(Decimal)
+        for session in sessions:
+            key = strategy, session.isoformat()
+            row = records.pop(key, None)
+            bar = bars.get((symbol, session))
+            dividend = actions.get((symbol, session, "dividend"))
+            entitlement = shares * dividend.amount if dividend else ZERO
+            if dividend:
+                payments[dividend.payment] += entitlement
+            paid = payments.pop(session, ZERO)
+            cash += paid
+
+            previous_shares = shares
+            split = actions.get((symbol, session, "split"))
+            if split:
+                exact_shares = shares * Fraction(split.amount)
+                if exact_shares.denominator != 1:
+                    raise ValueError(
+                        f"ledger reconciliation found fractional shares: {key}"
+                    )
+                shares = int(exact_shares)
+                if mark is not None:
+                    mark /= split.amount
+            share_change = shares - previous_shares
+
+            fill = pending_fills.pop(key, None)
+            if fill:
+                if (
+                    bar is None
+                    or not bar.open_available
+                    or fill["symbol"] != symbol
+                    or fill["side"] not in ("buy", "sell")
+                    or type(fill["quantity"]) is not int
+                    or fill["quantity"] <= 0
+                    or fill["raw_price"] != bar.open
+                ):
+                    raise ValueError(f"ledger reconciliation found invalid fill: {key}")
+                direction = 1 if fill["side"] == "buy" else -1
+                quantity = fill["quantity"]
+                price = bar.open * (1 + direction * config.slippage)
+                fee = config.commission_per_fill
+                delta = -direction * quantity * price - fee
+                if (
+                    fill["price"] != price
+                    or fill["commission"] != fee
+                    or fill["slippage_cost"] != abs(price - bar.open) * quantity
+                    or fill["cash_change"] != delta
+                ):
+                    raise ValueError(
+                        f"ledger reconciliation found invalid fill costs: {key}"
+                    )
+                shares += direction * quantity
+                cash += delta
+
+            if bar:
+                mark = bar.close
+            expected = {
+                "symbol": symbol,
+                "shares": shares,
+                "cash": cash,
+                "mark": mark,
+                "split_share_change": share_change,
+                "dividend_entitlement": entitlement,
+                "dividend_paid": paid,
+                "nav": cash + shares * (mark or ZERO),
+            }
+            if (
+                cash < ZERO
+                or shares < 0
+                or row is None
+                or any(row[field] != value for field, value in expected.items())
+            ):
+                raise ValueError(f"ledger reconciliation failed: {key}")
+
+    if records or pending_fills:
+        raise ValueError("ledger reconciliation found records outside the run")

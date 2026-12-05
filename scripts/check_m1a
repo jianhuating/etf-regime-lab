@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+fixture="$lab/datasets/dev/m1a-v1"
+(cd "$fixture" && shasum -a 256 -c SHA256SUMS)
+./scripts/check
+
+mkdir -p .output
+runs=$(mktemp -d .output/m1a-check.XXXXXX)
+for case in initial alternate cost corporate unavailable-open; do
+    .venv/bin/python -m scripts.m1a --input-dir "$fixture" \
+        --config "config/m1a/$case.json" --output "$runs/$case"
+done
+
+# Repeat to the same path so provenance contains the identical command.
+cp -R "$runs/initial" "$runs/initial-first"
+.venv/bin/python -m scripts.m1a --input-dir "$fixture" \
+    --config config/m1a/initial.json --output "$runs/initial"
+diff -r "$runs/initial-first" "$runs/initial"
+printf 'M1A checks passed. Evidence: %s\n' "$runs"

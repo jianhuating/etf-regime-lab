@@ -1,7 +1,7 @@
 """Validate the M1A synthetic daily data contract."""
 
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from itertools import pairwise
@@ -21,6 +21,7 @@ class Config:
     bars: str
     actions: str | None
     sessions_end: date | None
+    unavailable_execution_dates: tuple[date, ...] = ()
 
     @classmethod
     def parse(cls, values):
@@ -34,7 +35,7 @@ class Config:
             "commission_per_fill",
             "slippage",
         }
-        optional = {"bars", "actions", "sessions_end"}
+        optional = {"bars", "actions", "sessions_end", "unavailable_execution_dates"}
         if not isinstance(values, dict) or not required <= values.keys() <= (
             required | optional
         ):
@@ -66,6 +67,11 @@ class Config:
                     "bars and actions must name CSV files in the input directory"
                 )
         end = values.get("sessions_end")
+        unavailable = values.get("unavailable_execution_dates", [])
+        if not isinstance(unavailable, list) or not all(
+            isinstance(value, str) for value in unavailable
+        ):
+            raise ValueError("unavailable_execution_dates must be a list of dates")
         return cls(
             values["currency"],
             values["signal_symbol"],
@@ -78,6 +84,7 @@ class Config:
             bars,
             actions,
             day(end) if end is not None else None,
+            tuple(day(value) for value in unavailable),
         )
 
 
@@ -213,6 +220,12 @@ def load_inputs(directory, config):
     sessions = load_sessions(directory / "sessions.csv", config.sessions_end)
     calendar = set(sessions)
     bars = load_bars(directory / config.bars, calendar)
+    for session in config.unavailable_execution_dates:
+        if session not in calendar:
+            raise ValueError(f"unavailable execution date outside calendar: {session}")
+        key = config.traded_symbol, session
+        if key in bars:
+            bars[key] = replace(bars[key], open_available=False)
     symbols = {symbol for symbol, _ in bars}
     for symbol in (
         config.signal_symbol,

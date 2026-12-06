@@ -112,3 +112,48 @@ counts, and ledger reconciliation.
   Coverage and source completeness depend on the supplied calendar,
   action and suspension records. The shared fixture is fabricated
   and demonstrates ledger behavior only.
+
+## M2 因果特徵與事件診斷
+
+從 clone 根目錄執行 `UV_OFFLINE=1 ./scripts/check_m2`。驗收先核對
+M2 fixture 雜湊，執行 M1B 與其內含的 M1A、M0.5 驗收及 M2 測試，
+再比較兩次指令相同的 M2 輸出。單獨執行診斷的方式如下。
+
+```sh
+.venv/bin/python -m scripts.m2 --data-class synthetic \
+  --input-dir ../datasets/dev/m2-v2 --config config/m2/synthetic.json \
+  --output .output/m2-synthetic
+```
+
+輸入使用既有日頻 `sessions.csv`、`bars.csv` 與 `actions.csv`。
+以版本化設定指定 ETF、視窗及門檻。輸出包含 `features.csv`、
+`labels.csv`、`candidates.csv`、`metrics.csv`、`matches.csv`、
+`data-quality.json` 與 `manifest.json`。Owner 可在凍結後用自行
+準備的同格式資料及 `--data-class historical` 做本機涵蓋率診斷。
+
+### 時間與配對語義
+
+- `feature_available_at` 是完整 OHLCV 可用的交易日。可用階段為收盤；
+  fixture 沒有實際發布時間。以各觀測當天已生效的累積拆分比例將原始
+  收盤、最低價換算到共同起始基準。成交量使用原始單位。缺列視為
+  無有效收盤，重置相鄰視窗與 regime 確認狀態。
+- E01 比較量縮、量縮加上最低價嚴格高於前五日最低價，以及只調整量縮
+  門檻的敏感度。E02 以 E01 組合為比較基準，再加入正 SMA 偏離，
+  敏感度只換用 SMA20。E03 比較原始位移與波動標準化位移。母體變異數
+  使用截至 t−1 的十個單日報酬，變異數為零時標準化欄位留空。
+  E03 敏感度只把原始位移門檻從 2% 改為 3%。
+- 候選用當日因果分數。E01、E02 只產生正方向。正分數依序對應
+  `FLAT->BULL`、`up`、`trough`；負分數對應
+  `FLAT->BEAR`、`down`、`peak`。其餘 regime 方向仍獨立報告。
+  `candidates.csv` 也保留各規則未觸發與暖機不足的日期。
+- Regime 初始化只在第一段確認完成後回填已知非事件。待確認切換在
+  另一有效狀態出現後若確定未成立，其日期成為已知非事件。跨缺口或
+  尾端未確認的切換維持未知。`label_available_through` 記錄每筆
+  已知標籤最早所需的交易日；`confirmed_at` 只用於已確認事件。
+- 每項消融使用該事件標籤已知且該項所有變體特徵皆可用的共同日期。
+  真事件與候選都必須落在這些日期。涵蓋率是共同評估日數除以該事件
+  類型的已知標籤日數。配對在同 ETF、類型、方向內依指定容許距離
+  一對一完成，日期差使用未刪節的交易日索引。沒有分母的欄位在 CSV
+  留空，鄰欄提供原因。配對輸出同時列相對事件日與確認日的有號延遲。
+- 此命令執行事件工程診斷。三類事件與各消融獨立報告。合成輸出
+  可驗證實作，歷史樣本量與交易成效需由後續資料與驗證確認。

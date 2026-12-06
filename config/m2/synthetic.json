@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "symbols": ["SYN-REGIME", "SYN-TURN", "SYN-GAP"],
+  "regime_window": 20,
+  "regime_threshold": "0.02",
+  "regime_confirmation": 3,
+  "reversal_window": 10,
+  "reversal_threshold": "0.02",
+  "pivot_window": 3,
+  "matching_tolerance": 3,
+  "volume_window": 5,
+  "volume_threshold": "0.8",
+  "volume_sensitivity": "0.9",
+  "ma_window": 10,
+  "ma_sensitivity": 20,
+  "displacement_window": 5,
+  "volatility_window": 10,
+  "displacement_threshold": "0.02",
+  "displacement_sensitivity": "0.03",
+  "standardized_threshold": "1"
+}

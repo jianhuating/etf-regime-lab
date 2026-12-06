@@ -10,12 +10,12 @@ Updated: 2026-12-07 | Specification v0.1
 | M1B Offline FinMind adapter | Integrated | ADR-008, `m1b-baseline` |
 | Full M1 Data and baseline foundation | Closed | Owner workspace status and frozen M1 baselines |
 | M2 Signal and label exploration | Closed | ADR-010, `m2-baseline` |
-| M3 Regime and model validation | M3A and M3B integrated | ADR-011, ADR-012 |
+| M3 Regime and model validation | Closed · Owner accepted | ADR-011, ADR-012, `m3b-baseline` |
 | M4 Tradable backtest and robustness | Not started | — |
 | M5 Research dashboard and paper replay | Not started | — |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-目前關卡為 Owner 驗收 M3B 整合基準。E06 歷史開發診斷支持保留固定規則。
+Owner 已核准 M3 結案。M4 範圍待審查。E06 歷史開發診斷支持保留固定規則。
 詳細證據見 Owner workspace 的 STATUS.md 與 benchmark 封存。
 
 Study notes: `research/study-notes.md`. Record subsequent changes here
@@ -54,3 +54,11 @@ ADR-011 記錄已核准的 oracle、自我檢查與逐次震盪明細。
 
 ADR-012 記錄 E06 已核准的整合定義與保留固定規則的結果。
 執行 `./scripts/check_m3b` 可離線重跑共用合成驗收。
+
+## M3 結案 · 2026-12-07（台北）
+
+Owner 接受 `m3b-baseline`（`66d89ac22183e95dca7a98d6cd5f82fee34d9457`）
+為 M3 結案基準。M3A 完成狀態規則與時序執行驗證，M3B 完成 E06 固定
+規則與 logistic regression 雙軌比較。整合版通過 82 項測試並重現凍結
+輸出。M4 延續固定規則作為研究基準，Alpha Decay 與 Crowding Stress
+列於 M3–M4 研究待辦。Holdout 維持空白。

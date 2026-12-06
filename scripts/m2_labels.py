@@ -48,16 +48,17 @@ def regime_labels(symbol, sessions, features, settings):
             continue
         pending.append(i)
         if len(pending) == settings.regime_confirmation:
-            first = pending[0]
-            direction = f"{active}->{state}" if active is not None else None
-            for index in pending:
-                result[index] = label(
-                    symbol,
-                    event_type,
-                    sessions[index],
-                    date,
-                    direction if index == first else None,
-                )
+            if active is not None:
+                first = pending[0]
+                direction = f"{active}->{state}"
+                for index in pending:
+                    result[index] = label(
+                        symbol,
+                        event_type,
+                        sessions[index],
+                        date,
+                        direction if index == first else None,
+                    )
             active = state
             pending.clear()
     return result

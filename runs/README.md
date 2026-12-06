@@ -146,7 +146,7 @@ M2 fixture 雜湊，執行 M1B 與其內含的 M1A、M0.5 驗收及 M2 測試，
   `FLAT->BULL`、`up`、`trough`；負分數對應
   `FLAT->BEAR`、`down`、`peak`。其餘 regime 方向仍獨立報告。
   `candidates.csv` 也保留各規則未觸發與暖機不足的日期。
-- Regime 初始化只在第一段確認完成後回填已知非事件。待確認切換在
+- Regime 首次確認的整段初始化日期維持 unknown，停牌後的重新初始化亦同。待確認切換在
   另一有效狀態出現後若確定未成立，其日期成為已知非事件。跨缺口或
   尾端未確認的切換維持未知。`label_available_through` 記錄每筆
   已知標籤最早所需的交易日；`confirmed_at` 只用於已確認事件。

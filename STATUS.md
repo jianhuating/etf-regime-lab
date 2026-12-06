@@ -40,3 +40,8 @@ baseline and final check evidence. Historical data remains gated on M1B.
 The owner approved integrating the Work offline adapter and adding the
 Antigravity-style input-directory option. See ADR-008 and owner status
 for the published tag, verification evidence, and M1 exit decision.
+
+## M2 整合
+
+Owner 已核准雙軌 M2 整合。ADR-010 記錄初始化 unknown、E03 的 t−1
+窗口及共同消融日期。整合驗收與 M2 結案狀態以 Owner workspace 的 STATUS.md 為準。

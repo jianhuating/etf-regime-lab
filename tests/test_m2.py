@@ -203,13 +203,12 @@ def test_regime_initialization_pending_confirmation_and_gap(settings):
         for value in ret
     ]
     labels = regime_labels("0050", sessions, features, settings)
-    assert labels[0]["status"] == "negative"
+    assert [row["status"] for row in labels[:3]] == ["unknown"] * 3
+    assert all(row["label_available_through"] is None for row in labels[:3])
     assert labels[3]["status"] == "negative"  # Exactly +2% remains FLAT.
     assert labels[4]["label_available_through"] == sessions[5]
     assert [labels[i]["status"] for i in (6, 7, 8)] == ["unknown"] * 3
-    assert (
-        labels[9]["status"] == "negative"
-    )  # First confirmed streak after gap initializes.
+    assert [row["status"] for row in labels[9:12]] == ["unknown"] * 3
     assert (labels[12]["direction"], labels[12]["confirmed_at"]) == (
         "BULL->BEAR",
         sessions[14],
@@ -294,3 +293,50 @@ def test_metrics_exclude_unknown_and_report_signed_delays(settings):
     no_denominator = next(row for row in metrics if row["type"] == "local_peak_trough")
     for key in ("precision", "recall", "f1", "coverage"):
         assert no_denominator[key] is None and no_denominator[f"{key}_na_reason"]
+
+
+def test_e03_preceding_returns_exclude_same_session_shock(settings):
+    sessions = [date(2026, 1, 1) + timedelta(days=i) for i in range(13)]
+    prices = [100] * 11 + [110, 110]
+    panel = [Observation(Fraction(p), Fraction(p), Fraction(100)) for p in prices]
+    rows = list(feature_rows("0050", sessions, panel, settings))
+    shock, after = rows[-2:]
+    assert shock["displacement"] == Fraction(1, 10)
+    assert shock["prior_variance"] == 0
+    assert rule_scores(shock, settings)[2] == (1, None, 1)
+    assert after["prior_variance"] == Fraction(9, 10000)
+
+
+def test_ablation_variants_share_observable_dates(settings):
+    sessions = [date(2026, 1, 1) + timedelta(days=i) for i in range(3)]
+    symbol = "0050"
+    labels = [label(symbol, "trend_reversal", session, session) for session in sessions]
+    features = [
+        {
+            "symbol": symbol,
+            "date": session,
+            "volume_ratio": Fraction(4, 5),
+            "low_above_prior_min": True,
+            "ma_deviation": Fraction(1, 10),
+            "ma_sensitivity_deviation": Fraction(1, 10) if i else None,
+            "displacement": None,
+            "prior_variance": None,
+        }
+        for i, session in enumerate(sessions)
+    ]
+    metrics, _ = evaluate(
+        sessions,
+        labels,
+        list(candidate_rows(features, settings)),
+        replace(settings, symbols=(symbol,)),
+    )
+    selected = [
+        row
+        for row in metrics
+        if (row["type"], row["direction"], row["experiment"])
+        == ("trend_reversal", "up", "E02")
+    ]
+    assert len(selected) == 3
+    assert all(
+        row["evaluated_dates"] == 2 and row["predictions"] == 2 for row in selected
+    )

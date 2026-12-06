@@ -30,3 +30,11 @@ Decide UI technology and operational cadence. Build a read-only dashboard from r
 
 ## M6 — Optional broker simulation
 New approval required, including broker/API terms, simulation access and paper observation duration/event count. Implement simulation adapter behind independent OMS and risk interface, mock failure injection, order lifecycle and position reconciliation. Gate: rejection/partial fill/duplicate callback/disconnect/restart tests, fail-closed kill switch, no production routing or credentials. Any real-money deployment is a separate project scope with explicit human review of capital, risk, eligibility, security, legality and operational readiness; never infer permission from passing a milestone.
+
+## 2026-12-06 · M2 研究範圍補充
+
+依 ADR-009，M2 候選規格須分別定義及評估 Regime Transition、Trend Reversal
+與 Local Peak/Trough。原 E01–E03、時間因果、消融、雙軌凍結與 holdout 規則
+沿用。建議用可解釋規則搭配日頻 OHLCV，進階 AI 依 M3 的 E06 選用。
+Alpha Decay 和 Crowding Stress 進入 M3–M4 待辦。M2 實作決策見
+[M2 決策審查](07-m2-decision-review.md)。

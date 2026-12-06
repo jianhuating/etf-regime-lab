@@ -25,3 +25,10 @@ signal would create an invalid day-four entry. Prefix runs preserved
 all earlier decisions and balances. These fixtures validate event order
 and reconciliation. Historical coverage, realizable costs, rights and
 performance remain open for the full M1 gate.
+
+## 2026-12-06 · M2 研究整合紀錄
+
+- M1 的 E00、凍結候選、基準與驗收結果已覆核。四個月 0050 試跑支持可重現性，樣本不足以評估策略優勢或衰減。
+- Regime Transition、Trend Reversal、Local Peak/Trough 的持續性、時間定位與確認延遲各異。用不同評估分母與事件配對規則。
+- 主要風險為未來資料洩漏、停牌使視窗不連續、類別不平衡、相鄰事件標籤重疊、短樣本、重複試驗及把 ETF 成交量誤當流動性或擁擠度。
+- 研究整合可追溯至 ADR-009、R13–R17 與 M2 決策審查。尚未執行 M2 或研究 holdout。

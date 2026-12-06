@@ -45,3 +45,8 @@ for the published tag, verification evidence, and M1 exit decision.
 
 Owner 已核准雙軌 M2 整合。ADR-010 記錄初始化 unknown、E03 的 t−1
 窗口及共同消融日期。整合驗收與 M2 結案狀態以 Owner workspace 的 STATUS.md 為準。
+
+## M3A 整合
+
+ADR-011 記錄已核准的 oracle、自我檢查與逐次震盪明細。
+發布與驗收證據見 Owner workspace 的 STATUS.md。

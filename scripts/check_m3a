@@ -12,7 +12,7 @@ run=$(mktemp -d .output/m3a-check.XXXXXX)
 run_m3a() {
     .venv/bin/python -m scripts.m3a --input-dir "$lab/datasets/dev/m2-v2" \
         --config config/m3a/synthetic.json --m2-config config/m2/synthetic.json \
-        --output "$run/run"
+        --oracle "$lab/datasets/dev/m3a-v1/oracle.json" --output "$run/run"
 }
 run_m3a
 cp -R "$run/run" "$run/first"

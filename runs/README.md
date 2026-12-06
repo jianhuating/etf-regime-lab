@@ -167,9 +167,11 @@ M3A 輸出。端到端只使用鎖定的 M2 v2 合成資料。若只需執行 M3
 ```sh
 .venv/bin/python -m scripts.m3a --input-dir ../datasets/dev/m2-v2 \
   --config config/m3a/synthetic.json --m2-config config/m2/synthetic.json \
-  --output .output/m3a-synthetic
+  --oracle ../datasets/dev/m3a-v1/oracle.json --output .output/m3a-synthetic
 ```
 
+指定 `--oracle` 時，執行前會驗證三條狀態序列、停牌履約及標籤可用性，
+並將 `oracle-check.json` 和輸入雜湊寫入執行證據。
 輸出格式列於 `schemas/m3a-artifacts.json`。逐日狀態、開盤與收盤目標、
 實際曝險及延後旗標在 `states.csv`；成交在 `fills.csv`。B0／B1／B2
 各有獨立逐日帳本與成交表。以相同日曆、資金與成本比較；B2 以設定中的
@@ -183,7 +185,8 @@ SMA(5) 作為工程對照。未另外指定手續費時採零成本，成本可�
   收盤估值並標記。當日開盤先執行已存在的目標，之後的收盤分數才可
   更新目標。
 - `transitions.csv` 只計未知切段內的有效狀態切換。切換後五個交易日
-  內回到原狀態計一次震盪，途中遇未知則停止查找。`transition-delays.csv`
+  內回到原狀態計一次震盪，途中遇未知則停止查找。每筆震盪列出回返日期
+與經過交易日數。`transition-delays.csv`
   以 E04 三狀態為基準，同 ETF、同目的狀態於五個交易日內一對一比較。
   規則晚於基準記正值，未配對仍列出。成交延遲以收盤目標生效日至
   成交開盤的交易日差計算。周轉使用總成交金額除以平均收盤 NAV；

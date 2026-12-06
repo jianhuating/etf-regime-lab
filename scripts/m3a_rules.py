@@ -101,12 +101,15 @@ def state_transitions(daily, window):
             previous = None
             continue
         if previous is not None and state != previous:
-            return_date = None
-            for later in daily[index + 1 : index + window + 1]:
+            return_date = elapsed = None
+            for elapsed_days, later in enumerate(
+                daily[index + 1 : index + window + 1], 1
+            ):
                 if later["state"] == UNKNOWN:
                     break
                 if later["state"] == previous:
                     return_date = later["date"]
+                    elapsed = elapsed_days
                     break
             transitions.append(
                 {
@@ -118,6 +121,7 @@ def state_transitions(daily, window):
                     "state": state,
                     "whipsaw": return_date is not None,
                     "return_date": return_date,
+                    "whipsaw_elapsed_sessions": elapsed,
                 }
             )
         previous = state

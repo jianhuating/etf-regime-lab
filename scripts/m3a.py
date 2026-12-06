@@ -14,6 +14,7 @@ from scripts.m1a_ledger import reconcile, simulate
 from scripts.m2_features import Settings, feature_rows, load_panel, point_in_time_panel
 from scripts.m2_labels import regime_labels, window_labels
 from scripts.m3a_folds import expanding_folds
+from scripts.m3a_oracle import verify_oracle
 from scripts.m3a_rules import (
     RULES,
     execute_policy,
@@ -28,7 +29,7 @@ FIELDS = {
     "baselines.csv": "strategy date symbol close_signal target_after_close open_available mark stale_mark shares split_share_change dividend_entitlement dividend_paid cash nav evaluated_symbol",
     "baseline-fills.csv": "strategy date symbol side quantity raw_price price commission slippage_cost cash_change",
     "comparisons.csv": "symbol strategy sessions first_close_nav final_nav exposed_sessions exposure_fraction fills gross_traded_value turnover_over_mean_nav commission slippage_cost unknown_sessions deferred_open_sessions transitions whipsaws mean_execution_delay_sessions max_execution_delay_sessions",
-    "transitions.csv": "symbol strategy date session_index previous state whipsaw return_date",
+    "transitions.csv": "symbol strategy date session_index previous state whipsaw return_date whipsaw_elapsed_sessions",
     "transition-delays.csv": "symbol strategy destination reference_date rule_date signed_delay_sessions",
     "folds.csv": "fold train_start train_end validation_start validation_end eligible_labels rejected_labels",
     "fold-evidence.csv": "fold symbol type date validation_start training_status label_status direction label_available_through",
@@ -101,11 +102,19 @@ def run(args):
         raise ValueError("output must be a run subdirectory within .output")
     if any(
         path.resolve().is_relative_to(output)
-        for path in (args.input_dir, args.config, args.m2_config)
+        for path in (args.input_dir, args.config, args.m2_config, args.oracle)
+        if path is not None
     ):
         raise ValueError("inputs must be separate from outputs")
 
     values, entry, exit_threshold = config_values(args.config)
+    oracle_result = (
+        verify_oracle(
+            args.oracle, simulation_config(values, "SYN-ORACLE"), entry, exit_threshold
+        )
+        if args.oracle is not None
+        else None
+    )
     m2_values = json.loads(
         args.m2_config.read_text(encoding="utf-8"), parse_float=Decimal
     )
@@ -178,6 +187,12 @@ def run(args):
     for name, records in outputs.items():
         write_csv(output / name, FIELDS[name], records)
     files = ("sessions.csv", "bars.csv", "actions.csv")
+    input_hashes = {name: sha256(args.input_dir / name) for name in files}
+    artifact_hashes = {name: sha256(output / name) for name in outputs}
+    if oracle_result is not None:
+        write_json(output / "oracle-check.json", oracle_result)
+        artifact_hashes["oracle-check.json"] = sha256(output / "oracle-check.json")
+        input_hashes["m3a_oracle.json"] = sha256(args.oracle)
     write_json(
         output / "manifest.json",
         {
@@ -197,10 +212,10 @@ def run(args):
             "config_sha256": sha256(args.config),
             "m2_config_sha256": sha256(args.m2_config),
             "lock_sha256": sha256(Path("uv.lock")),
-            "input_sha256": {name: sha256(args.input_dir / name) for name in files},
+            "input_sha256": input_hashes,
             "fixture_checksums_sha256": sha256(args.input_dir / "SHA256SUMS"),
             "schema_sha256": sha256(Path("schemas/m3a-artifacts.json")),
-            "artifact_sha256": {name: sha256(output / name) for name in outputs},
+            "artifact_sha256": artifact_hashes,
             "rows": {name: len(records) for name, records in outputs.items()},
             "limitations": [
                 "Fixed rules, synthetic engineering validation only.",
@@ -215,6 +230,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("input-dir", "config", "m2-config", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--oracle", type=Path)
     try:
         run(parser.parse_args())
     except (

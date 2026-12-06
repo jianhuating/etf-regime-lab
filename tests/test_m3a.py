@@ -17,6 +17,7 @@ from scripts.m2_features import Settings, feature_rows, load_panel, point_in_tim
 from scripts.m2_labels import label, regime_labels, window_labels
 from scripts.m3a import config_values, scores_for, simulation_config
 from scripts.m3a_folds import expanding_folds, training_status
+from scripts.m3a_oracle import verify_oracle
 from scripts.m3a_rules import RULES, execute_policy, next_state, state_transitions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,6 +171,7 @@ def test_whipsaw_window_and_unknown_disconnect():
     assert (
         transitions[0]["whipsaw"] and transitions[0]["return_date"] == rows[6]["date"]
     )
+    assert transitions[0]["whipsaw_elapsed_sessions"] == 5
     assert not transitions[-1]["whipsaw"]
     assert all(row["date"] != rows[-1]["date"] for row in transitions)
     assert not state_transitions(rows, 4)[0]["whipsaw"]
@@ -328,6 +330,8 @@ def test_offline_export_matches_schema():
                 str(CONFIG),
                 "--m2-config",
                 str(M2_CONFIG),
+                "--oracle",
+                str(M3_ORACLE),
                 "--output",
                 str(run),
             ],
@@ -345,6 +349,16 @@ def test_offline_export_matches_schema():
         assert manifest["rows"]["states.csv"] == 432
         assert manifest["rows"]["baselines.csv"] == 432
         assert manifest["rows"]["folds.csv"] == 3
+        oracle_result = json.loads((run / "oracle-check.json").read_text())
+        assert oracle_result == {
+            "oracle_verified": True,
+            "state_checks": 36,
+            "fill_checks": 3,
+            "nav_checks": 7,
+            "eligible_training_sessions": [2, 3],
+        }
+        assert "oracle-check.json" in manifest["artifact_sha256"]
+        assert "m3a_oracle.json" in manifest["input_sha256"]
 
 
 def test_m2_future_bars_do_not_change_earlier_eligible_training_rows():
@@ -379,3 +393,12 @@ def test_m2_future_bars_do_not_change_earlier_eligible_training_rows():
     assert first_eligible(evidence) == first_eligible(changed) == first_eligible(prefix)
     for key in ("train_start", "train_end", "validation_start", "validation_end"):
         assert original_folds[0][key] == changed_folds[0][key] == prefix_folds[0][key]
+
+
+def test_oracle_self_check_rejects_wrong_execution_result(tmp_path, oracle, setup):
+    values, entry, exit_threshold = setup
+    oracle["execution_case"]["expected_nav"][-1] = "801"
+    path = tmp_path / "incorrect-oracle.json"
+    path.write_text(json.dumps(oracle))
+    with pytest.raises(ValueError, match="oracle suspension execution mismatch"):
+        verify_oracle(path, simulation_config(values, "0050"), entry, exit_threshold)

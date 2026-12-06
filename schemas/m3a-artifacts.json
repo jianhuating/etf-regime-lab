@@ -103,7 +103,8 @@
         "previous",
         "state",
         "whipsaw",
-        "return_date"
+        "return_date",
+        "whipsaw_elapsed_sessions"
       ]
     },
     "transition-delays.csv": {
@@ -197,5 +198,16 @@
     "artifact_sha256",
     "rows",
     "limitations"
-  ]
+  ],
+  "optional_json": {
+    "oracle-check.json": {
+      "fields": [
+        "oracle_verified",
+        "state_checks",
+        "fill_checks",
+        "nav_checks",
+        "eligible_training_sessions"
+      ]
+    }
+  }
 }

@@ -1,23 +1,22 @@
 # Project status / handoff
 
-Updated: 2026-12-06 | Specification v0.1
+Updated: 2026-12-07 | Specification v0.1
 
 | Milestone | State | Evidence |
 |---|---|---|
 | M0 Research-to-spec scaffold | Complete (document creation only) | README, specs, research digest, config and templates |
 | M0.5 Dual-agent development infrastructure | Baselined | Owner workspace STATUS.md records validation |
 | M1A Synthetic data and baseline ledger | Implementation verified | ADR-006, acceptance tests, local run registry |
-| M1B Offline FinMind adapter | Synthetic candidate for owner freeze | `./scripts/check_m1b`, local handoff |
-| Full M1 Data and baseline foundation | Pending separate approval and evidence | Historical source rights, coverage, and baseline validation |
-| M2 Signal and label exploration | Not started | — |
-| M3 Regime and model validation | Not started | — |
+| M1B Offline FinMind adapter | Integrated | ADR-008, `m1b-baseline` |
+| Full M1 Data and baseline foundation | Closed | Owner workspace status and frozen M1 baselines |
+| M2 Signal and label exploration | Closed | ADR-010, `m2-baseline` |
+| M3 Regime and model validation | M3A and M3B integrated | ADR-011, ADR-012 |
 | M4 Tradable backtest and robustness | Not started | — |
 | M5 Research dashboard and paper replay | Not started | — |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-Current gate: M1B candidate commit, owner freeze and independent evaluation.
-See `decisions/ADR-006.md`, `runs/README.md`, and the clone-local
-`.output/session-summary.md`. No historical baseline run exists.
+目前關卡為 Owner 驗收 M3B 整合基準。E06 歷史開發診斷支持保留固定規則。
+詳細證據見 Owner workspace 的 STATUS.md 與 benchmark 封存。
 
 Study notes: `research/study-notes.md`. Record subsequent changes here
 rather than relying on chat history.
@@ -50,3 +49,8 @@ Owner 已核准雙軌 M2 整合。ADR-010 記錄初始化 unknown、E03 的 t−
 
 ADR-011 記錄已核准的 oracle、自我檢查與逐次震盪明細。
 發布與驗收證據見 Owner workspace 的 STATUS.md。
+
+## M3B 整合
+
+ADR-012 記錄 E06 已核准的整合定義與保留固定規則的結果。
+執行 `./scripts/check_m3b` 可離線重跑共用合成驗收。

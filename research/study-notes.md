@@ -32,3 +32,10 @@ performance remain open for the full M1 gate.
 - Regime Transition、Trend Reversal、Local Peak/Trough 的持續性、時間定位與確認延遲各異。用不同評估分母與事件配對規則。
 - 主要風險為未來資料洩漏、停牌使視窗不連續、類別不平衡、相鄰事件標籤重疊、短樣本、重複試驗及把 ETF 成交量誤當流動性或擁擠度。
 - 研究整合可追溯至 ADR-009、R13–R17 與 M2 決策審查。尚未執行 M2 或研究 holdout。
+
+## 2026-12-07 · E06 模型比較
+
+0050 單一開發樣本的四折比較支持保留固定規則。模型 balanced accuracy
+為 48.24%，規則為 46.98%；模型未達增益、信賴區間及回撤門檻。
+兩軌對齊的 1,902 筆驗證列分類一致。經濟報表口徑與整合取捨見
+ADR-012。Holdout 仍待 Owner 另行配置。

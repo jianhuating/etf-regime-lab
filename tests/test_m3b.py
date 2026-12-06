@@ -8,10 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from scripts.m1a_inputs import Bar
+from scripts.m1a_inputs import Action, Bar
+from scripts.m1a_ledger import signals
 from scripts.m2_features import Settings, feature_rows, load_panel, point_in_time_panel
 from scripts.m3a import simulation_config
-from scripts.m3b import CSV_FIELDS, decision_for, evaluate_fold
+from scripts.m3b import CSV_FIELDS, decision_for, evaluate_fold, policies
 from scripts.m3b_model import CLASSES, classify, fit, scaler, softmax
 from scripts.m3b_policy import SCENARIOS, execute, performance, scenario_config
 from scripts.m3b_validation import (
@@ -19,6 +20,7 @@ from scripts.m3b_validation import (
     fixed_class,
     forward_rows,
     paired_bootstrap,
+    percentile,
     probability_diagnostics,
     select_rows,
     training_reason,
@@ -222,6 +224,7 @@ def test_execution_counts_eligible_opens_and_replaces_pending_target():
 
 
 def test_paired_bootstrap_probability_diagnostics_and_rejection():
+    assert percentile([0, 2, 4, 6], 0.25) == 1.5
     paired = [(name, "FLAT", name) for name in CLASSES] * 10
     first = paired_bootstrap([paired])
     assert first == paired_bootstrap([paired])
@@ -271,3 +274,101 @@ def test_decision_gates_and_cost_reversal():
     decision = decision_for("historical", folds, uncertainty, economics)
     assert decision["decision"] == "retain_rule"
     assert decision["failed_gates"] == ["extra_delay_net_gain_reversal"]
+
+
+def test_shared_economic_window_and_b2_uses_warmed_sma_from_cash():
+    calendar = dates(22)
+    config = simulation_config(
+        {
+            "starting_cash": 1000,
+            "commission_per_fill": 20,
+            "slippage": "0.001",
+            "b2_sma_window": 5,
+        },
+        "0050",
+    )
+    bars = {
+        ("0050", session): Bar(Decimal(i + 10), Decimal(i + 10), True)
+        for i, session in enumerate(calendar)
+    }
+    sma = list(signals(calendar, bars, {}, config))
+    assert sma[:5] == [0, 0, 0, 0, 1]
+    outputs = {name: [] for name in CSV_FIELDS}
+    results = policies(
+        calendar,
+        bars,
+        {},
+        config,
+        synthetic_rows(calendar),
+        sma,
+        (0, 5, 20),
+        None,
+        {"symbol": "0050", "fold": 1, "gap": 0},
+        outputs,
+    )
+    assert {r["start"] for r in results} == {calendar[5]}
+    assert {r["end"] for r in results} == {calendar[14]}
+    assert {r["sessions"] for r in results} == {10}
+    assert {r["starting_cash"] for r in results} == {Decimal(1000)}
+    assert [
+        row["date"]
+        for row in outputs["policy-fills.csv"]
+        if row["strategy"] == "B2" and row["scenario"] == "zero"
+    ] == [calendar[6].isoformat()]
+
+
+def test_dividend_without_payment_time_cannot_fund_payment_day_open():
+    calendar = dates(4)
+    config = simulation_config(
+        {
+            "starting_cash": 1000,
+            "commission_per_fill": 0,
+            "slippage": "0",
+            "b2_sma_window": 5,
+        },
+        "0050",
+    )
+    bars = {("0050", day): Bar(Decimal(10), Decimal(10), True) for day in calendar}
+    actions = {
+        ("0050", calendar[2], "dividend"): Action(
+            "0050", "dividend", calendar[2], calendar[3], Decimal(1)
+        )
+    }
+    rows, fills = execute(
+        calendar, [True, False, True, True], bars, actions, config, "rule", 1
+    )
+    assert [fill["quantity"] for fill in fills] == [100, 100, 100]
+    assert rows[-1]["dividend_paid"] == 100
+    assert rows[-1]["cash"] == 100
+
+
+def test_drawdown_gate_uses_largest_within_fold_increase():
+    folds = [
+        {
+            "fold": i,
+            "eligible": True,
+            "balanced_accuracy_exact": {"rule": "0.50", "logistic": "0.60"},
+        }
+        for i in range(3)
+    ]
+    economics = [
+        {
+            "fold": i,
+            "scenario": scenario,
+            "strategy": method,
+            "net_return": Decimal("0.05" if method == "logistic" else "0.03"),
+            "max_drawdown": Decimal(
+                "0.12" if i == 1 else "0.10" if method == "logistic" else "0.06"
+            ),
+        }
+        for i in range(3)
+        for scenario in SCENARIOS
+        for method in ("rule", "logistic")
+    ]
+    decision = decision_for(
+        "historical", folds, {"reason": None, "lower_95": 0.01}, economics
+    )
+    assert decision["failed_gates"] == ["base_cost_drawdown_increase_above_2pp"]
+    assert decision["cost_sensitivity"]["base"][
+        "worst_fold_drawdown_increase"
+    ] == Decimal("0.04")

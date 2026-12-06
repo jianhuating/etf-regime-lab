@@ -195,3 +195,49 @@ SMA(5) 作為工程對照。未另外指定手續費時採零成本，成本可�
   `fold-evidence.csv` 依列說明標籤是否可用。標籤可用日必須嚴格早於
   驗證起始日。無效、跨界、未知列有拒絕原因；未完成的驗證折不輸出。
   無模型擬合、調參或驗證績效估計。所有結果僅供合成工程驗收。
+
+## M3B E06 固定規則與 multinomial logistic regression
+
+從 clone 根目錄執行 `UV_OFFLINE=1 ./scripts/check_m3b`。它核對
+`m3b-v1` oracle、保留 M0.5–M3A 回歸，再以 `m2-v2` 比對兩次
+端到端輸出。單獨執行方式如下。
+
+```sh
+.venv/bin/python -m scripts.m3b --input-dir ../datasets/dev/m2-v2 \
+  --config config/m3b/synthetic.json --m2-config config/m2/synthetic.json \
+  --output .output/m3b-synthetic
+```
+
+`config/m3b/historical.json` 保存 Owner 本機使用的 2018–2020 起始訓練
+及 2021–2024 四折驗證。日曆以日期範圍選日期，範圍邊界可為非交易日。
+歷史每折每類訓練／驗證下限為 30／10 筆，合成設定為各 1 筆。
+合成輸出固定標示證據不足，歷史資料與最終 holdout 由 Owner 分開保管。
+
+- `labels.csv` 以五日位移為唯一特徵，以 t+5 的連續 21 筆收盤之
+  20 日報酬離線標記三狀態。標籤的 ±2% 邊界為嚴格不等號，
+  固定規則對當日位移使用含等號的門檻。兩者皆按各自可用的拆分時點。
+- `fold-evidence.csv` 列出排除原因。訓練標籤可用日嚴格早於
+  驗證起始或提前 5 個交易日的界線，驗證標籤須在折內確認。
+  兩種 gap 共用同一組可評估驗證列。訓練類別達門檻時才擬合模型；
+  驗證類別數用於比較資格。Scalers、權重、類別頻率、覆蓋率和
+  非重疊五日區塊數在 `folds.json`。
+- `predictions.csv` 列出固定規則和可用模型的個別預測，以及
+  訓練類別頻率對照。`class-metrics.csv` 保留分母，`folds.json`
+  另列三類 recall 平均、機率的 multiclass Brier（各類平方誤差總和的
+  樣本平均）及十等寬信心區間。未收斂折保留原因，模型預測留空。
+- `economics.json` 與兩份政策 CSV 使用每折共同日曆區間，
+  從驗證起始到可於折內取得 t+5 標籤的最後訊號日。區間由日曆決定。
+  區間內成交目標只由當日可用分數決定，模型資格與經濟診斷分開。
+  每折由 TWD 100,000 現金開始，B2 採 SMA(5)，單位為整股。
+  基本成本為每筆 TWD 20 與 0.1% adverse slippage，另有零成本、
+  加倍成本和基本成本下延後至第二個可成交開盤。未成交時相反目標
+  取代舊目標。收盤 NAV 納入實際成本，回撤峰值包含起始現金。
+- `decision.json` 以 gap 0 為主、gap 5 為敏感度，分開報各 ETF。
+  合格折等權，以同一驗證列做配對 circular moving-block bootstrap。
+  每次各折以固定 seed 1326 抽 20 列連續配對區塊，依折長截斷。
+  2,000 次中有任一折缺類的重抽不納入，少於 1,000 次有效重抽即
+  證據不足。95% 百分位使用線性插值。
+  經濟閘門採同折淨報酬差的平均與各折回撤增加的最大值。
+- `manifest.json` 記錄完整命令、commit、參數、設定、輸入、鎖檔與
+  產物雜湊。M2 標籤及既有執行程式沿用基準。以上成本與合成結果用於
+  情境與工程驗收。

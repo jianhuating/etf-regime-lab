@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "starting_cash": "100000",
+  "commission_per_fill": "20",
+  "slippage": "0.001",
+  "b2_sma_window": 5,
+  "data_class": "synthetic",
+  "symbols": [
+    "SYN-REGIME",
+    "SYN-TURN",
+    "SYN-GAP"
+  ],
+  "min_train_per_class": 1,
+  "min_validation_per_class": 1,
+  "folds": [
+    {
+      "id": 1,
+      "train_start": "2026-01-05",
+      "validation_start": "2026-02-13",
+      "validation_end": "2026-02-23"
+    },
+    {
+      "id": 2,
+      "train_start": "2026-01-05",
+      "validation_start": "2026-02-24",
+      "validation_end": "2026-03-02"
+    },
+    {
+      "id": 3,
+      "train_start": "2026-01-05",
+      "validation_start": "2026-03-03",
+      "validation_end": "2026-03-11"
+    }
+  ]
+}

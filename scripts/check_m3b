@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+umask 077
+(cd "$lab/datasets/dev/m3b-v1" && shasum -a 256 -c SHA256SUMS)
+./scripts/check_m3a
+
+run=$(mktemp -d .output/m3b-check.XXXXXX)
+run_m3b() {
+    .venv/bin/python -m scripts.m3b --input-dir "$lab/datasets/dev/m2-v2" \
+        --config config/m3b/synthetic.json --m2-config config/m2/synthetic.json \
+        --output "$run/run"
+}
+run_m3b
+cp -R "$run/run" "$run/first"
+run_m3b
+diff -r "$run/first" "$run/run"
+printf 'M3B checks passed. Evidence: %s\n' "$run"

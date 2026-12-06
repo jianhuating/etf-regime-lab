@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "starting_cash": "100000",
+  "commission_per_fill": "20",
+  "slippage": "0.001",
+  "b2_sma_window": 5,
+  "data_class": "historical",
+  "symbols": [
+    "0050"
+  ],
+  "min_train_per_class": 30,
+  "min_validation_per_class": 10,
+  "folds": [
+    {
+      "id": 1,
+      "train_start": "2018-01-01",
+      "validation_start": "2021-01-01",
+      "validation_end": "2021-12-31"
+    },
+    {
+      "id": 2,
+      "train_start": "2018-01-01",
+      "validation_start": "2022-01-01",
+      "validation_end": "2022-12-31"
+    },
+    {
+      "id": 3,
+      "train_start": "2018-01-01",
+      "validation_start": "2023-01-01",
+      "validation_end": "2023-12-31"
+    },
+    {
+      "id": 4,
+      "train_start": "2018-01-01",
+      "validation_start": "2024-01-01",
+      "validation_end": "2024-12-31"
+    }
+  ]
+}

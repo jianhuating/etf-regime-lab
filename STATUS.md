@@ -62,3 +62,8 @@ Owner 接受 `m3b-baseline`（`66d89ac22183e95dca7a98d6cd5f82fee34d9457`）
 規則與 logistic regression 雙軌比較。整合版通過 82 項測試並重現凍結
 輸出。M4 延續固定規則作為研究基準，Alpha Decay 與 Crowding Stress
 列於 M3–M4 研究待辦。Holdout 維持空白。
+
+## M4A 已核准 · 2026-12-07（台北）
+
+ADR-013 記錄 E08 已核准的範圍。雙軌實作與進度以 Owner workspace 的
+M4A-ASSIGNMENT.md、STATUS.md 與儀表板為準。

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "csv": {
+    "states.csv": {
+      "columns": [
+        "symbol",
+        "strategy",
+        "date",
+        "score",
+        "state",
+        "unknown_reason",
+        "open_available",
+        "open_target",
+        "target_after_close",
+        "exit_pending",
+        "deferred_open",
+        "shares",
+        "exposed",
+        "market_value",
+        "stale_mark",
+        "cash",
+        "nav",
+        "dividend_paid"
+      ]
+    },
+    "fills.csv": {
+      "columns": [
+        "strategy",
+        "date",
+        "symbol",
+        "side",
+        "quantity",
+        "raw_price",
+        "price",
+        "commission",
+        "slippage_cost",
+        "cash_change",
+        "target_at",
+        "delay_sessions"
+      ]
+    },
+    "baselines.csv": {
+      "columns": [
+        "strategy",
+        "date",
+        "symbol",
+        "close_signal",
+        "target_after_close",
+        "open_available",
+        "mark",
+        "stale_mark",
+        "shares",
+        "split_share_change",
+        "dividend_entitlement",
+        "dividend_paid",
+        "cash",
+        "nav",
+        "evaluated_symbol"
+      ]
+    },
+    "baseline-fills.csv": {
+      "columns": [
+        "strategy",
+        "date",
+        "symbol",
+        "side",
+        "quantity",
+        "raw_price",
+        "price",
+        "commission",
+        "slippage_cost",
+        "cash_change"
+      ]
+    },
+    "comparisons.csv": {
+      "columns": [
+        "symbol",
+        "strategy",
+        "sessions",
+        "first_close_nav",
+        "final_nav",
+        "exposed_sessions",
+        "exposure_fraction",
+        "fills",
+        "gross_traded_value",
+        "turnover_over_mean_nav",
+        "commission",
+        "slippage_cost",
+        "unknown_sessions",
+        "deferred_open_sessions",
+        "transitions",
+        "whipsaws",
+        "mean_execution_delay_sessions",
+        "max_execution_delay_sessions"
+      ]
+    },
+    "transitions.csv": {
+      "columns": [
+        "symbol",
+        "strategy",
+        "date",
+        "session_index",
+        "previous",
+        "state",
+        "whipsaw",
+        "return_date"
+      ]
+    },
+    "transition-delays.csv": {
+      "columns": [
+        "symbol",
+        "strategy",
+        "destination",
+        "reference_date",
+        "rule_date",
+        "signed_delay_sessions"
+      ]
+    },
+    "folds.csv": {
+      "columns": [
+        "fold",
+        "train_start",
+        "train_end",
+        "validation_start",
+        "validation_end",
+        "eligible_labels",
+        "rejected_labels"
+      ]
+    },
+    "fold-evidence.csv": {
+      "columns": [
+        "fold",
+        "symbol",
+        "type",
+        "date",
+        "validation_start",
+        "training_status",
+        "label_status",
+        "direction",
+        "label_available_through"
+      ]
+    }
+  },
+  "encoding": {
+    "charset": "UTF-8",
+    "calendar_dates": "ISO 8601 date",
+    "session_index": "zero-based ordinal on the shared session calendar",
+    "null": "empty CSV field",
+    "boolean": [
+      "True",
+      "False"
+    ],
+    "exposure_fraction": "exact rational n/d or integer",
+    "cash_and_nav": "decimal TWD"
+  },
+  "enumerations": {
+    "state": [
+      "BULL",
+      "FLAT",
+      "BEAR",
+      "unknown"
+    ],
+    "unknown_reason": [
+      "warmup",
+      "missing_bar"
+    ],
+    "opening_target": [
+      0,
+      1
+    ],
+    "training_status": [
+      "eligible",
+      "unknown_label",
+      "invalid_origin",
+      "invalid_availability",
+      "invalid_confirmation",
+      "invalid_status",
+      "cross_boundary"
+    ]
+  },
+  "manifest_required": [
+    "schema_version",
+    "data_class",
+    "model_fitted",
+    "commit",
+    "worktree_clean",
+    "python_version",
+    "command",
+    "parameters",
+    "m2_parameters",
+    "config_sha256",
+    "m2_config_sha256",
+    "lock_sha256",
+    "input_sha256",
+    "fixture_checksums_sha256",
+    "schema_sha256",
+    "artifact_sha256",
+    "rows",
+    "limitations"
+  ]
+}

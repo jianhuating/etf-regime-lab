@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "entry_threshold": "0.02",
+  "exit_threshold": "0.01",
+  "whipsaw_sessions": 5,
+  "starting_cash": "1000",
+  "commission_per_fill": "0",
+  "slippage": "0",
+  "b2_sma_window": 5,
+  "initial_train_sessions": 24,
+  "validation_sessions": 8
+}

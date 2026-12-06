@@ -42,14 +42,15 @@ class Position:
         self.cash += payment
         return payment
 
-    def trade(self, target, bar, config, strategy, symbol, session):
+    def trade(self, target, bar, config, strategy, symbol, session, *, buy_budget=None):
         if bar is None or not bar.open_available or target == bool(self.shares):
             return None
         direction = 1 if target else -1
         price = bar.open * (1 + direction * config.slippage)
         fee = config.commission_per_fill
+        budget = self.cash if buy_budget is None else min(self.cash, buy_budget)
         quantity = (
-            max(0, int(Fraction(self.cash - fee) // Fraction(price)))
+            max(0, int(Fraction(budget - fee) // Fraction(price)))
             if target
             else self.shares
         )

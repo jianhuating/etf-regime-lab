@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "m3b_config": "config/m3b/historical.json",
+  "m2_config": "config/m2/synthetic.json",
+  "tax_status": "unmodeled"
+}

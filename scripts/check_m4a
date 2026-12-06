@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+umask 077
+(cd "$lab/datasets/dev/m4a-v1" && shasum -a 256 -c SHA256SUMS)
+./scripts/check_m3b
+
+run=$(mktemp -d .output/m4a-check.XXXXXX)
+run_m4a() {
+    .venv/bin/python -m scripts.m4a --input-dir "$lab/datasets/dev/m2-v2" \
+        --config config/m4a/synthetic.json --output "$run/run"
+}
+run_m4a
+cp -R "$run/run" "$run/first"
+run_m4a
+diff -r "$run/first" "$run/run"
+printf 'M4A checks passed. Evidence: %s\n' "$run"

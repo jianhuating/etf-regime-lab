@@ -24,11 +24,23 @@ def scenario_config(config, name):
     ), delay
 
 
-def execute(sessions, targets, bars, actions, config, strategy, delay):
+def execute(
+    sessions,
+    targets,
+    bars,
+    actions,
+    config,
+    strategy,
+    delay,
+    *,
+    buy_budget=None,
+    audit=False,
+):
     """A changed close target replaces the pending target and restarts its open count."""
     symbol = config.traded_symbol
     position = Position(config.starting_cash)
-    target = strategy == "B1"
+    target = strategy == "B1" or buy_budget is not None
+    budget_attempted = False
     target_index = -1
     eligible_opens = 0
     forced_exit = False
@@ -36,13 +48,25 @@ def execute(sessions, targets, bars, actions, config, strategy, delay):
     for index, (session, desired) in enumerate(zip(sessions, targets, strict=True)):
         bar = bars.get((symbol, session))
         available = bar is not None and bar.open_available
-        position.apply_actions(symbol, session, actions, False)
-        dividends = position.pay_dividends(session, before_open=True)
+        split_change, entitlement = position.apply_actions(
+            symbol, session, actions, False
+        )
+        open_dividends = position.pay_dividends(session, before_open=True)
         open_target = target
-        if available and target != bool(position.shares):
+        fill = None
+        if available and target != bool(position.shares) and not budget_attempted:
             eligible_opens += 1
             if eligible_opens >= delay:
-                fill = position.trade(target, bar, config, strategy, symbol, session)
+                budget_attempted = buy_budget is not None
+                fill = position.trade(
+                    target,
+                    bar,
+                    config,
+                    strategy,
+                    symbol,
+                    session,
+                    buy_budget=buy_budget,
+                )
                 if fill:
                     fills.append(
                         fill
@@ -58,7 +82,7 @@ def execute(sessions, targets, bars, actions, config, strategy, delay):
             forced_exit = False
         if bar is not None:
             position.mark = bar.close
-        dividends += position.pay_dividends(session, before_open=False)
+        close_dividends = position.pay_dividends(session, before_open=False)
         if desired is None:
             if strategy == "B2":
                 desired = target and bool(position.shares)
@@ -80,9 +104,18 @@ def execute(sessions, targets, bars, actions, config, strategy, delay):
                 "stale_mark": bar is None and position.mark is not None,
                 "cash": position.cash,
                 "nav": position.cash + value,
-                "dividend_paid": dividends,
+                "dividend_paid": open_dividends + close_dividends,
             }
         )
+        if audit:
+            rows[-1].update(
+                mark=position.mark,
+                market_value=value,
+                split_share_change=split_change,
+                dividend_entitlement=entitlement,
+                dividend_before_open=open_dividends,
+                dividend_at_close=close_dividends,
+            )
     return rows, fills
 
 

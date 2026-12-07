@@ -11,11 +11,11 @@ Updated: 2026-12-07 | Specification v0.1
 | Full M1 Data and baseline foundation | Closed | Owner workspace status and frozen M1 baselines |
 | M2 Signal and label exploration | Closed | ADR-010, `m2-baseline` |
 | M3 Regime and model validation | Closed · Owner accepted | ADR-011, ADR-012, `m3b-baseline` |
-| M4 Tradable backtest and robustness | Not started | — |
+| M4 Tradable backtest and robustness | M4A closed · Owner accepted | ADR-013, ADR-014, `m4a-baseline` |
 | M5 Research dashboard and paper replay | Not started | — |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-Owner 已核准 M3 結案。M4 範圍待審查。E06 歷史開發診斷支持保留固定規則。
+Owner 已核准 M4A 結案。M4 後續範圍待審查。
 詳細證據見 Owner workspace 的 STATUS.md 與 benchmark 封存。
 
 Study notes: `research/study-notes.md`. Record subsequent changes here
@@ -73,3 +73,11 @@ M4A-ASSIGNMENT.md、STATUS.md 與儀表板為準。
 Owner 已核准 ADR-014。M4A 整合保留 E08 驗收與成本敏感度診斷，
 可用 `./scripts/check_m4a` 離線重跑。發布與私有開發證據見
 Owner workspace 的 STATUS.md。E07 與 E09 仍各有決策閘門。
+
+## M4A 結案 · 2026-12-07（台北）
+
+Owner 接受 `m4a-baseline`（`71237e8aa1a9ba70124c3f52be11695c59afc47f`）
+為 E08 結案基準。92 項離線測試通過，整合版重現凍結的合成與 0050
+開發結果。相對曝險配對，固定規則在基本成本下平均淨報酬領先
+3.28 個百分點，雙倍摩擦下落後 1.14 個百分點。交易稅尚未建模。
+E07 組合映射及 E09 正式 holdout 各自待 Owner 核准，holdout 維持空白。

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "symbol": "SYN-REGIME",
+  "training_start": "2026-01-05",
+  "training_end": "2026-02-12",
+  "evaluation_start": "2026-02-13",
+  "evaluation_end": "2026-03-11",
+  "starting_cash": "100000",
+  "commission_per_fill": "20",
+  "slippage": "0.001",
+  "b2_sma_window": 5
+}

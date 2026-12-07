@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+umask 077
+(cd "$lab/datasets/dev/e09-v1" && shasum -a 256 -c SHA256SUMS)
+./scripts/check_m4b
+
+run=$(mktemp -d .output/e09-check.XXXXXX)
+run_e09() {
+    .venv/bin/python -m scripts.e09 --config config/e09/synthetic.json --output "$run/run"
+}
+run_e09
+cp -R "$run/run" "$run/first"
+run_e09
+diff -r "$run/first" "$run/run"
+printf 'E09 checks passed. Evidence: %s\n' "$run"

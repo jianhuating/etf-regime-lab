@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "m4a_config": "config/m4a/historical.json",
+  "long_symbol": "0050",
+  "inverse_symbol": "00632R",
+  "inverse_bars": "inverse/bars.csv",
+  "inverse_actions": "inverse/corporate-actions.json"
+}

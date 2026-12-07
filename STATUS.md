@@ -1,6 +1,6 @@
 # Project status / handoff
 
-Updated: 2026-12-07 | Specification v0.1
+Updated: 2026-12-08 | Specification v0.1
 
 | Milestone | State | Evidence |
 |---|---|---|
@@ -12,7 +12,7 @@ Updated: 2026-12-07 | Specification v0.1
 | M2 Signal and label exploration | Closed | ADR-010, `m2-baseline` |
 | M3 Regime and model validation | Closed · Owner accepted | ADR-011, ADR-012, `m3b-baseline` |
 | M4 Tradable backtest and robustness | M4A and M4B closed · E09 pending | ADR-013–016, `m4b-baseline` |
-| M5 Research dashboard and paper replay | Phase 1 integrated · visual acceptance pending | ADR-019–020, `m5-phase1-baseline` |
+| M5 Research dashboard and paper replay | Phase 1 closed · Owner accepted | ADR-019–020, `m5-phase1-baseline` |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
 Owner 已核准 M4B 結案。下一關為 E09 事前登錄與 holdout 審查。
@@ -118,3 +118,11 @@ Owner 已核准整合。由 Work 候選保留來源快照、輸入內容與完�
 用於交叉對帳。執行 `UV_OFFLINE=1 ./scripts/check_m5` 可重建離線唯讀
 工作台與合成決策重播。實際瀏覽器的桌面與手機驗收待確認。
 見 [ADR-019](decisions/ADR-019.md) 與 [ADR-020](decisions/ADR-020.md)。
+
+
+## M5 第一階段結案 · 2026-12-08（台北）
+
+Owner 接受 `m5-phase1-baseline`（`c7b5366eb4d4a734bfb7bb13ae4c30036921cfdf`）
+為第一階段結案基準。120 項離線測試、合成帳本對帳，以及 1440、390、
+320 px 瀏覽器驗收均通過。證據見 Owner workspace 的 STATUS.md
+及 benchmark 封存。完整 E10 的逐日模擬流程待範圍核准。

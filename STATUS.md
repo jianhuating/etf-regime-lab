@@ -11,11 +11,11 @@ Updated: 2026-12-07 | Specification v0.1
 | Full M1 Data and baseline foundation | Closed | Owner workspace status and frozen M1 baselines |
 | M2 Signal and label exploration | Closed | ADR-010, `m2-baseline` |
 | M3 Regime and model validation | Closed · Owner accepted | ADR-011, ADR-012, `m3b-baseline` |
-| M4 Tradable backtest and robustness | M4A closed · Owner accepted | ADR-013, ADR-014, `m4a-baseline` |
+| M4 Tradable backtest and robustness | M4A and M4B closed · E09 pending | ADR-013–016, `m4b-baseline` |
 | M5 Research dashboard and paper replay | Not started | — |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-Owner 已核准 M4A 結案。M4 後續範圍待審查。
+Owner 已核准 M4B 結案。下一關為 E09 事前登錄與 holdout 審查。
 詳細證據見 Owner workspace 的 STATUS.md 與 benchmark 封存。
 
 Study notes: `research/study-notes.md`. Record subsequent changes here
@@ -92,3 +92,11 @@ Owner 核准先跑未槓桿含稅診斷，再以 ADR-015 啟動 E07 雙軌。
 Owner 核准 ADR-016。M4B 保留未槓桿固定規則作主要候選。
 `./scripts/check_m4b` 可驗證換手延遲、缺訊號退場、逐日對帳與既有回歸。
 私有開發診斷證據與發布資訊列於 Owner workspace 的 STATUS.md。
+
+## M4B E07 結案 · 2026-12-07（台北）
+
+Owner 接受 `m4b-baseline`（`f2a2fce5a3379ee7c2eb3d0cb8a12e3eabab7eb5`）
+為 E07 結案基準。整合版通過 104 項離線測試並重現凍結結果。
+00632R 映射在基本成本含稅時四折均落後，平均淨報酬為 −8.96%，
+原 0050／現金規則為 5.19%。保留 0050／現金作主要研究候選。
+E09 尚待事前登錄與 Owner 核准，holdout 維持空白。

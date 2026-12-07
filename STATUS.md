@@ -12,7 +12,7 @@ Updated: 2026-12-07 | Specification v0.1
 | M2 Signal and label exploration | Closed | ADR-010, `m2-baseline` |
 | M3 Regime and model validation | Closed · Owner accepted | ADR-011, ADR-012, `m3b-baseline` |
 | M4 Tradable backtest and robustness | M4A and M4B closed · E09 pending | ADR-013–016, `m4b-baseline` |
-| M5 Research dashboard and paper replay | Not started | — |
+| M5 Research dashboard and paper replay | Phase 1 integrated · visual acceptance pending | ADR-019–020, `m5-phase1-baseline` |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
 Owner 已核准 M4B 結案。下一關為 E09 事前登錄與 holdout 審查。
@@ -110,3 +110,11 @@ ADR-017 記錄已核准的驗證設計與判定門檻。先做雙軌合成工程
 
 ADR-018 記錄雙軌整合。執行 `./scripts/check_e09` 可驗證帳本、
 配對重抽及判定。正式 E09 尚待來源、成交口徑與開封決策。
+
+## M5 第一階段整合 · 2026-12-07（台北）
+
+Owner 已核准整合。由 Work 候選保留來源快照、輸入內容與完整交易日曆
+的可比性檢查，並補上三種資料錯配的回歸案例。Antigravity 的凍結輸出
+用於交叉對帳。執行 `UV_OFFLINE=1 ./scripts/check_m5` 可重建離線唯讀
+工作台與合成決策重播。實際瀏覽器的桌面與手機驗收待確認。
+見 [ADR-019](decisions/ADR-019.md) 與 [ADR-020](decisions/ADR-020.md)。

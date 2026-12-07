@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import pytest
 
 from scripts.m1a import sha256
+from scripts.m5 import calendar_details, compare_runs
 from scripts.m5_source import e09_replay, serializable
 from scripts.m5_trace import e09_traces
 
@@ -198,6 +199,35 @@ def test_invalid_runs_are_reported_and_never_comparable(source_run, fault, messa
     )
     trace = json.loads((output / "decision-trace.json").read_text())
     assert all(row["run_id"] != invalid["run_id"] for row in trace["rows"])
+
+
+def test_matching_dates_do_not_hide_different_calendars_or_sources(source_run):
+    root, source = source_run
+    output = root / "compare-snapshots"
+    cli("scripts.m5", "--source", source, "--output", output)
+    registry = json.loads((output / "registry.json").read_text())
+    base = next(run for run in registry["runs"] if run["scenario"] == "base")
+    verified_copy = base | {"run_id": "identical-inputs"}
+    assert compare_runs(base, verified_copy)["comparable"]
+
+    dates = json.loads((source / "summary.json").read_text())["evaluation_date_list"]
+    missing_middle_session = calendar_details(dates[:1] + dates[2:])
+    assert (missing_middle_session["start"], missing_middle_session["end"]) == (
+        base["start"],
+        base["end"],
+    )
+    differences = {
+        "calendar_sha256": missing_middle_session["calendar_sha256"],
+        "snapshot_sha256": "a" * 64,
+        "input_sha256": base["input_sha256"] | {"bars.csv": "b" * 64},
+    }
+    for field, value in differences.items():
+        changed = verified_copy | {field: value}
+        result = compare_runs(base, changed)
+        assert not result["comparable"]
+        assert result["differences"] == [
+            {"field": field, "left": base[field], "right": value}
+        ]
 
 
 def test_trace_prefix_is_independent_of_later_rows(source_run):

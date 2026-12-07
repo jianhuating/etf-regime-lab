@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+umask 077
+
+for fixture in m2-v2 e09-v1 m4b-v1; do
+    (cd "$lab/datasets/dev/$fixture" && shasum -a 256 -c SHA256SUMS)
+done
+
+mkdir -p .output
+run=$(mktemp -d .output/m5-check.XXXXXX)
+if ! ./scripts/check_e09 > "$run/baseline.log" 2>&1; then
+    cat "$run/baseline.log" >&2
+    exit 1
+fi
+cat "$run/baseline.log"
+e09_run=$(sed -n 's/^E09 checks passed. Evidence: //p' "$run/baseline.log")
+test -n "$e09_run"
+
+run_m5() {
+    .venv/bin/python -m scripts.m5 --source "$e09_run/run" \
+      --config config/m5/synthetic.json --output "$run/run"
+}
+run_m5
+cp -R "$run/run" "$run/first"
+run_m5
+diff -r "$run/first" "$run/run"
+printf 'M5 checks passed. Evidence: %s\n' "$run"

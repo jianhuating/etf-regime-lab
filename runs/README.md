@@ -393,3 +393,31 @@ CLI 只接受合成設定，且要求固定的 `m2-v2` SHA-256 校驗清單與�
 E09 合成整合採 ADR-018 的 fixture 雜湊與完整精度判定。
 整合驗收包含 250 日非定值的配對區塊重抽。正式 holdout 須待 Owner
 另行登錄及核准，再建立對應的執行入口。
+
+## M5 第一階段合成研究工作台
+
+從 clone 根目錄執行 `UV_OFFLINE=1 ./scripts/check_m5`。驗收會
+校驗 `m2-v2`、`e09-v1` 和 `m4b-v1`，執行既有 E09 回歸與 M5
+測試，再用同一份 E09 輸入重建兩次並逐檔比對。
+
+手動重建使用本 clone 產生的 E09 合成帳本。
+
+```sh
+.venv/bin/python -m scripts.e09 --config config/e09/synthetic.json \
+  --output .output/m5-e09
+.venv/bin/python -m scripts.m5 --source .output/m5-e09 \
+  --config config/m5/synthetic.json --output .output/m5-workbench
+```
+
+在離線瀏覽器開啟 `.output/m5-workbench/index.html`。選取兩個 run
+檢查資料、交易日曆、成本與執行條件，再依 run、情境、策略和日期
+查看開盤執行、收盤決策及期末帳本。E09 評估起始日的開盤前沒有
+評估期收盤訊號。同日收盤若固定規則得到有效的現金訊號，會另列
+決策時間與原因。M4B oracle 用於重播原有停牌、遞延與取消案例。
+所有成交都是模擬，正式 E09 holdout 維持未開封。
+
+`registry.json` 記錄來源及完整性，`decision-trace.json` 以
+`(run_id, symbol, scenario, strategy, date)` 定位逐日證據。
+`manifest.json` 記錄基準及建置當下的 commit、來源與產物 SHA-256、
+設定及相對路徑重建指令。若來源遺失、雜湊不符或格式錯誤，CLI
+生成診斷報表並回傳 2，該 run 不會進入有效比較。

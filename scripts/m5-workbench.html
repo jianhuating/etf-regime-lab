@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ETF Regime Lab · 研究工作台</title>
+<style>
+:root {
+  color-scheme:light;
+  --page:#f2f5f2;
+  --white:#fff;
+  --ink:#172b28;
+  --muted:#4b625d;
+  --line:#cfdbd5;
+  --green:#205647;
+  --teal:#cdeade;
+  --amber:#713e10;
+  --warn:#fcf2de
+}
+
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font:15px/1.6 system-ui,sans-serif
+}
+button,select {
+  font:inherit
+}
+button,select {
+  cursor:pointer
+}
+button:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:3px solid #398f73;
+  outline-offset:2px
+}
+
+.wrap {
+  width:min(1120px,calc(100% - 48px));
+  margin:auto
+}
+header {
+  background:#143b32;
+  color:#fff;
+  padding:38px 0 32px;
+  border-bottom:5px solid #70ae95
+}
+header p {
+  margin:0;
+  color:#d2e9df
+}
+.brand {
+  font:15px Georgia,serif;
+  letter-spacing:.05em
+}
+h1 {
+  font-size:clamp(28px,4vw,44px);
+  line-height:1.2;
+  letter-spacing:-.035em;
+  margin:12px 0
+}
+h2,h3 {
+  line-height:1.35;
+  margin:0
+}
+main {
+  padding:25px 0 50px
+}
+section+section {
+  margin-top:30px
+}
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:12px
+}
+.sub {
+  color:var(--muted);
+  font-size:13px
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px
+}
+.card,.panel,.metric {
+  border:1px solid var(--line);
+  background:var(--white);
+  border-radius:12px
+}
+.card {
+  padding:15px;
+  min-width:0
+}
+.card h3 {
+  font-size:16px;
+  overflow-wrap:anywhere
+}
+.card p {
+  margin:8px 0
+}
+.badge {
+  display:inline-block;
+  background:var(--teal);
+  color:#234e41;
+  border-radius:16px;
+  padding:1px 10px;
+  font-size:12px;
+  font-weight:650;
+  margin-bottom:6px
+}
+.warning {
+  background:var(--warn);
+  color:var(--amber)
+}
+button {
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#f7faf8;
+  color:var(--green);
+  padding:5px 10px;
+  margin-top:7px;
+  font-weight:630
+}
+.panel {
+  padding:18px
+}
+.filters {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px
+}
+.filters.two {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+label {
+  display:block;
+  font-weight:650;
+  color:var(--green);
+  font-size:13px;
+  min-width:0
+}
+select {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin-top:3px;
+  padding:7px 9px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#fff;
+  color:var(--ink)
+}
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:14px 0
+}
+.metric {
+  padding:12px;
+  background:#f5f9f6
+}
+.value {
+  font-weight:700;
+  font-size:clamp(16px,2.5vw,24px);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere
+}
+.detail {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px
+}
+.detail article {
+  min-width:0;
+  border-top:2px solid var(--line);
+  padding-top:10px
+}
+.detail h3 {
+  font-size:16px
+}
+.table {
+  overflow-x:auto
+}
+table {
+  width:100%;
+  border-collapse:collapse
+}
+th,td {
+  padding:7px 8px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  vertical-align:top;
+  overflow-wrap:anywhere
+}
+th {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600
+}
+td {
+  font-variant-numeric:tabular-nums
+}
+dl {
+  display:grid;
+  grid-template-columns:minmax(86px,.6fr) minmax(0,1fr);
+  gap:5px 10px;
+  margin:10px 0
+}
+dt {
+  color:var(--muted)
+}
+dd {
+  margin:0;
+  overflow-wrap:anywhere
+}
+.empty {
+  color:var(--muted);
+  padding:7px 0
+}
+.notice {
+  padding:8px 10px;
+  border-radius:6px;
+  background:#eef6f1;
+  color:#255045;
+  margin:10px 0 0
+}
+details {
+  margin-top:9px
+}
+summary {
+  color:var(--green);
+  cursor:pointer;
+  overflow-wrap:anywhere
+}
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:10px;
+  border-radius:6px;
+  background:#f3f6f3;
+  font-size:12px
+}
+code {
+  overflow-wrap:anywhere
+}
+footer {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  color:var(--muted)
+}
+
+@media(max-width:850px) {
+  .cards {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+}
+
+@media(max-width:560px) {
+  .wrap {
+  width:calc(100% - 28px)
+}
+header {
+  padding:26px 0 21px
+}
+.cards,.detail {
+  grid-template-columns:1fr
+}
+.filters {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.panel {
+  padding:13px
+}
+.heading {
+  display:block
+}
+.metrics {
+  gap:5px
+}
+.metric {
+  padding:8px
+}
+th,td {
+  padding:5px
+}
+
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="brand">ETF Regime Lab</p><h1>研究工作台</h1><p>合成資料 · 所有成交均為模擬 · E09 holdout 未開封</p></div></header>
+<main class="wrap">
+<section aria-labelledby="runs-title"><div class="heading"><h2 id="runs-title">Run registry</h2><span class="sub">來源與帳本核對</span></div><div id="registry" class="cards"></div></section>
+<section aria-labelledby="cmp-title"><div class="heading"><h2 id="cmp-title">可比性檢查</h2></div><div class="panel"><div class="filters two"><label>左側 run<select id="left"></select></label><label>右側 run<select id="right"></select></label></div><div id="comparison" aria-live="polite"></div></div></section>
+<section aria-labelledby="trace-title"><div class="heading"><h2 id="trace-title">單日決策重播</h2><span class="sub">開盤成交在前，收盤決策在後</span></div><div class="panel"><div class="filters"><label>Run<select id="run"></select></label><label>情境<select id="scenario"></select></label><label>策略<select id="strategy"></select></label><label>交易日<select id="date"></select></label></div><div id="trace" aria-live="polite"></div></div></section>
+</main>
+<footer><div class="wrap">離線唯讀 · 交易時間只標示交易日與開／收盤階段</div></footer>
+<script id="m5-data" type="application/json"><!--M5_EMBEDDED_DATA--></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("m5-data").textContent);
+const runs = data.registry.runs;
+const valid = runs.filter(r => r.integrity.valid);
+const labels = {
+  base:"基本成本", double:"雙倍摩擦", extra_delay:"延後一個可成交開盤", oracle:"M4B 驗收案例",
+  B0:"B0 現金", B1:"B1 買入持有", B2:"B2 SMA(5)", fixed:"fixed 固定規則",
+  exposure_matched:"exposure_matched 曝險配對", oracle_replay:"oracle_replay 凍結案例重播",
+  no_prior_session_signal:"開盤前尚無評估期收盤訊號", no_position_change_requested:"無待執行部位變更",
+  eligible_open_delay:"等待指定的可成交開盤", asset_open_unavailable:"標的開盤不可成交",
+  previous_position_not_sold:"原持倉尚未賣出", purchase_budget_below_one_share:"可用預算不足一股",
+  valid_cash_signal:"有效現金訊號", valid_long_signal:"有效持有訊號", cash_control:"現金基準",
+  buy_and_hold_control:"買入持有基準", frozen_training_budget:"使用訓練期凍結預算",
+  missing_bar:"當日缺價", displacement_warmup:"五日位移暖機不足", sma_warmup:"SMA 暖機不足",
+  benchmark_does_not_use_fixed_score:"此基準沒有固定規則分數", state_injected_by_oracle:"凍結案例注入狀態",
+  frozen_oracle_case:"驗收案例指定狀態", missing_signal_exit_still_pending:"先完成缺訊號的待退場目標",
+  close_target_replaced:"收盤新目標已取消原意圖", simulated_open_fill:"模擬開盤成交"
+};
+const display = v => v === null || v === undefined ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v);
+const explain = key => labels[key] || display(key);
+const title = r => r.integrity.valid ? `${r.experiment} · ${explain(r.scenario)} · ${r.symbol}` : `無效 · ${r.run_id}`;
+function node(tag, value, cls) {
+  const el = document.createElement(tag);
+  if (value !== undefined) el.textContent = display(value);
+  if (cls) el.className = cls;
+  return el;
+}
+function select(el, options, previous) {
+  el.replaceChildren(...options.map(([key, label]) => {const o = node("option", label);o.value = key;return o;}));
+  if (options.some(([key]) => key === previous)) el.value = previous;
+  el.disabled = !options.length;
+}
+function details(label, dataValue) {
+  const el = node("details");
+  el.append(node("summary",label), node("pre",JSON.stringify(dataValue,null,2)));
+  return el;
+}
+function pairs(items) {
+  const dl = node("dl");
+  for (const [label, value] of items) dl.append(node("dt",label),node("dd",value));
+  return dl;
+}
+function table(head, rows) {
+  const holder = node("div",undefined,"table");
+  const t = node("table"), body = node("tbody"), header = node("tr");
+  header.append(...head.map(value => node("th",value)));
+  const top = node("thead");top.append(header);
+  for (const row of rows) {const tr = node("tr");tr.append(...row.map(x => node("td",x)));body.append(tr);}
+  t.append(top,body);holder.append(t);return holder;
+}
+for (const run of runs) {
+  const el = node("article",undefined,"card");
+  el.append(node("span",run.integrity.valid ? "驗證通過" : "來源無效",run.integrity.valid ? "badge" : "badge warning"),node("h3",title(run)));
+  if (run.integrity.valid) {
+    el.append(node("p",`${run.start} 至 ${run.end} · ${run.sessions} 日`,"sub"),
+      pairs([["Fixture",run.fixture_id],["資料截止",run.data_through],["成交時點",`第 ${run.execution.eligible_open_delay} 個可成交開盤`]]),
+      details("成本、策略版本與來源雜湊",run));
+    const button = node("button","查看重播");button.type="button";
+    button.addEventListener("click",() => {$("run").value=run.run_id;updateChoices();$("trace-title").scrollIntoView();});
+    el.append(button);
+  } else el.append(node("p",run.integrity.error),node("p",run.source,"sub"));
+  $("registry").append(el);
+}
+const options = runs.map(r => [r.run_id,title(r)]);
+select($("left"),options,valid[0]?.run_id);
+select($("right"),options,valid.find(r=>r.scenario==="extra_delay")?.run_id || options[1]?.[0]);
+function compare() {
+  const box=$("comparison"),left=$("left").value,right=$("right").value;
+  const match=data.registry.comparisons.find(c=>[c.left_run_id,c.right_run_id].includes(left)&&[c.left_run_id,c.right_run_id].includes(right));
+  const source=runs.find(r=>r.run_id===left);
+  box.replaceChildren();
+  if (!source) return;
+  if (left===right) {
+    box.append(node("p",source.integrity.valid?"相同 run，資料與成交口徑一致。":source.integrity.error,"notice"));return;
+  }
+  if (!match) return;
+  if (match.invalid_runs.length) {
+    box.append(node("p",`來源無效，無法比較。 ${match.invalid_runs.map(r=>r.error).join("／")}`,"notice"));return;
+  }
+  if (match.comparable) box.append(node("p","可比較，資料、日期、成本與執行口徑一致。","notice"));
+  else {
+    box.append(node("p","不可直接比較。以下欄位有差異。","notice"));
+    const normal=match.left_run_id===left;
+    box.append(table(["差異欄位","左側","右側"],match.differences.map(d=>[d.field,normal?d.left:d.right,normal?d.right:d.left])));
+  }
+}
+$("left").addEventListener("change",compare);$("right").addEventListener("change",compare);compare();
+select($("run"),valid.map(r=>[r.run_id,title(r)]),valid[0]?.run_id);
+function updateChoices() {
+  const run=valid.find(r=>r.run_id===$("run").value);
+  const sameSource=run?valid.filter(r=>run.experiment===r.experiment && run.source_manifest_sha256===r.source_manifest_sha256):[];
+  select($("scenario"),sameSource.map(r=>[r.scenario,explain(r.scenario)]),run?.scenario);
+  select($("strategy"),(run?.strategies||[]).map(s=>[s,explain(s)]),$("strategy").value||"fixed");
+  updateDates();
+}
+function updateDates() {
+  const candidates=data.trace.rows.filter(row=>row.run_id===$("run").value&&row.strategy===$("strategy").value);
+  select($("date"),candidates.map(row=>[row.date,row.date]),$("date").value);
+  renderTrace();
+}
+function renderTrace() {
+  const box=$("trace");
+  const row=data.trace.rows.find(r=>r.run_id===$("run").value&&r.scenario===$("scenario").value&&r.strategy===$("strategy").value&&r.date===$("date").value);
+  box.replaceChildren();
+  if (!row) {box.append(node("p","目前沒有可重播的資料。","empty"));return;}
+  const x=row.execution,d=row.decision,l=row.ledger;
+  const metrics=node("div",undefined,"metrics");
+  for (const [label, value] of [["期末 NAV · TWD",l.nav],["可用現金 · TWD",l.cash],["模擬成交",x.simulated_fills.length]]) {
+    const m=node("div",undefined,"metric");m.append(node("div",label,"sub"),node("div",value,"value"));metrics.append(m);
+  }
+  box.append(metrics);
+  const grid=node("div",undefined,"detail"),open=node("article"),close=node("article");
+  open.append(node("h3","開盤 · 意圖與成交"),
+    pairs([["開盤目標",x.opening_target.asset||"現金"],["成交結果",x.simulated_fills.length?"已模擬成交":explain(x.no_fill_reason)]]));
+  if(x.intents.length)open.append(table(["標的","方向","狀態"],x.intents.map(i=>[i.asset,i.side,explain(i.reason)])));
+  if(x.simulated_fills.length)open.append(table(["標的","方向","股數","價格","費／稅"],x.simulated_fills.map(f=>[f.symbol_traded,f.side,f.quantity,f.price,`${f.commission}／${f.sell_tax}`])));
+  if(x.cancelled_after_close.length)open.append(node("p","收盤取消："+x.cancelled_after_close.map(o=>`${o.side} ${o.asset}`).join("、"),"sub"));
+  close.append(node("h3","收盤 · 訊號與目標"),pairs([["規則狀態",d.state],["分數",d.score??explain(d.score_reason)],
+    ["分數可得",d.score_available_at?`${d.score_available_at.session} 收盤`:"—"],
+    ["收盤目標",d.target.asset||"現金"],["原因",explain(d.reason)]]));
+  grid.append(open,close);box.append(grid);
+  box.append(details("展開輸入、決策、成交與期末帳本",row));
+}
+$("run").addEventListener("change",updateChoices);
+$("scenario").addEventListener("change",()=>{
+  const current=valid.find(r=>r.run_id===$("run").value);
+  const pick=valid.find(r=>r.experiment===current?.experiment&&r.source_manifest_sha256===current?.source_manifest_sha256&&r.scenario===$("scenario").value);
+  if(pick){$("run").value=pick.run_id;updateChoices();}
+});
+$("strategy").addEventListener("change",updateDates);$("date").addEventListener("change",renderTrace);updateChoices();
+</script>
+</body>
+</html>

@@ -86,3 +86,9 @@ E07 組合映射及 E09 正式 holdout 各自待 Owner 核准，holdout 維持�
 
 Owner 核准先跑未槓桿含稅診斷，再以 ADR-015 啟動 E07 雙軌。
 使用凍結的 M4A 訊號與基準。E09 暫為登錄草案。
+
+## M4B 整合 · 2026-12-07（台北）
+
+Owner 核准 ADR-016。M4B 保留未槓桿固定規則作主要候選。
+`./scripts/check_m4b` 可驗證換手延遲、缺訊號退場、逐日對帳與既有回歸。
+私有開發診斷證據與發布資訊列於 Owner workspace 的 STATUS.md。

@@ -288,3 +288,63 @@ B0、B1、B2 SMA(5)、固定規則與曝險配對對照共用各折的驗證首�
 M4A 整合版的限額買入與稽核在 `scripts/m4a_ledger.py`。共用
 執行定價、公司行動、NAV 績效與凍結上游流程沿用既有實作。
 跨軌同折與私有歷史重跑證據存於 Owner 的 benchmark 封存。
+
+## M4B E07 未槓桿主規則與反向商品映射
+
+從 clone 根目錄執行 `UV_OFFLINE=1 ./scripts/check_m4b`。它校驗
+`m4b-v1`、重跑 M0.5–M4A、執行手算 oracle，再以 `m2-v2` 中的
+兩個獨立合成標的驗證端到端重跑。也可單獨執行：
+
+```sh
+.venv/bin/python -m scripts.m4b --input-dir ../datasets/dev/m2-v2 \
+  --config config/m4b/synthetic.json --output .output/m4b-synthetic
+```
+
+歷史設定由 Owner 本機使用，指定 LONG＝0050、INVERSE＝00632R。
+LONG 的 `sessions.csv`、`bars.csv`、`actions.csv` 沿用 M4A 格式。
+INVERSE 另外提供 `inverse/bars.csv` 及 `inverse/corporate-actions.json`。
+兩檔路徑都由設定指定，價格以共用日曆對齊。較晚上市與停牌可在來源
+缺少價格列，收盤資產估值沿用已知標記並列 stale。輸入使用原始價格。
+
+反向公司行動 JSON 為陣列，每列包含 `symbol`、`type` 與
+`effective_date`。拆分列另含正整數 `old_units`、`new_units`。
+有畸零返還時同時設定 `reference_nav`（換發後每單位參考 NAV）
+與 `cash_pay_date`。不足一單位的比率乘參考 NAV，以精確分數做等價
+ROUND_HALF_UP 至 TWD 1。有效日開盤前認列應收，發放日收盤才轉現金。
+股息列使用 `cash_per_share`、`payment_date`，並可依既有規則加
+ISO 8601 `payment_available_at`。合成端到端設定的反向公司行動為空，
+反分割由 `m4b-v1` 獨立驗收。
+
+### 比較與帳本
+
+- `fixed` 保留 E06／E08 的五日位移、±2% 含等號，以及 BULL 持有
+  LONG、其餘現金。唯一變體 `inverse_mapping` 將 BEAR 映射到實際
+  INVERSE 資料序列。FLAT 或遺失訊號改為現金目標。固定規則仍保留 M4A
+  缺訊號退場的保守順序，B2 保留 SMA(5) 行為。
+- 同折、同成本與同日期，從現金開始比較 B0、B1、B2、兩條規則與兩個
+  固定權重對照。曝險權重沿用 M4A 定義，訓練帳本包含模擬賣出稅。
+  `risk_matched` 以含稅初始現金起算的日 NAV 報酬母體標準差，
+  將訓練期映射波動除以 B1 波動。權重截在 0 到 1，驗證期只用這個
+  初始預算買一次 LONG。基準波動缺失或為零時列 NA，亦報驗證剩餘
+  波動差。訓練與驗證的帳本各自從現金開始，驗證尾端排除五個交易日。
+- `tax_only`、`base`、`double`、`extra_delay` 都以賣出成交金額的
+  0.10% 模擬賣出稅，金額以 Decimal 計，不作整元進位。
+  基本情境為每筆 TWD 20 與單邊 0.10% adverse slippage。
+  雙倍情境加倍手續費與滑價，稅率相同。當日開盤僅作成交價格代理。
+  同開盤先賣後買採模擬淨售款即時可用。每腿獨立累計合格開盤，
+  新目標取消或替換不再需要的腿。現金及兩商品持股每天獨立對帳。
+- `daily.csv` 保留股數、現金、應收、標記價格與 NAV。逐筆
+  `fills.csv` 以日內 `sequence` 區分同日兩腿。
+  `fold-evidence.csv` 保存訓練期、驗證期、權重與缺值理由。
+  `summary.json` 儲存淨報酬、曝險、波動、回撤、周轉及成本，
+  `manifest.json` 記錄版本、命令與雜湊。
+
+### E09 登錄草案
+
+E09 狀態為待 Owner 核准。開封前需登錄資料期間與 SHA-256、策略與
+最強簡單對照的 commit／設定、依來源核對的成本、成本後風險調整門檻、
+不確定性及 go/no-go 判準。M4B 合成與開發診斷只供決定是否啟動 E09。
+
+M4B 整合採 ADR-016 的逐腿開盤計數。缺訊號造成的退出在停牌後延續，
+直到舊持倉出場，才可依當日收盤重新決定買入。整合驗收比對
+Work 凍結歷史帳本與 Antigravity 同設定合成及基本成本結果。

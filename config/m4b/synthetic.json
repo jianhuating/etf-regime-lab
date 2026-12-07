@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "m4a_config": "config/m4a/synthetic.json",
+  "long_symbol": "SYN-REGIME",
+  "inverse_symbol": "SYN-TURN",
+  "inverse_bars": "bars.csv",
+  "inverse_actions": null
+}

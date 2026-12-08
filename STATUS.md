@@ -13,9 +13,10 @@ Updated: 2026-12-08 | Specification v0.1
 | M3 Regime and model validation | Closed · Owner accepted | ADR-011, ADR-012, `m3b-baseline` |
 | M4 Tradable backtest and robustness | M4A and M4B closed · E09 pending | ADR-013–016, `m4b-baseline` |
 | M5 Research dashboard and paper replay | Phase 1 closed · Owner accepted | ADR-019–020, `m5-phase1-baseline` |
+| E10 Historical replay and daily simulation | Synthetic workflow integrated · closure pending | ADR-021–022, `e10-baseline` |
 | M6 Optional broker simulation | Deferred | Separate approval |
 
-Owner 已核准 M4B 結案。下一關為 E09 事前登錄與 holdout 審查。
+Owner 已核准 E10 合成離線流程整合，待 E10 結案。正式 E09 仍為成交證據不足。
 詳細證據見 Owner workspace 的 STATUS.md 與 benchmark 封存。
 
 Study notes: `research/study-notes.md`. Record subsequent changes here
@@ -126,3 +127,11 @@ Owner 接受 `m5-phase1-baseline`（`c7b5366eb4d4a734bfb7bb13ae4c30036921cfdf`�
 為第一階段結案基準。120 項離線測試、合成帳本對帳，以及 1440、390、
 320 px 瀏覽器驗收均通過。證據見 Owner workspace 的 STATUS.md
 及 benchmark 封存。完整 E10 的逐日模擬流程待範圍核准。
+
+## E10 合成離線流程整合 · 2026-12-08（台北）
+
+Owner 已核准整合。主線保留 Work 的批次比對、逐日事件入口與
+checkpoint 續跑，並以 Antigravity 的凍結結果獨立核對日帳與成交。
+整合加入並行重送回歸，兩個程序重送同一交易日只接受一次。
+`UV_OFFLINE=1 ./scripts/check_e10` 重建並驗證。
+見 [ADR-021](decisions/ADR-021.md) 與 [ADR-022](decisions/ADR-022.md)。

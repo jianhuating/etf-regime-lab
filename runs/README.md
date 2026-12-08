@@ -421,3 +421,43 @@ E09 合成整合採 ADR-018 的 fixture 雜湊與完整精度判定。
 `manifest.json` 記錄基準及建置當下的 commit、來源與產物 SHA-256、
 設定及相對路徑重建指令。若來源遺失、雜湊不符或格式錯誤，CLI
 生成診斷報表並回傳 2，該 run 不會進入有效比較。
+
+## E10 歷史批次重播與逐日模擬
+
+從指定 clone 的根目錄執行 `UV_OFFLINE=1 ./scripts/check_e10`。
+驗收會核對共用案例與 fixtures，執行既有 M0.5–M5 回歸與 E10
+案例測試，再用 M5 驗證過的批次帳本與 E10 逐日帳本對帳。兩次重建
+使用同一來源及輸出路徑，並逐檔比對。產物路徑由指令印出。
+
+若已有同一 clone 產生的 M5 報表，指定該次的 `run/` 目錄作為
+`--batch`，並指定空白輸出目錄供 E10 逐日重播。
+
+```sh
+.venv/bin/python -m scripts.e10 replay --batch .output/m5-run \
+  --output .output/e10-run
+```
+
+產物包括 `decision-trace.json`、`comparison.json`、`manifest.json`
+和兩份 checkpoint。比對依標的、情境、策略與交易日對齊，列出每日帳本
+及成交計數。欄位差異附上兩側值。CLI 在對帳有差異時回傳 1，在輸入或
+設定錯誤時回傳 2。金額保留十進位精度，交易時點保留開盤與收盤時段。
+
+逐日手動執行時，可從凍結 fixture 取出指定交易日的版本化合成事件，
+再提交給本機 checkpoint。以下示範送出第一天，並匯出目前帳本。
+
+```sh
+.venv/bin/python -m scripts.e10 init --stream e09 --checkpoint .output/manual/checkpoint.json
+.venv/bin/python -m scripts.e10 event --stream e09 --date 2026-02-13 \
+  --output .output/manual/first.json
+.venv/bin/python -m scripts.e10 apply --stream e09 --checkpoint .output/manual/checkpoint.json \
+  --event .output/manual/first.json
+.venv/bin/python -m scripts.e10 export --stream e09 --checkpoint .output/manual/checkpoint.json \
+  --output .output/manual/decision-trace.json
+```
+
+下次可直接送出下一個核准交易日，使用原 checkpoint 接續。相同日期且
+JSON 內容相同的事件重送時，回傳 `accepted_rows=0`，原檔逐位元保留。
+若日期已提交但內容不同、跳日、schema 未知或 checkpoint 不相容，該次
+提交會被拒絕。事件接受時以單一檔案原子更新帳本、成交及狀態。M4B
+驗收模式使用 `--stream oracle`，第一日為 2026-03-02。所有報表、
+事件檔及 checkpoint 置於本 clone 的 `.output/`。正式 holdout 維持未開封。

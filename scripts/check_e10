@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+repo=$(pwd -P)
+lab=${ETF_LAB_ROOT:-$(dirname "$repo")}
+export ETF_LAB_ROOT="$lab" UV_OFFLINE=1
+umask 077
+
+expected=081264d8d78c112bdce8ad80de6a53079edb88f3829e6e30c2a2d6195f270683
+actual=$(shasum -a 256 "$lab/E10-CASES.json")
+if [ "${actual%% *}" != "$expected" ]; then
+    printf '%s\n' 'E10-CASES.json checksum mismatch' >&2
+    exit 1
+fi
+
+mkdir -p .output
+run=$(mktemp -d .output/e10-check.XXXXXX)
+if ! ./scripts/check_m5 > "$run/baseline.log" 2>&1; then
+    cat "$run/baseline.log" >&2
+    exit 1
+fi
+cat "$run/baseline.log"
+m5_run=$(sed -n 's/^M5 checks passed. Evidence: //p' "$run/baseline.log")
+test -n "$m5_run"
+
+run_e10() {
+    .venv/bin/python -m scripts.e10 replay --batch "$m5_run/run" --output "$run/run"
+}
+run_e10
+mv "$run/run" "$run/first"
+run_e10
+diff -r "$run/first" "$run/run"
+printf 'E10 checks passed. Evidence: %s\n' "$run"

@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ETF Regime Lab · 研究方向與進度儀表板</title>
+<style>
+:root {
+  --bg-light: #f3f6f4;
+  --bg-dark: #0f1715;
+  --surface-light: #ffffff;
+  --surface-dark: #16221f;
+  --surface-alt-light: #eef3f0;
+  --surface-alt-dark: #1d2c28;
+  --ink-light: #142622;
+  --ink-dark: #e6f0ec;
+  --muted-light: #49605b;
+  --muted-dark: #9eb3ad;
+  --line-light: #cddad3;
+  --line-dark: #2c413b;
+  --accent-light: #1b5a4a;
+  --accent-dark: #6ad3b2;
+  --accent-soft-light: #d7efe5;
+  --accent-soft-dark: #1b3d33;
+  --hero-bg-light: #11352d;
+  --hero-bg-dark: #0b241e;
+  --good-bg-light: #d4f1e4;
+  --good-bg-dark: #163b2d;
+  --good-ink-light: #124c38;
+  --good-ink-dark: #7de4bc;
+  --warn-bg-light: #fcf0d6;
+  --warn-bg-dark: #3f2f12;
+  --warn-ink-light: #7c4706;
+  --warn-ink-dark: #f7c76d;
+  --bad-bg-light: #fae3e3;
+  --bad-bg-dark: #431d21;
+  --bad-ink-light: #8d1f26;
+  --bad-ink-dark: #f59ea4;
+  --info-bg-light: #dcecf7;
+  --info-bg-dark: #193245;
+  --info-ink-light: #174a70;
+  --info-ink-dark: #8ec9f5;
+  --neutral-bg-light: #e6ece9;
+  --neutral-bg-dark: #263632;
+  --neutral-ink-light: #354b46;
+  --neutral-ink-dark: #c0d1cc;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-alt: var(--surface-alt-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --line: var(--line-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --hero-bg: var(--hero-bg-light);
+  --good-bg: var(--good-bg-light);
+  --good-ink: var(--good-ink-light);
+  --warn-bg: var(--warn-bg-light);
+  --warn-ink: var(--warn-ink-light);
+  --bad-bg: var(--bad-bg-light);
+  --bad-ink: var(--bad-ink-light);
+  --info-bg: var(--info-bg-light);
+  --info-ink: var(--info-ink-light);
+  --neutral-bg: var(--neutral-bg-light);
+  --neutral-ink: var(--neutral-ink-light);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --line: var(--line-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --hero-bg: var(--hero-bg-dark);
+    --good-bg: var(--good-bg-dark);
+    --good-ink: var(--good-ink-dark);
+    --warn-bg: var(--warn-bg-dark);
+    --warn-ink: var(--warn-ink-dark);
+    --bad-bg: var(--bad-bg-dark);
+    --bad-ink: var(--bad-ink-dark);
+    --info-bg: var(--info-bg-dark);
+    --info-ink: var(--info-ink-dark);
+    --neutral-bg: var(--neutral-bg-dark);
+    --neutral-ink: var(--neutral-ink-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --hero-bg: light-dark(var(--hero-bg-light), var(--hero-bg-dark));
+    --good-bg: light-dark(var(--good-bg-light), var(--good-bg-dark));
+    --good-ink: light-dark(var(--good-ink-light), var(--good-ink-dark));
+    --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+    --warn-ink: light-dark(var(--warn-ink-light), var(--warn-ink-dark));
+    --bad-bg: light-dark(var(--bad-bg-light), var(--bad-bg-dark));
+    --bad-ink: light-dark(var(--bad-ink-light), var(--bad-ink-dark));
+    --info-bg: light-dark(var(--info-bg-light), var(--info-bg-dark));
+    --info-ink: light-dark(var(--info-ink-light), var(--info-ink-dark));
+    --neutral-bg: light-dark(var(--neutral-bg-light), var(--neutral-bg-dark));
+    --neutral-ink: light-dark(var(--neutral-ink-light), var(--neutral-ink-dark));
+    accent-color: var(--accent);
+    scrollbar-color: var(--muted) var(--surface-alt);
+  }
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden]:not([hidden="until-found" i]) { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.62 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.87em;
+  background: var(--surface-alt);
+  padding: 1px 6px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.wrap { width: min(1200px, calc(100% - 36px)); margin-inline: auto; }
+
+.gov-banner {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-block-end: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.gov-banner .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header.hero {
+  background: var(--hero-bg);
+  color: #f0f8f5;
+  padding: 28px 0 24px;
+  border-block-end: 4px solid #59a88d;
+}
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.brand {
+  font: 600 13px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9edbc5;
+}
+h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.hero-sub { margin: 0; color: #cce6dc; max-width: 72ch; font-size: 14px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hero-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3faf7;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hero-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.hero-meta {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: #b7dbd0;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.hero-meta code {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f2fbf8;
+}
+
+main { padding: 22px 0 56px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 12px;
+  margin-block-end: 22px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 15px;
+}
+.kpi-card.tone-warn { border-inline-start-color: var(--warn-ink); }
+.kpi-card.tone-good { border-inline-start-color: var(--good-ink); }
+.kpi-card.tone-neutral { border-inline-start-color: var(--muted); }
+.kpi-card.tone-info { border-inline-start-color: var(--info-ink); }
+.kpi-label { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.kpi-value {
+  margin: 4px 0 6px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-detail { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+/* Accessible single-row scrolling tabs */
+.tabs-shell { margin-block-start: 6px; }
+.tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 4px;
+  border-block-end: 1px solid var(--line);
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+}
+.tablist [role="tab"] {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  background: transparent;
+  border: 0;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tablist [role="tab"]:hover { color: var(--ink); }
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--accent);
+}
+.tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0 8px;
+  border-block-end: 3px solid var(--accent);
+}
+
+/* IMPORTANT: keep outer tabpanel free of padding/border/margin for hidden="until-found" */
+[role="tabpanel"] { margin: 0; padding: 0; border: 0; }
+.panel-inner { padding-block-start: 20px; display: grid; gap: 22px; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 14px;
+}
+.section-head h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+.section-note { margin: 0; font-size: 13px; color: var(--muted); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.info-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.info-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+.info-box p { margin: 0; font-size: 14px; }
+.info-box ul { margin: 6px 0 0; padding-inline-start: 20px; font-size: 13.8px; }
+.info-box li + li { margin-top: 6px; }
+
+/* Progress meter */
+.progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-block-end: 16px;
+}
+.progress-track {
+  flex: 1 1 220px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 92%;
+}
+
+/* Filter chips */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-block-end: 14px;
+}
+.chip-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.chip-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.search-input {
+  flex: 1 1 200px;
+  max-width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 13.5px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  background: var(--neutral-bg);
+  color: var(--neutral-ink);
+  white-space: nowrap;
+}
+.badge-closed { background: var(--neutral-bg); color: var(--neutral-ink); }
+.badge-closed_reject { background: var(--bad-bg); color: var(--bad-ink); }
+.badge-supported { background: var(--good-bg); color: var(--good-ink); }
+.badge-current, .badge-active, .badge-immediate {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: currentColor;
+}
+.badge-fragile, .badge-inconclusive { background: var(--warn-bg); color: var(--warn-ink); }
+.badge-pending, .badge-next, .badge-deferred { background: var(--info-bg); color: var(--info-ink); }
+.badge-locked, .badge-standing { background: var(--neutral-bg); color: var(--neutral-ink); border-style: dashed; border-color: var(--muted); }
+
+.id-chip, .adr-chip, .phase-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* Timeline */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.timeline-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--surface-alt);
+  border: 2px solid var(--line);
+  color: var(--muted);
+}
+.timeline-item.status-closed .timeline-node {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.timeline-item.status-current .timeline-node {
+  background: var(--warn-bg);
+  border-color: var(--warn-ink);
+  color: var(--warn-ink);
+}
+.timeline-body {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.timeline-item.status-current .timeline-body {
+  background: var(--surface);
+  border: 2px solid var(--warn-ink);
+}
+.timeline-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  margin-block-end: 6px;
+}
+.timeline-body h3 { margin: 0 0 4px; font-size: 15.5px; }
+.timeline-body p { margin: 0; font-size: 13.8px; color: var(--ink); }
+.artifact-ref { margin-top: 6px !important; font-size: 12.5px !important; color: var(--muted) !important; }
+
+/* Responsive table (container-query stacked fallback) */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(620px, 76vh);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  container-type: inline-size;
+}
+table.exp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  --label-2: "目標";
+  --label-3: "模型與控制組";
+  --label-4: "樣本與折次";
+  --label-5: "核心指標與實測結果";
+  --label-6: "信賴區間／折次一致性";
+  --label-7: "判定狀態";
+  --label-8: "佐證檔案";
+}
+table.exp-table caption {
+  text-align: start;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-block-end: 1px solid var(--line);
+}
+table.exp-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+table.exp-table thead th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  text-align: start;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-block-end: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.exp-table tbody th,
+table.exp-table tbody td {
+  padding: 10px 12px;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+}
+table.exp-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-align: start;
+  font-weight: 700;
+  white-space: nowrap;
+}
+table.exp-table tbody tr:last-child th,
+table.exp-table tbody tr:last-child td { border-block-end: 0; }
+table.exp-table td.num { font-variant-numeric: tabular-nums; }
+
+@container (width < 700px) {
+  table.exp-table,
+  table.exp-table thead,
+  table.exp-table tbody,
+  table.exp-table tr,
+  table.exp-table th,
+  table.exp-table td { display: block; }
+  table.exp-table thead { display: none; }
+  table.exp-table tbody tr {
+    margin: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  table.exp-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-alt);
+    border-block-end: 1px solid var(--line);
+  }
+  table.exp-table tbody td { border-block-end: 1px solid var(--line); }
+  table.exp-table tbody td::before {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-block-end: 2px;
+  }
+  table.exp-table tbody td:nth-child(2)::before { content: var(--label-2); }
+  table.exp-table tbody td:nth-child(3)::before { content: var(--label-3); }
+  table.exp-table tbody td:nth-child(4)::before { content: var(--label-4); }
+  table.exp-table tbody td:nth-child(5)::before { content: var(--label-5); }
+  table.exp-table tbody td:nth-child(6)::before { content: var(--label-6); }
+  table.exp-table tbody td:nth-child(7)::before { content: var(--label-7); }
+  table.exp-table tbody td:nth-child(8)::before { content: var(--label-8); }
+}
+
+/* Hypothesis grid */
+.hyp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+.hyp-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.hyp-card.cat-supported { border-inline-start: 4px solid var(--good-ink); }
+.hyp-card.cat-closed_reject { border-inline-start: 4px solid var(--bad-ink); }
+.hyp-card.cat-active { border-inline-start: 4px solid var(--warn-ink); }
+.hyp-card.cat-fragile, .hyp-card.cat-inconclusive { border-inline-start: 4px solid var(--warn-ink); }
+.hyp-card.cat-deferred { border-inline-start: 4px solid var(--info-ink); }
+.hyp-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.hyp-card h3 { margin: 0; font-size: 15px; line-height: 1.38; }
+.hyp-card p { margin: 0; font-size: 13.5px; }
+
+/* Native details accordion (no heading inside summary, custom rotated chevron) */
+.accordion { display: grid; gap: 10px; }
+.accordion-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-block-end: 10px; }
+.toggle-all-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.toggle-all-btn[aria-expanded="true"] .label-expand,
+.toggle-all-btn[aria-expanded="false"] .label-collapse { display: none; }
+
+.accordion details {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::before {
+  content: "";
+  inline-size: 0.65em;
+  block-size: 0.65em;
+  flex-shrink: 0;
+  border-inline-end: 2.2px solid currentColor;
+  border-block-end: 2.2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.accordion details[open] > summary::before {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accordion summary::before { transition: transform 0.2s ease; }
+  .accordion details::details-content {
+    transition: block-size 0.25s ease, content-visibility 0.25s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+.accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.accordion details:not([open])::details-content { block-size: 0; }
+.details-body {
+  padding: 0 16px 14px 36px;
+  display: grid;
+  gap: 8px;
+  font-size: 13.8px;
+}
+.details-body p { margin: 0; }
+
+/* Open question gate cards */
+.gate-grid { display: grid; gap: 14px; }
+.gate-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.gate-card.prio-immediate {
+  background: var(--surface);
+  border: 2px solid var(--warn-ink);
+}
+.gate-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-block-end: 8px; }
+.gate-card h3 { margin: 0 0 12px; font-size: 15.5px; line-height: 1.4; }
+.gate-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.opt-box {
+  border-radius: 9px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.opt-rec { background: var(--good-bg); border-color: var(--good-ink); }
+.opt-alt { background: var(--surface-alt); }
+.opt-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+  margin-block-end: 4px;
+  color: var(--muted);
+}
+.opt-rec .opt-title { color: var(--good-ink); }
+.opt-box p { margin: 0; }
+
+/* Update log */
+.log-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.log-item {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 13.5px;
+}
+.log-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--accent);
+}
+.log-content p { margin: 3px 0 0; color: var(--muted); }
+
+footer.foot {
+  border-block-start: 1px solid var(--line);
+  padding: 18px 0 32px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+footer.foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+}
+
+@media (max-width: 600px) {
+  .log-item { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="gov-banner" role="status">
+  <div class="wrap">
+    <span>⚠ 僅供個人離線研究與模擬（Research / Simulation Only · 無實盤下單或券商金鑰）</span>
+    <span>證據層級：<code>CRE_DEVELOPMENT_ONLY</code> · 新增 Strict PIT：<code>0</code> · E09 Holdout：<code>LOCKED · UNTOUCHED</code></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="brand">ETF Regime Lab · LIVING RESEARCH DASHBOARD</div>
+        <h1>0050 ETF 市場狀態預測、波動風險管理與研究進度儀表板</h1>
+        <p class="hero-sub">即時追蹤研究目標、已完成與否定假說、內生盲點修補及待裁定閘門；每完成一個研究或實作步驟即同步更新資料快照並重繪本頁。</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn" id="theme-toggle" aria-label="切換淺色或深色主題">主題：自動</button>
+        <button type="button" class="hero-btn" id="export-json">匯出 JSON 快照</button>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>更新時間：<code>2026-12-11T22:55:00+08:00</code></span>
+      <span>分支：<code>research/r04-temporal-amendment</code></span>
+      <span>有效決議：<code>ADR-045</code></span>
+      <span>保留基準：<code>Model-v0 (m4b-baseline · 5日±2%固定規則 — R07B −4.47% · 2026 −15.87%)</code></span>
+      <span>離線測試：<code>245 passed</code></span>
+      <span>快照雜湊：<code>5806f4692450</code></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="核心研究指標摘要" class="kpi-grid">
+    <article class="kpi-card tone-info"><p class="kpi-label">單一 0050 實證總結（含 2025–2026 OOS）</p><p class="kpi-value">波動有效·方向無解·擇時不穩</p><p class="kpi-detail">2026 波動預測強成立 (+1.074 QLIKE)，但方向仍預測 BEAR=0/445；兩年合併 ΔSharpe +0.039 (p=0.883) 不敵靜態配置</p></article>
+<article class="kpi-card tone-good"><p class="kpi-label">最終結案狀態</p><p class="kpi-value">已正式結案 · ADR-045</p><p class="kpi-detail">單一 0050 主動方向與波動擇時研究已正式收尾（R07B-CLOSE-C ＋ R08-OOS）；245 測試與獨立稽核 PASS，僅保留波動風險監控</p></article>
+<article class="kpi-card tone-neutral"><p class="kpi-label">R04–R07B 主確認 ＋ OOS 體檢</p><p class="kpi-value">0 / 29 · 2025–26 OOS</p><p class="kpi-detail">R04–R07B 0/29 觸發停損；2026 VT_VMX +0.237 (p=0.399) 卻於 2025 −0.310，兩年合併 +0.039 (p=0.883)</p></article>
+<article class="kpi-card tone-good"><p class="kpi-label">唯一強實證統計結構</p><p class="kpi-value">H20 波動持續 · OOS 亦成立</p><p class="kpi-detail">2026 波動飆 36.1% 時 HAR/OHLC QLIKE 大勝 VB0 (+0.94..+1.07，兩年 IC +0.456)，適作非交易性風險預警儀表</p></article>
+<article class="kpi-card tone-info"><p class="kpi-label">資料與 Holdout 護欄</p><p class="kpi-value">CRE 開發層 · E09 鎖定</p><p class="kpi-detail">新增 Strict PIT = 0 · 245 離線測試 · 2025–2026 標記已消耗 OOS · 零實盤／零金鑰</p></article>
+  </section>
+
+  <div class="tabs-shell">
+    <div class="tablist" role="tablist" aria-label="研究儀表板分頁">
+      <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0">1. 目標與研究路線</button>
+      <button type="button" role="tab" id="tab-experiments" aria-selected="false" tabindex="-1">2. 已測試與實作總表</button>
+      <button type="button" role="tab" id="tab-hypotheses" aria-selected="false" tabindex="-1">3. 假說結案與盲點稽核</button>
+      <button type="button" role="tab" id="tab-gates" aria-selected="false" tabindex="-1">4. 待決開放問題與日誌</button>
+    </div>
+
+    <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+      <div class="panel-inner">
+        <section class="section-card">
+          <div class="section-head">
+            <h2>研究目標與策略方向（Goal &amp; Direction）</h2>
+            <p class="section-note">目前階段：單一 0050 主動擇時研究正式結案（ADR-045 · E09 鎖定未消耗）</p>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h3>核心問題定義</h3>
+              <p>建構 ETF 無關（首選台灣 0050）之因果研究平台，嚴格驗證是否能以低自由度、可解釋之市場狀態或波動管理模型，在計入真實台灣 ETF 整張開盤交易、法定 0.1425% 手續費、0.1% 賣稅與 2× 摩擦壓力下，穩定超越買進持有（B1）與同曝險靜態被動基準（B4）。</p>
+            </div>
+            <div class="info-box">
+              <h3>現行研究方向（先 A → 後 B，設停損轉 C）</h3>
+              <p>歷經完整六輪預先登錄嚴格驗證（R04 Stage B、R05、R06 Core、R07A、R06-B、R07B，累計 0 / 29 通過，全數通過雙次確定性重跑與獨立無匯入稽核 PASS），單一 0050 研究已獲得高度確定且具高度實務價值的負向科學定論：(1) 方向預測於 R06-B 永久觸發硬停損；(2) 波動目標曝險縮放於 R07B 觸發硬停損（0/4；45 組高原全 &lt; +0.05；6 年 MaxDD 全數遜於靜態同曝險基準 B4_STATIC_MATCHED，且 B1_NO_REINV 靜態 91% 曝險於 CAGR、Sharpe 與 MaxDD 全面勝出）。依 ADR-043 硬停損條款，現停於最終結案關卡（R07B-CLOSE-C：依選項 C 正式收尾單一 0050 開發，完整保留 E09 holdout，未來若有需求另案依 FR-01 啟動多檔 ETF 橫斷面面板）。</p>
+            </div>
+            <div class="info-box">
+              <h3>實證現實校準（Reality Check）</h3>
+              <ul><li>R07B 於 5,000,000 TWD × 1,000 股台灣原生整張（2019–2024 連續 1,458 日）證實：前瞻 TXO IV 確於 2020 COVID 急跌將回撤壓低 −8.0 pp（19.98% vs 28.00%，ΔSharpe +0.2044），但 2022 聯準會升息緩跌熊市缺乏波動尖峰，導致四組策略 6 年 MaxDD（32.6%–33.1%）全數輸給同平均曝險零成本靜態基準（31.1%–32.1%）。</li>
+<li>全場唯一正點估之 VT_VMX_IV（base ΔSharpe +0.0196，Ledoit–Wolf p_lw = 0.811）在 2× 摩擦下即翻負（−0.0121），且 45 組敏感度高原無一達到 +0.05；僅首日買進、自然留存配息之 B1_NO_REINV（91% 平均曝險、總成本僅 11,962 TWD）在 CAGR（19.93%）、Sharpe（1.1065）與 MaxDD（30.88%）全面壓制主動波動擇時。</li>
+<li>既有 Model-v0（5 日 ±2% 固定規則）在真實台灣法定 0.1425% 手續費與 0.1% 賣稅下因 230 次高週轉 6 年虧損 −4.47%（總摩擦 313.5 萬 TWD、ΔSharpe = −1.1447 顯著劣化），徹底印證不提早升級或消耗正式 E09 holdout 的研究紀律價值。</li></ul>
+            </div>
+            <div class="info-box">
+              <h3>不可逾越治理護欄（Invariants）</h3>
+              <ul><li>僅限個人離線研究與模擬；嚴禁實盤下單、券商憑證、對外轉發或提交原始市場資料至 git。</li>
+<li>所有 R04–R07B 結果標註 CRE_DEVELOPMENT_ONLY；不自動升級 Strict PIT（新增 Strict PIT = 0）。</li>
+<li>ADR-041／ADR-043 全部硬停損生效（方向搜尋與波動擇時經濟開發皆已觸發硬停損），嚴禁事後調參、套用折扣翻案或引入槓桿。</li>
+<li>原 config/r04a/dataset-admission-matrix.csv、凍結之 R04–R07B / M4B 模組與正式 E09 holdout 維持零變動與零消耗。</li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h2>里程碑與研究進度管線（M0 → R07 → E09）</h2>
+            <p class="section-note">已結案 11 / 12 階段（92%）· 當前停於 R07 實作核准關卡</p>
+          </div>
+          <div class="progress-row">
+            <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="研究階段結案比例">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="filter-bar" role="group" aria-label="依狀態篩選研究路線" style="margin:0">
+              <button type="button" class="chip-btn roadmap-filter" data-filter="all" aria-pressed="true">全部 (12)</button>
+              <button type="button" class="chip-btn roadmap-filter" data-filter="closed" aria-pressed="false">已結案 (11)</button>
+              <button type="button" class="chip-btn roadmap-filter" data-filter="current" aria-pressed="false">目前關卡</button>
+              <button type="button" class="chip-btn roadmap-filter" data-filter="open" aria-pressed="false">後續待決／鎖定</button>
+            </div>
+          </div>
+          <ol class="timeline" id="roadmap-list">
+            <li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">01</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">基礎設施與帳本</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案</span><span class="adr-chip">ADR-005–008</span></div><h3>M0–M1 規格、雙軌驗收、合成帳本與離線資料適配器</h3><p>建立可重現環境、確定性逐日開盤帳本（除權息／拆分對帳）與離線 FinMind 適配器。</p><p class="artifact-ref">佐證檔案：<code>STATUS.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">02</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">早期訊號與規則</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案</span><span class="adr-chip">ADR-010–012</span></div><h3>M2–M3 因果事件消融、狀態機與 E06 模型比較</h3><p>E06 單特徵羅吉斯（48.24%）未達超越固定規則（46.98%）之 +2 pp 與回撤門檻，保留固定規則為基準；後續檢討確認 M3B 標籤有 15/20 日與過去重疊。</p><p class="artifact-ref">佐證檔案：<code>decisions/ADR-012.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">03</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">回測摩擦與重播</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案</span><span class="adr-chip">ADR-013–022</span></div><h3>M4A/M4B 摩擦與反向 ETF 檢核、M5 工作台與 E10 逐日重播</h3><p>Model-v0（0050/現金）在雙倍摩擦下反轉；00632R 反向映射四折大敗（−8.96% vs +5.19%）。完成 128 項工程測試與離線重播。</p><p class="artifact-ref">佐證檔案：<code>decisions/ADR-016.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">04</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">時點證據契約</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案</span><span class="adr-chip">ADR-031–032</span></div><h3>R04 Stage A（Strict PIT）與雙層 CRE 契約修訂</h3><p>建立 CRE（開發層，DC1 18:00 台北）與 Strict PIT（Q1–Q6 不變，新增 0）雙層架構；納入連續 2,364 日 0050-cre-long-2015-2024 與 18/18 件 T3 股息公告封存。</p><p class="artifact-ref">佐證檔案：<code>decisions/ADR-032.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">05</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">多期間報酬與風險</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案（0/7）</span><span class="adr-chip">ADR-033–034</span></div><h3>R04 Stage B：H20 報酬動能 OLS 與多尺度波動 NNLS</h3><p>線性動能 RM5/20/60/RMX MSE skill 全負；多尺度風險 VMX vs VM20 改善 +0.0237（5/6 折正）但 Bonf 99.286% 下界 −0.0074 跨零。</p><p class="artifact-ref">佐證檔案：<code>research/r04-stage-b-handoff.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">06</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">下行事件與半變異數</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案（0/6）</span><span class="adr-chip">ADR-035–036</span></div><h3>R05：H5 下行事件 T3-X-ER 與 H20 下側半變異數</h3><p>D1 羅吉斯因跨年基底率漂移（5.5%–39.0%）與右偏 RV 飽和導致 Brier Skill 全負；D2 SM_MULTI 5/6 折勝過 SM_RVN20（+0.0290）與 SB0（+0.0700），Bonf 下界微跨零。</p><p class="artifact-ref">佐證檔案：<code>research/r05-handoff.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">07</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">本地跨斷面增量</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案（0/4）</span><span class="adr-chip">ADR-037–038</span></div><h3>R06 Core：零下載本地 TAIEX 收盤純增量驗證</h3><p>4 項純增量 0/4（對照 0/12）；除息窗敏感度證明 R6-V1/R6-S1 表面增益集中於 20 日除息窗（n=240），一般日失效。同時確認 VMX vs VB0 6/6 折通過。</p><p class="artifact-ref">佐證檔案：<code>research/r06-handoff.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">08</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">內生重設與三態</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案（0/4 · ADR-040）</span><span class="adr-chip">ADR-038–040</span></div><h3>R07A（選項 A）：QLIKE-GLM 重設與純未來 H20 三態基準</h3><p>216 測試、check_e10 與無匯入稽核 PASS；主確認 0/4（對照 0/12）。窮盡證實純內生 OHLC 無法預測 H20 BEAR（0/1,332），衰減先驗反鞭 −0.0193。</p><p class="artifact-ref">佐證檔案：<code>research/r07-handoff.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">09</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">正交外部因子驗證</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案（0/4 · ADR-042）</span><span class="adr-chip">ADR-040–042</span></div><h3>R06-B（選項 B）：BFI82U 與 TX/TXO 封存、純離線驗證與硬停損結案</h3><p>77 檔封存對帳 0 TWD / 0 口誤差；222 測試與無匯入稽核 PASS。觸發方向硬停損（BEAR=0/329、10/10 消融全負）永久結束單一 0050 方向搜尋；TXO ATM IV 折內 IC +0.1665（6/6 正）惟 2024 單折偏離未過 Bonf。</p><p class="artifact-ref">佐證檔案：<code>research/r06b-handoff.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">10</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">波動管理經濟驗證</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案觸發硬停損（0/4）</span><span class="adr-chip">ADR-043</span></div><h3>R07B：原生整張 5M 波動目標曝險管理經濟驗證與硬停損判定</h3><p>零新下載、6,660 筆預測等價 4.9996e-13、235 測試、check_e10、7 檔雙重播位元一致與獨立無匯入稽核 PASS。主確認 0/4（累計 0/29）觸發硬停損：TXO 僅於 2020 急跌減回撤 −8.0 pp，2022 緩跌全數輸給靜態同曝險基準；B1_NO_REINV 全面勝出；Model-v0 法定費率 6 年虧 −4.47%。</p><p class="artifact-ref">佐證檔案：<code>research/r07b-handoff.md</code></p></div></li>
+<li class="timeline-item status-closed" data-status="closed"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">11</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">2025–2026 凍結樣本外檢驗</span><span class="badge badge-closed"><span class="badge-glyph" aria-hidden="true">✓</span>已結案 · 樣本外已消耗</span><span class="adr-chip">ADR-044–045</span></div><h3>R08-OOS：2024 年底凍結模型於 2025–2026 真實資料體檢（含 1 拆 4 分割）</h3><p>抓取封存 TWSE 466 日 (2025-01-02..2026-12-11)＋FinMind 4/4 配息與 2025-06-18 1拆4分割。245 測試與無匯入稽核 Checks 2–6/workspace Check 1 PASS（外部 57/57 OK）。2026 波動預測大勝 VB0 (+1.074 QLIKE)，但方向 BEAR=0/445、Model-v0 −15.87%、兩年經濟 VT_VMX ΔSharpe +0.039 (p=0.883) 且 MaxDD 遜靜態基準。</p><p class="artifact-ref">佐證檔案：<code>research/r08-oos-handoff.md</code></p></div></li>
+<li class="timeline-item status-locked" data-status="locked"><div class="timeline-rail" aria-hidden="true"><span class="timeline-node">12</span></div><div class="timeline-body"><div class="timeline-top"><span class="phase-tag">正式結案與鎖定</span><span class="badge badge-locked"><span class="badge-glyph" aria-hidden="true">⊘</span>正式結案 · E09 鎖定</span><span class="adr-chip">ADR-045</span></div><h3>單一 0050 研究正式結案（ADR-045 · E09 Holdout 完整保留未消耗）</h3><p>Owner 已核准依 ADR-045 正式結案單一 0050 主動方向與波動擇時研究；正式 E09 holdout 全程零接觸、零消耗；未來若有需求另案啟動 FR-01 多檔 ETF 橫斷面面板。</p><p class="artifact-ref">佐證檔案：<code>decisions/ADR-045.md</code></p></div></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-experiments" aria-labelledby="tab-experiments" hidden="until-found">
+      <div class="panel-inner">
+        <section class="section-card">
+          <div class="section-head">
+            <h2>歷次實證實驗與實作驗證總表</h2>
+            <p class="section-note">全數為離線開發驗證數據（嚴格未接觸正式 E09 Holdout）</p>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="chip-btn exp-filter" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip-btn exp-filter" data-filter="closed_reject" aria-pressed="false">已否定／未過</button>
+            <button type="button" class="chip-btn exp-filter" data-filter="supported" aria-pressed="false">實證支持</button>
+            <button type="button" class="chip-btn exp-filter" data-filter="inconclusive,fragile" aria-pressed="false">接近門檻／脆弱</button>
+            <button type="button" class="chip-btn exp-filter" data-filter="active" aria-pressed="false">R07 待實作</button>
+            <input type="search" class="search-input" id="exp-search" placeholder="關鍵字篩選（如 VMX、除息、00632R、R07…）" aria-label="搜尋實驗紀錄">
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="exp-table-caption" class="table-wrapper">
+            <table class="exp-table">
+              <caption id="exp-table-caption">0050 ETF 歷次實證實驗結果、信賴區間與判定狀態（窄螢幕自動轉卡片版面）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">階段／實驗</th>
+                  <th scope="col">預測目標</th>
+                  <th scope="col">模型與控制組</th>
+                  <th scope="col">樣本與折次</th>
+                  <th scope="col">核心指標與結果</th>
+                  <th scope="col">信賴區間／折次一致性</th>
+                  <th scope="col">判定狀態</th>
+                  <th scope="col">佐證檔案</th>
+                </tr>
+              </thead>
+              <tbody id="exp-tbody">
+                <tr data-verdict="closed_reject" data-search="m3b · e06 h5 確認之 20 日三態分類（含 15/20 過去重疊） 單特徵 l2 logistic vs 5 日 ±2% 固定規則 48.24% vs 46.98% (+1.25 pp) 未達 +2 pp 門檻、ci 跨零、回撤增幅超限"><th scope="row">M3B · E06</th><td>H5 確認之 20 日三態分類（含 15/20 過去重疊）</td><td>單特徵 L2 Logistic vs 5 日 ±2% 固定規則</td><td class="num">0050 · 2018–2024 · 4 折 (n=1,902)</td><td class="num"><strong>Balanced Accuracy</strong><br>48.24% vs 46.98% (+1.25 pp)</td><td>未達 +2 pp 門檻、CI 跨零、回撤增幅超限</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>未升級（保留規則）</span></td><td><code>decisions/ADR-012.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="m4a / m4b 0050/現金摩擦壓力與 00632r 反向映射（含稅） model-v0 固定規則 · 0050/00632r vs b4 2× 摩擦 −1.14 pp · 00632r −8.96% vs +5.19% 雙倍摩擦反轉；00632r 0/4 折勝出；r07b 進一步證實法定費率下 model-v0 6 年虧 −4.47%"><th scope="row">M4A / M4B</th><td>0050/現金摩擦壓力與 00632R 反向映射（含稅）</td><td>Model-v0 固定規則 · 0050/00632R vs B4</td><td class="num">0050 + 00632R · 2018–2024 · 4 折</td><td class="num"><strong>平均淨報酬</strong><br>2× 摩擦 −1.14 pp · 00632R −8.96% vs +5.19%</td><td>雙倍摩擦反轉；00632R 0/4 折勝出；R07B 進一步證實法定費率下 Model-v0 6 年虧 −4.47%</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>摩擦脆弱／反向否定</span></td><td><code>research/r07b-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r04 stage b h20 經濟報酬 t2-x-er 與風險 economic_open_risk ols 動能 (p-r1..r4) · nnls 風險 (p-v1..v3) 報酬全負 (−0.0012 至 −0.0119) · p-v3 +0.0237 0/7 正式通過（p-v3 5/6 折正惟 bonf 下界 −0.0074）"><th scope="row">R04 Stage B</th><td>H20 經濟報酬 T2-X-ER 與風險 economic_open_risk</td><td>OLS 動能 (P-R1..R4) · NNLS 風險 (P-V1..V3)</td><td class="num">CRE_LONG_6F · 6 折 (n=1,332)</td><td class="num"><strong>MSE Skill / QLIKE 改善</strong><br>報酬全負 (−0.0012 至 −0.0119) · P-V3 +0.0237</td><td>0/7 正式通過（P-V3 5/6 折正惟 Bonf 下界 −0.0074）</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>0/7 通過（已結案）</span></td><td><code>research/r04-stage-b-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r05 · d1 &amp; d2 h5 下行事件 t3-x-er 與 h20 下側半變異數 l2 logistic (d1) · nnls sm_multi (d2) d1 全負 (−0.0058 至 −0.0274) · r5-s3 +0.0290 0/6 正式通過（d1 基底率漂移；d2 bonf 下界微跨零）"><th scope="row">R05 · D1 &amp; D2</th><td>H5 下行事件 T3-X-ER 與 H20 下側半變異數</td><td>L2 Logistic (D1) · NNLS SM_MULTI (D2)</td><td class="num">CRE_LONG_6F · 6 折 (n=1,428 / 1,338)</td><td class="num"><strong>Brier Skill / QLIKE 改善</strong><br>D1 全負 (−0.0058 至 −0.0274) · R5-S3 +0.0290</td><td>0/6 正式通過（D1 基底率漂移；D2 Bonf 下界微跨零）</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>0/6 通過（已結案）</span></td><td><code>research/r05-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r06 core h20 風險／半變異數／報酬之 taiex 純增量 vmx+taiex_3f · sm+taiex_3f · ridge rs20/3f v1 +0.0065 · s1 +0.0387 · r1/r2 負 0/4 主通過（0/12 對照）；非除息日 v1 −0.0116 / s1 +0.0092（除息假象）"><th scope="row">R06 Core</th><td>H20 風險／半變異數／報酬之 TAIEX 純增量</td><td>VMX+TAIEX_3F · SM+TAIEX_3F · Ridge RS20/3F</td><td class="num">CRE_LONG_6F · 6 折 (n=1,332 / 1,338)</td><td class="num"><strong>QLIKE 改善 / MSE Skill</strong><br>V1 +0.0065 · S1 +0.0387 · R1/R2 負</td><td>0/4 主通過（0/12 對照）；非除息日 V1 −0.0116 / S1 +0.0092（除息假象）</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>0/4 通過（除息假象）</span></td><td><code>research/r06-handoff.md</code></td></tr>
+<tr data-verdict="supported" data-search="r06–r06b 診斷 h20 經濟風險（多尺度／txo 隱波 vs 均值基準 vb0） vmx · qlike_har_cc · vmx+iv_sq · qlike_har_cc+iv vs vb0 內生 +0.1179/+0.1100 · 含 txo +0.1532/+0.1634 全部 6/6 折全正 · bonf 98.75% ci 均嚴格 &gt; +0.0205（統計訊號成立，但未轉化為經濟超額）"><th scope="row">R06–R06B 診斷</th><td>H20 經濟風險（多尺度／TXO 隱波 vs 均值基準 VB0）</td><td>VMX · QLIKE_HAR_CC · VMX+IV_SQ · QLIKE_HAR_CC+IV vs VB0</td><td class="num">CRE_LONG_6F · 6 折 (n=1,332)</td><td class="num"><strong>配對 QLIKE 改善</strong><br>內生 +0.1179/+0.1100 · 含 TXO +0.1532/+0.1634</td><td>全部 6/6 折全正 · Bonf 98.75% CI 均嚴格 &gt; +0.0205（統計訊號成立，但未轉化為經濟超額）</td><td><span class="badge badge-supported"><span class="badge-glyph" aria-hidden="true">★</span>統計波動訊號成立</span></td><td><code>research/r06b-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r07a · v &amp; r h20 qlike-glm／rs 重設 ＋ 純未來 h20 三態（內生） qlike_har_cc / rs_decay · softmax_exp / decay v1 −0.0079 · v2 −0.0243 · r1 −0.0059 · r2 −0.0133 0/4 通過（對照 0/12）；bear 預測 0 次；衰減先驗反鞭 −0.0193"><th scope="row">R07A · V &amp; R</th><td>H20 QLIKE-GLM／RS 重設 ＋ 純未來 H20 三態（內生）</td><td>QLIKE_HAR_CC / RS_DECAY · SOFTMAX_EXP / DECAY</td><td class="num">CRE_LONG_6F · 6 折 (n=1,332)</td><td class="num"><strong>QLIKE 改善 / 多類 Brier Skill</strong><br>V1 −0.0079 · V2 −0.0243 · R1 −0.0059 · R2 −0.0133</td><td>0/4 通過（對照 0/12）；BEAR 預測 0 次；衰減先驗反鞭 −0.0193</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>0/4 通過（已結案）</span></td><td><code>research/r07-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r06-b · v &amp; r txo 合成遠期 atm iv ＋ bfi82u／txo 三態純增量 cc+iv · vmx+iv_sq · regime_flow (t-1) · regime_deriv (t) v1 +0.0534 · v2 +0.0353 · r1 −0.0156 · r2 −0.0051 0/4 通過（對照 0/12）；bear=0/329、10/10 消融全負 → 永久關閉方向搜尋"><th scope="row">R06-B · V &amp; R</th><td>TXO 合成遠期 ATM IV ＋ BFI82U／TXO 三態純增量</td><td>CC+IV · VMX+IV_SQ · REGIME_FLOW (t-1) · REGIME_DERIV (t)</td><td class="num">CRE_LONG_6F · 6 折 (n=1,332)</td><td class="num"><strong>QLIKE 改善 / 多類 Brier Skill</strong><br>V1 +0.0534 · V2 +0.0353 · R1 −0.0156 · R2 −0.0051</td><td>0/4 通過（對照 0/12）；BEAR=0/329、10/10 消融全負 → 永久關閉方向搜尋</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>0/4 通過（方向硬停損）</span></td><td><code>research/r06b-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r07b · 主確認 6 年連續台灣原生整張 5m 波動目標曝險縮放（法定費稅） vt_vmx · vt_qlike_cc · vt_qlike_cc_iv · vt_vmx_iv vs b1 / b4_static v1 −0.0281 · v2 −0.0042 · v3 −0.0120 · v4 +0.0196 (p=0.81) 0/4 通過（2× 全負、maxdd 全遜靜態 b4、45 組高原全 &lt; +0.05）→ 觸發經濟硬停損"><th scope="row">R07B · 主確認</th><td>6 年連續台灣原生整張 5M 波動目標曝險縮放（法定費稅）</td><td>VT_VMX · VT_QLIKE_CC · VT_QLIKE_CC_IV · VT_VMX_IV vs B1 / B4_STATIC</td><td class="num">CRE_LONG_6F · 2019–2024 連續 1,458 日（5M × 1,000 股）</td><td class="num"><strong>ΔSharpe（非分層＋Ledoit–Wolf）＋ MaxDD ＋ 2×摩擦</strong><br>V1 −0.0281 · V2 −0.0042 · V3 −0.0120 · V4 +0.0196 (p=0.81)</td><td>0/4 通過（2× 全負、MaxDD 全遜靜態 B4、45 組高原全 &lt; +0.05）→ 觸發經濟硬停損</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>0/4 通過（經濟硬停損）</span></td><td><code>research/r07b-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r07b · 基準對照 靜態無換手 vs 無模型波動 vs model-v0（同 5m 法定費稅帳本） b1 · b1_no_reinv (91%) · vt_rv20_clean · model_v0 b1_no_reinv 19.93% / 1.1065 / 30.88% · model_v0 −0.79% / −0.041 靜態 b1_no_reinv（1 筆成本 1.2 萬）全面勝出；model_v0 230 筆成本 313.5 萬顯著劣化 (p=0.028)"><th scope="row">R07B · 基準對照</th><td>靜態無換手 vs 無模型波動 vs Model-v0（同 5M 法定費稅帳本）</td><td>B1 · B1_NO_REINV (91%) · VT_RV20_CLEAN · MODEL_V0</td><td class="num">CRE_LONG_6F · 2019–2024 連續 1,458 日（5M × 1,000 股）</td><td class="num"><strong>CAGR / Sharpe / MaxDD / 總成本</strong><br>B1_NO_REINV 19.93% / 1.1065 / 30.88% · MODEL_V0 −0.79% / −0.041</td><td>靜態 B1_NO_REINV（1 筆成本 1.2 萬）全面勝出；MODEL_V0 230 筆成本 313.5 萬顯著劣化 (p=0.028)</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>靜態基準全面勝出</span></td><td><code>research/r07b-handoff.md</code></td></tr>
+<tr data-verdict="supported" data-search="r08-oos · 2026（track v/r） 2024-12-31 凍結模型外樣本統計預測（2026-01-02..11-12） qlike_har_cc / ohlc_exp / vmx vs vb0 · softmax vs rb_freq v: +1.0744 / +0.9365 [+0.465, +1.415] · r: mbss −0.0214 2026 波動預測大勝 vb0；兩年 ic +0.456 (2.42×)，但方向預測 bear = 0 / 445"><th scope="row">R08-OOS · 2026（Track V/R）</th><td>2024-12-31 凍結模型外樣本統計預測（2026-01-02..11-12）</td><td>QLIKE_HAR_CC / OHLC_EXP / VMX vs VB0 · SOFTMAX vs RB_FREQ</td><td class="num">0050 · OOS_2026 (n=207) / OOS_2025_2026 (n=445)</td><td class="num"><strong>QLIKE 改善 (95% CI) / MBSS</strong><br>V: +1.0744 / +0.9365 [+0.465, +1.415] · R: MBSS −0.0214</td><td>2026 波動預測大勝 VB0；兩年 IC +0.456 (2.42×)，但方向預測 BEAR = 0 / 445</td><td><span class="badge badge-supported"><span class="badge-glyph" aria-hidden="true">★</span>波動成立／方向無效</span></td><td><code>research/r08-oos-handoff.md</code></td></tr>
+<tr data-verdict="closed_reject" data-search="r08-oos · 2025–2026 經濟 2024 凍結模型 5m/1m 原生整張實證（2026 vs 2025 vs 2年合併） vt_vmx · vt_qlike_cc · vt_rv20 · model_v0 vs b1 / b4_static 2026 vt_vmx +0.237 (p=0.40) · 2025 −0.310 · 2年 +0.039 (p=0.88) 2026 砍回撤 −6.3 pp 但檢定力不足；2025 踏空反轉；2年 maxdd 遜靜態 b4；model-v0 −15.87%"><th scope="row">R08-OOS · 2025–2026 經濟</th><td>2024 凍結模型 5M/1M 原生整張實證（2026 vs 2025 vs 2年合併）</td><td>VT_VMX · VT_QLIKE_CC · VT_RV20 · MODEL_V0 vs B1 / B4_STATIC</td><td class="num">0050 · 2026 (228d) · 2025 (238d) · 2025–26 (466d)</td><td class="num"><strong>ΔSharpe (p_lw) / MaxDD / CAGR</strong><br>2026 VT_VMX +0.237 (p=0.40) · 2025 −0.310 · 2年 +0.039 (p=0.88)</td><td>2026 砍回撤 −6.3 pp 但檢定力不足；2025 踏空反轉；2年 MaxDD 遜靜態 B4；Model-v0 −15.87%</td><td><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>單年亮眼·兩年不穩</span></td><td><code>research/r08-oos-handoff.md</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-hypotheses" aria-labelledby="tab-hypotheses" hidden="until-found">
+      <div class="panel-inner">
+        <section class="section-card">
+          <div class="section-head">
+            <h2>研究假說證偽與結案帳本（Hypothesis Ledger）</h2>
+            <p class="section-note">負向發現與正向發現同等保留，不隱藏失敗實驗</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="篩選假說狀態">
+            <button type="button" class="chip-btn hyp-filter" data-filter="all" aria-pressed="true">全部假說</button>
+            <button type="button" class="chip-btn hyp-filter" data-filter="closed_reject" aria-pressed="false">已否定結案</button>
+            <button type="button" class="chip-btn hyp-filter" data-filter="supported" aria-pressed="false">實證支持</button>
+            <button type="button" class="chip-btn hyp-filter" data-filter="inconclusive,fragile" aria-pressed="false">接近門檻／脆弱</button>
+            <button type="button" class="chip-btn hyp-filter" data-filter="active,deferred" aria-pressed="false">R07 進行／延後</button>
+          </div>
+          <div class="hyp-grid" id="hyp-grid">
+            <article class="hyp-card cat-closed_reject" data-category="closed_reject"><div class="hyp-head"><span class="id-chip">H-MOM</span><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>已否定結案</span></div><h3>單靠 0050 過去 5–60 日收盤價線性動能可預測未來 5–20 日報酬</h3><p class="hyp-evidence"><strong>實證依據：</strong>R04 Stage B（P-R1..R4）與 R06 X3（RET_M20）外樣本 MSE skill 全面為負（−0.0012 至 −0.0119）。</p><p class="hyp-implication"><strong>研究處置：</strong>停止以純收盤線性動能預測短線報酬點估。</p></article>
+<article class="hyp-card cat-closed_reject" data-category="closed_reject"><div class="hyp-head"><span class="id-chip">H-INV</span><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>已否定結案</span></div><h3>在 BEAR 狀態以反向 ETF（00632R）取代現金可提升風險調整後報酬</h3><p class="hyp-evidence"><strong>實證依據：</strong>M4B E07 含稅四折全部大幅落後（平均淨報酬 −8.96% vs 0050/現金 +5.19%）。</p><p class="hyp-implication"><strong>研究處置：</strong>永久排除反向 ETF 持有映射。</p></article>
+<article class="hyp-card cat-closed_reject" data-category="closed_reject"><div class="hyp-head"><span class="id-chip">H-TAIEX</span><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>已否定結案</span></div><h3>加入本地 TAIEX 加權指數收盤（MKT_RV20/DISP20/RS20）可帶來穩健跨斷面增量訊號</h3><p class="hyp-evidence"><strong>實證依據：</strong>R06 Core 主確認 0/4、對照 0/12；表面增益集中於 20 日除息窗，非除息一般日失效。</p><p class="hyp-implication"><strong>研究處置：</strong>大盤收盤對 0050 無純跨斷面增量。</p></article>
+<article class="hyp-card cat-closed_reject" data-category="closed_reject"><div class="hyp-head"><span class="id-chip">H-R07-R06B-DIR</span><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>方向硬停損（ADR-042 永久結案）</span></div><h3>以純內生 0050 OHLC、TWSE BFI82U 法人籌碼或 TAIFEX TXO 選擇權結構，可預測未來 20 日 BULL / FLAT / BEAR 方向機率</h3><p class="hyp-evidence"><strong>實證依據：</strong>R07A（0/2）與 R06-B（0/2；R6B-R1 Bonf 嚴格為負）所有方向模型於 6/6 折退縮 alpha=1.0、預測 BEAR = 0/329，且 10/10 敏感度消融全負。</p><p class="hyp-implication"><strong>研究處置：</strong>永久終止單一 0050 方向訊號搜尋。</p></article>
+<article class="hyp-card cat-closed_reject" data-category="closed_reject"><div class="hyp-head"><span class="id-chip">H-MODELV0</span><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>已實證否定（R07B 法定費率潰敗）</span></div><h3>Model-v0（5 日 ±2% 價差固定規則）能在台灣真實法定費稅與摩擦下提供正超額價值</h3><p class="hyp-evidence"><strong>實證依據：</strong>R07B 實測 5M 原生整張 6 年帳本：230 次換手累計成本 313.5 萬 TWD（62.7% 本金），6 年淨報酬 −4.47%、ΔSharpe = −1.1447（Bonf 98.75% [−2.396, −0.034] 嚴格為負），2× 摩擦更虧 −44.88%。</p><p class="hyp-implication"><strong>研究處置：</strong>徹底否定作為可部署策略，永不送入正式 E09 holdout。</p></article>
+<article class="hyp-card cat-closed_reject" data-category="closed_reject"><div class="hyp-head"><span class="id-chip">H-R07B-VOLTARGET</span><span class="badge badge-closed_reject"><span class="badge-glyph" aria-hidden="true">✕</span>觸發經濟硬停損（ADR-043）</span></div><h3>將已實證之 0050 波動風險引擎接入低自由度倒數波動曝險縮放，於台灣原生整張法定費稅下可穩定超越買進持有（B1）與靜態同曝險組合（B4）</h3><p class="hyp-evidence"><strong>實證依據：</strong>R07B 主確認 0/4（VT_VMX −0.0281、VT_QLIKE_CC −0.0042、VT_QLIKE_CC_IV −0.0120、VT_VMX_IV +0.0196 p=0.811 且 2× 翻負 −0.0121）；6 年 MaxDD（32.6%–33.1%）全數輸給靜態同曝險基準（31.1%–32.1%）；45 組高原全 &lt; +0.05；靜態 B1_NO_REINV 全面勝出。</p><p class="hyp-implication"><strong>研究處置：</strong>觸發 ADR-043 硬停損：建議以選項 C 正式收尾單一 0050 擇時研究，僅保留波動引擎作為非交易性風險預警儀表。</p></article>
+<article class="hyp-card cat-supported" data-category="supported"><div class="hyp-head"><span class="id-chip">H-VOL</span><span class="badge badge-supported"><span class="badge-glyph" aria-hidden="true">★</span>統計成立（宜作風險預警儀表）</span></div><h3>過去多尺度收盤波動率與前瞻 TXO 價平隱含波動能可靠預測未來 20 日 0050 波動狀態並辨識 2020 類型之急速波動危機</h3><p class="hyp-evidence"><strong>實證依據：</strong>VMX (+0.1179)、QLIKE_HAR_CC (+0.1100) 與含 TXO 模型 (+0.1532/+0.1634) 皆 6/6 折勝 VB0；TXO 折內 IC +0.1665 且於 2020 COVID 單年減回撤 −8.0 pp（19.98% vs 28.00%）。</p><p class="hyp-implication"><strong>研究處置：</strong>雖不足以支撐高換手擇時超額，但具明確風險監控與壓力預警價值。</p></article>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="bs-heading">
+          <div class="accordion-bar">
+            <div>
+              <h2 id="bs-heading" style="margin:0;font-size:18px;">七大已診斷內生盲點與 R07 修正對照</h2>
+              <p class="section-note" style="margin-top:4px;">由 2026-12-11 跨輪凍結產物唯讀稽核定位；點擊展開各盲點與修正機制</p>
+            </div>
+            <button type="button" class="toggle-all-btn" id="bs-toggle-all" aria-expanded="false">
+              <span class="label-expand">全部展開</span>
+              <span class="label-collapse">全部收合</span>
+            </button>
+          </div>
+          <div class="accordion" id="bs-accordion">
+            <details open><summary><span class="id-chip">BS-1</span><span class="summary-text">快跌危機有效 vs 緩跌熊市失效（R07B 核心經濟發現）</span></summary><div class="details-body"><p><strong>已證實盲點：</strong>波動管理在 2020 COVID 閃崩（TXO 壓低回撤 −8.0 pp）與 2024-08 閃崩有效，但在 2022 聯準會升息緩跌熊市因缺乏波動尖峰無法顯著減倉，導致 6 年最大回撤全面輸給同平均曝險靜態現金。</p><p><strong>R07 修正機制：</strong>R07B 以 B4_STATIC_MATCHED 與 B1_NO_REINV 徹底拆解此結構，避免被單一 2020 危機年視覺效果誤導。</p></div></details>
+<details open><summary><span class="id-chip">BS-2</span><span class="summary-text">統計預測力不等於扣費稅後之經濟超額（R06-B → R07B 完整印證）</span></summary><div class="details-body"><p><strong>已證實盲點：</strong>即使 TXO ATM IV 將折內波動排序 IC 由 −0.0892 推升至 +0.1665（6/6 正），其較高的換手率（71–94 筆、24.9–29.3 萬 TWD 摩擦）在 2× 壓力下反將微弱正點估（+0.0196）打成負值（−0.0121）。</p><p><strong>R07 修正機制：</strong>R07B 堅持保守法定 0.1425% 手續費＋0.1% 賣稅＋2× 摩擦，並檢核 45 組敏感度高原確認零穩健超額。</p></div></details>
+<details><summary><span class="id-chip">BS-3</span><span class="summary-text">台灣原生整張 09:00 合規與應計股息會計（R07B 工程完備）</span></summary><div class="details-body"><p><strong>已證實盲點：</strong>TWSE 盤中零股遲至 2020-10-26 上線且首盤為 09:10；且未計入除息應收股息會造成除息日假性 −2.5% 暴跌。同時以 5M 原生整張、1M 風格化整股與 100k M4B 驗證均得出一致負向結論。</p><p><strong>R07 修正機制：</strong>全部 52,488 筆逐日帳本與 2,600 筆成交通過獨立無匯入零誤差對帳與 AST 零網路稽核。</p></div></details>
+<details><summary><span class="id-chip">BS-4</span><span class="summary-text">Model-v0 固定 20 元手續費低估真實高週轉成本（R07B 重大揭露）</span></summary><div class="details-body"><p><strong>已證實盲點：</strong>M4A/M4B 舊口徑以 10 萬本金固定 20 元手續費掩蓋了 19.6× 年化高週轉的真實代價；切換至 500 萬台灣法定 0.1425% 費率後，Model-v0 6 年大虧 −4.47%（2× 摩擦虧 −44.88%）。</p><p><strong>R07 修正機制：</strong>正式紀錄於 R07B 交付報告，永久杜絕誤信舊固定規則之風險。</p></div></details>
+<details><summary><span class="id-chip">BS-5</span><span class="summary-text">單一 ETF × 6 年樣本與台積電權重集中天花板（最終確認）</span></summary><div class="details-body"><p><strong>已證實盲點：</strong>單一 0050 僅約 24 個不重疊 60 日區塊、2 次大型熊市，且 2024 年台積電佔比逾 55%；全六輪 0/29 結果高度一致且具科學說服力。</p><p><strong>R07 修正機制：</strong>遵循 ADR-043 硬停損收尾單一 0050 開發；若未來另起新案，須改以 FR-01 多檔 ETF 橫斷面面板設計。</p></div></details>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-gates" aria-labelledby="tab-gates" hidden="until-found">
+      <div class="panel-inner">
+        <section class="section-card">
+          <div class="section-head">
+            <h2>立即待 Owner 裁定：R07 實作核准關卡（R7-Q1 至 R7-Q4）</h2>
+            <p class="section-note">四項全選方案 A 即依獨立審查修訂版 <code>v1.1-draft</code> 啟動離線實作</p>
+          </div>
+          <div class="gate-grid">
+            <article class="gate-card prio-immediate"><div class="gate-head"><span class="id-chip">NEXT-FR01-OR-ARCHIVE</span><span class="badge badge-immediate"><span class="badge-glyph" aria-hidden="true">!</span>已結案（ADR-045）· 未來可選方向</span></div><h3>單一 0050 主動方向／波動擇時研究已依 ADR-045 正式結案，後續是否有其他量化題目待展開？</h3><div class="gate-options"><div class="opt-box opt-rec"><span class="opt-title">建議預設方案</span><p>單一 0050 研究至此完整封存收尾（僅保留 QLIKE_HAR_OHLC_EXP／VMX 作非交易性風險監控儀表）。若未來欲啟動新一輪量化研究，建議另案提出 FR-01 多檔 ETF 橫斷面面板設計與獨立 ADR 審查。</p></div><div class="opt-box opt-alt"><span class="opt-title">替代方案與取捨</span><p>亦可維持現行靜態基準架構，不再額外開立單一 ETF 擇時專案。</p></div></div></article>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h2>中長期開放關卡與治理條件</h2>
+            <p class="section-note">受各自獨立 Owner Gate 管制，禁止未授權跨關</p>
+          </div>
+          <div class="gate-grid">
+            <article class="gate-card prio-standing"><div class="gate-head"><span class="id-chip">GATE-PIT-E09</span><span class="badge badge-standing"><span class="badge-glyph" aria-hidden="true">◈</span>長期治理關卡（已完整保全）</span></div><h3>單一 0050 正式 E09 Holdout 處置狀態？</h3><div class="gate-options"><div class="opt-box opt-rec"><span class="opt-title">建議預設方案</span><p>維持 LOCKED · UNTOUCHED（全程零消耗），不為無開發優勢之策略浪費最終檢驗樣本。</p></div><div class="opt-box opt-alt"><span class="opt-title">替代方案與取捨</span><p>僅於未來新立多 ETF 面板或全新資料／假說專案並重新通過完整開發閘門後另行定義。</p></div></div></article>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h2>步驟完成與儀表板更新紀錄（Step Update Log）</h2>
+            <p class="section-note">重繪指令：<code>python3 -m scripts.render_dashboard</code></p>
+          </div>
+          <ol class="log-list">
+            <li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>正式結案單一 0050 主動擇時研究並完成本地 Git 提交（ADR-045）</strong><p>Owner 核准正式結案（R07B-CLOSE-C 與 R08-OOS 後最終收尾）並授權建立本地 Git commit（不 push）。保留 Model-v0 不升級、正式 E09 holdout 鎖定未消耗，僅保留波動風險引擎作非交易性預警雷達。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R08-OOS · 2024 年底凍結模型於 2025–2026 真實樣本外檢驗（ADR-044）</strong><p>抓取封存 TWSE 466 日＋FinMind 4/4 配息與 2025-06-18 1 拆 4 分割（57/57 SHA256SUMS OK），245 測試與無匯入稽核 Checks 2–6/workspace Check 1 PASS。2026 波動預測大勝 VB0 (+1.074 QLIKE)，惟方向 BEAR=0/445、Model-v0 2026 −15.87%、VT_VMX 2026 +0.237 (p=0.40) 但 2025 −0.310，兩年合併 +0.039 (p=0.883) 仍不敵靜態配置。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R07B 波動管理經濟驗證、獨立無匯入稽核 PASS 與經濟硬停損判定（ADR-043）</strong><p>零新下載完成 5M 台灣原生整張 6 年連續帳本（1,458 日）、235 測試、check_e10、7 檔雙重播位元一致與獨立無匯入稽核 PASS。主確認 0/4（累計 0/29）觸發硬停損（2022 緩跌與費稅使 6 年 MaxDD 全遜靜態基準，B1_NO_REINV 全面勝出，Model-v0 法定費率 6 年虧 −4.47%）。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R06-B 外部封存、純離線驗證、獨立無匯入稽核 PASS 與正式結案（ADR-041 / ADR-042）</strong><p>階段一封存 77 檔（0 TWD / 0 口誤差）；階段二通過 222 測試與無匯入稽核 PASS。主確認 0/4 觸發方向硬停損，Owner 裁定 R06B-CLOSE-A 永久結束單一 0050 方向搜尋並授權 R07B。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R06 Core 結案（ADR-038）、R07A 完成與結案（ADR-039 / ADR-040）</strong><p>完成 R07A（216 測試、check_e10、無匯入稽核 PASS），主確認 0/4（純內生預測 BEAR=0/1,332）。Owner 裁定 R07-CLOSE-A 結案 R07A 並啟動 R06-B。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-10</time><div class="log-content"><strong>R06 Core（本地 TAIEX）驗證完成</strong><p>乾淨暫存 clone 通過 206 測試與 30 檔逐位元重跑、無匯入稽核 PASS；主確認 0/4、揭露除息窗機制並發現 VMX vs VB0 6/6 折通過。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-09</time><div class="log-content"><strong>R04 Stage A → CRE Amendment → Stage B → R05 完成</strong><p>建立雙層 CRE / Strict PIT 契約（ADR-032）；完成 R04 Stage B（0/7，196 測試）與 R05 下行／半變異數（0/6，200 測試）。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-08</time><div class="log-content"><strong>M0–M5 / E10 基線封存</strong><p>完成 M1A–M5 與 E10 合成離線流程（e10-baseline，128 項測試）；Model-v0 (m4b-baseline) 維持暫定候選，正式 E09 未啟動。</p></div></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>原准入矩陣 SHA-256（未變動）：<code>9ac58eb3c7bedaf39316660d48b90c8a2b76dcda9a766018a7b7a833c0994066</code></span>
+    <span>基底提交：<code>31b525abec20</code> · 資料快照 SHA-256：<code>5806f46924503e264c2bf8e56f69a6e6e18d0b9cac014c4d7b63745a34452c5f</code></span>
+  </div>
+</footer>
+
+<script id="dashboard-data" type="application/json">
+{
+  "schema_version": 1,
+  "meta": {
+    "project": "ETF Regime Lab",
+    "subtitle": "0050 ETF 市場狀態預測、波動風險管理與研究進度儀表板",
+    "updated_at": "2026-12-11T22:55:00+08:00",
+    "branch": "research/r04-temporal-amendment",
+    "base_commit": "31b525abec2095bed33289911af84c5f8dbcc9c1",
+    "active_phase": "單一 0050 主動擇時研究正式結案（ADR-045 · E09 鎖定未消耗）",
+    "active_adr": "ADR-045",
+    "evidence_tier": "CRE_DEVELOPMENT_ONLY",
+    "strict_pit_new": 0,
+    "incumbent_model": "Model-v0 (m4b-baseline · 5日±2%固定規則 — R07B −4.47% · 2026 −15.87%)",
+    "e09_holdout_status": "LOCKED · UNTOUCHED",
+    "e09_holdout_untouched": true,
+    "r06b_authorized": true,
+    "frozen_admission_matrix_sha256": "9ac58eb3c7bedaf39316660d48b90c8a2b76dcda9a766018a7b7a833c0994066",
+    "offline_tests_passing": 245,
+    "update_command": "python3 -m scripts.render_dashboard"
+  },
+  "kpis": [
+    {
+      "id": "goal-state",
+      "label": "單一 0050 實證總結（含 2025–2026 OOS）",
+      "value": "波動有效·方向無解·擇時不穩",
+      "detail": "2026 波動預測強成立 (+1.074 QLIKE)，但方向仍預測 BEAR=0/445；兩年合併 ΔSharpe +0.039 (p=0.883) 不敵靜態配置",
+      "tone": "info"
+    },
+    {
+      "id": "active-gate",
+      "label": "最終結案狀態",
+      "value": "已正式結案 · ADR-045",
+      "detail": "單一 0050 主動方向與波動擇時研究已正式收尾（R07B-CLOSE-C ＋ R08-OOS）；245 測試與獨立稽核 PASS，僅保留波動風險監控",
+      "tone": "good"
+    },
+    {
+      "id": "confirmatory-tally",
+      "label": "R04–R07B 主確認 ＋ OOS 體檢",
+      "value": "0 / 29 · 2025–26 OOS",
+      "detail": "R04–R07B 0/29 觸發停損；2026 VT_VMX +0.237 (p=0.399) 卻於 2025 −0.310，兩年合併 +0.039 (p=0.883)",
+      "tone": "neutral"
+    },
+    {
+      "id": "strongest-signal",
+      "label": "唯一強實證統計結構",
+      "value": "H20 波動持續 · OOS 亦成立",
+      "detail": "2026 波動飆 36.1% 時 HAR/OHLC QLIKE 大勝 VB0 (+0.94..+1.07，兩年 IC +0.456)，適作非交易性風險預警儀表",
+      "tone": "good"
+    },
+    {
+      "id": "governance",
+      "label": "資料與 Holdout 護欄",
+      "value": "CRE 開發層 · E09 鎖定",
+      "detail": "新增 Strict PIT = 0 · 245 離線測試 · 2025–2026 標記已消耗 OOS · 零實盤／零金鑰",
+      "tone": "info"
+    }
+  ],
+  "goal": {
+    "statement": "建構 ETF 無關（首選台灣 0050）之因果研究平台，嚴格驗證是否能以低自由度、可解釋之市場狀態或波動管理模型，在計入真實台灣 ETF 整張開盤交易、法定 0.1425% 手續費、0.1% 賣稅與 2× 摩擦壓力下，穩定超越買進持有（B1）與同曝險靜態被動基準（B4）。",
+    "strategic_direction": "歷經完整六輪預先登錄嚴格驗證（R04 Stage B、R05、R06 Core、R07A、R06-B、R07B，累計 0 / 29 通過，全數通過雙次確定性重跑與獨立無匯入稽核 PASS），單一 0050 研究已獲得高度確定且具高度實務價值的負向科學定論：(1) 方向預測於 R06-B 永久觸發硬停損；(2) 波動目標曝險縮放於 R07B 觸發硬停損（0/4；45 組高原全 < +0.05；6 年 MaxDD 全數遜於靜態同曝險基準 B4_STATIC_MATCHED，且 B1_NO_REINV 靜態 91% 曝險於 CAGR、Sharpe 與 MaxDD 全面勝出）。依 ADR-043 硬停損條款，現停於最終結案關卡（R07B-CLOSE-C：依選項 C 正式收尾單一 0050 開發，完整保留 E09 holdout，未來若有需求另案依 FR-01 啟動多檔 ETF 橫斷面面板）。",
+    "reality_check": [
+      "R07B 於 5,000,000 TWD × 1,000 股台灣原生整張（2019–2024 連續 1,458 日）證實：前瞻 TXO IV 確於 2020 COVID 急跌將回撤壓低 −8.0 pp（19.98% vs 28.00%，ΔSharpe +0.2044），但 2022 聯準會升息緩跌熊市缺乏波動尖峰，導致四組策略 6 年 MaxDD（32.6%–33.1%）全數輸給同平均曝險零成本靜態基準（31.1%–32.1%）。",
+      "全場唯一正點估之 VT_VMX_IV（base ΔSharpe +0.0196，Ledoit–Wolf p_lw = 0.811）在 2× 摩擦下即翻負（−0.0121），且 45 組敏感度高原無一達到 +0.05；僅首日買進、自然留存配息之 B1_NO_REINV（91% 平均曝險、總成本僅 11,962 TWD）在 CAGR（19.93%）、Sharpe（1.1065）與 MaxDD（30.88%）全面壓制主動波動擇時。",
+      "既有 Model-v0（5 日 ±2% 固定規則）在真實台灣法定 0.1425% 手續費與 0.1% 賣稅下因 230 次高週轉 6 年虧損 −4.47%（總摩擦 313.5 萬 TWD、ΔSharpe = −1.1447 顯著劣化），徹底印證不提早升級或消耗正式 E09 holdout 的研究紀律價值。"
+    ],
+    "invariants": [
+      "僅限個人離線研究與模擬；嚴禁實盤下單、券商憑證、對外轉發或提交原始市場資料至 git。",
+      "所有 R04–R07B 結果標註 CRE_DEVELOPMENT_ONLY；不自動升級 Strict PIT（新增 Strict PIT = 0）。",
+      "ADR-041／ADR-043 全部硬停損生效（方向搜尋與波動擇時經濟開發皆已觸發硬停損），嚴禁事後調參、套用折扣翻案或引入槓桿。",
+      "原 config/r04a/dataset-admission-matrix.csv、凍結之 R04–R07B / M4B 模組與正式 E09 holdout 維持零變動與零消耗。"
+    ]
+  },
+  "roadmap": [
+    {
+      "id": "M0-M1",
+      "phase": "基礎設施與帳本",
+      "title": "M0–M1 規格、雙軌驗收、合成帳本與離線資料適配器",
+      "status": "closed",
+      "status_label": "已結案",
+      "adr": "ADR-005–008",
+      "summary": "建立可重現環境、確定性逐日開盤帳本（除權息／拆分對帳）與離線 FinMind 適配器。",
+      "artifact": "STATUS.md"
+    },
+    {
+      "id": "M2-M3",
+      "phase": "早期訊號與規則",
+      "title": "M2–M3 因果事件消融、狀態機與 E06 模型比較",
+      "status": "closed",
+      "status_label": "已結案",
+      "adr": "ADR-010–012",
+      "summary": "E06 單特徵羅吉斯（48.24%）未達超越固定規則（46.98%）之 +2 pp 與回撤門檻，保留固定規則為基準；後續檢討確認 M3B 標籤有 15/20 日與過去重疊。",
+      "artifact": "decisions/ADR-012.md"
+    },
+    {
+      "id": "M4-E10",
+      "phase": "回測摩擦與重播",
+      "title": "M4A/M4B 摩擦與反向 ETF 檢核、M5 工作台與 E10 逐日重播",
+      "status": "closed",
+      "status_label": "已結案",
+      "adr": "ADR-013–022",
+      "summary": "Model-v0（0050/現金）在雙倍摩擦下反轉；00632R 反向映射四折大敗（−8.96% vs +5.19%）。完成 128 項工程測試與離線重播。",
+      "artifact": "decisions/ADR-016.md"
+    },
+    {
+      "id": "R04-A-CRE",
+      "phase": "時點證據契約",
+      "title": "R04 Stage A（Strict PIT）與雙層 CRE 契約修訂",
+      "status": "closed",
+      "status_label": "已結案",
+      "adr": "ADR-031–032",
+      "summary": "建立 CRE（開發層，DC1 18:00 台北）與 Strict PIT（Q1–Q6 不變，新增 0）雙層架構；納入連續 2,364 日 0050-cre-long-2015-2024 與 18/18 件 T3 股息公告封存。",
+      "artifact": "decisions/ADR-032.md"
+    },
+    {
+      "id": "R04-B",
+      "phase": "多期間報酬與風險",
+      "title": "R04 Stage B：H20 報酬動能 OLS 與多尺度波動 NNLS",
+      "status": "closed",
+      "status_label": "已結案（0/7）",
+      "adr": "ADR-033–034",
+      "summary": "線性動能 RM5/20/60/RMX MSE skill 全負；多尺度風險 VMX vs VM20 改善 +0.0237（5/6 折正）但 Bonf 99.286% 下界 −0.0074 跨零。",
+      "artifact": "research/r04-stage-b-handoff.md"
+    },
+    {
+      "id": "R05",
+      "phase": "下行事件與半變異數",
+      "title": "R05：H5 下行事件 T3-X-ER 與 H20 下側半變異數",
+      "status": "closed",
+      "status_label": "已結案（0/6）",
+      "adr": "ADR-035–036",
+      "summary": "D1 羅吉斯因跨年基底率漂移（5.5%–39.0%）與右偏 RV 飽和導致 Brier Skill 全負；D2 SM_MULTI 5/6 折勝過 SM_RVN20（+0.0290）與 SB0（+0.0700），Bonf 下界微跨零。",
+      "artifact": "research/r05-handoff.md"
+    },
+    {
+      "id": "R06-Core",
+      "phase": "本地跨斷面增量",
+      "title": "R06 Core：零下載本地 TAIEX 收盤純增量驗證",
+      "status": "closed",
+      "status_label": "已結案（0/4）",
+      "adr": "ADR-037–038",
+      "summary": "4 項純增量 0/4（對照 0/12）；除息窗敏感度證明 R6-V1/R6-S1 表面增益集中於 20 日除息窗（n=240），一般日失效。同時確認 VMX vs VB0 6/6 折通過。",
+      "artifact": "research/r06-handoff.md"
+    },
+    {
+      "id": "R07A",
+      "phase": "內生重設與三態",
+      "title": "R07A（選項 A）：QLIKE-GLM 重設與純未來 H20 三態基準",
+      "status": "closed",
+      "status_label": "已結案（0/4 · ADR-040）",
+      "adr": "ADR-038–040",
+      "summary": "216 測試、check_e10 與無匯入稽核 PASS；主確認 0/4（對照 0/12）。窮盡證實純內生 OHLC 無法預測 H20 BEAR（0/1,332），衰減先驗反鞭 −0.0193。",
+      "artifact": "research/r07-handoff.md"
+    },
+    {
+      "id": "R06B",
+      "phase": "正交外部因子驗證",
+      "title": "R06-B（選項 B）：BFI82U 與 TX/TXO 封存、純離線驗證與硬停損結案",
+      "status": "closed",
+      "status_label": "已結案（0/4 · ADR-042）",
+      "adr": "ADR-040–042",
+      "summary": "77 檔封存對帳 0 TWD / 0 口誤差；222 測試與無匯入稽核 PASS。觸發方向硬停損（BEAR=0/329、10/10 消融全負）永久結束單一 0050 方向搜尋；TXO ATM IV 折內 IC +0.1665（6/6 正）惟 2024 單折偏離未過 Bonf。",
+      "artifact": "research/r06b-handoff.md"
+    },
+    {
+      "id": "R07B",
+      "phase": "波動管理經濟驗證",
+      "title": "R07B：原生整張 5M 波動目標曝險管理經濟驗證與硬停損判定",
+      "status": "closed",
+      "status_label": "已結案觸發硬停損（0/4）",
+      "adr": "ADR-043",
+      "summary": "零新下載、6,660 筆預測等價 4.9996e-13、235 測試、check_e10、7 檔雙重播位元一致與獨立無匯入稽核 PASS。主確認 0/4（累計 0/29）觸發硬停損：TXO 僅於 2020 急跌減回撤 −8.0 pp，2022 緩跌全數輸給靜態同曝險基準；B1_NO_REINV 全面勝出；Model-v0 法定費率 6 年虧 −4.47%。",
+      "artifact": "research/r07b-handoff.md"
+    },
+    {
+      "id": "R08-OOS",
+      "phase": "2025–2026 凍結樣本外檢驗",
+      "title": "R08-OOS：2024 年底凍結模型於 2025–2026 真實資料體檢（含 1 拆 4 分割）",
+      "status": "closed",
+      "status_label": "已結案 · 樣本外已消耗",
+      "adr": "ADR-044–045",
+      "summary": "抓取封存 TWSE 466 日 (2025-01-02..2026-12-11)＋FinMind 4/4 配息與 2025-06-18 1拆4分割。245 測試與無匯入稽核 Checks 2–6/workspace Check 1 PASS（外部 57/57 OK）。2026 波動預測大勝 VB0 (+1.074 QLIKE)，但方向 BEAR=0/445、Model-v0 −15.87%、兩年經濟 VT_VMX ΔSharpe +0.039 (p=0.883) 且 MaxDD 遜靜態基準。",
+      "artifact": "research/r08-oos-handoff.md"
+    },
+    {
+      "id": "E09-Holdout",
+      "phase": "正式結案與鎖定",
+      "title": "單一 0050 研究正式結案（ADR-045 · E09 Holdout 完整保留未消耗）",
+      "status": "locked",
+      "status_label": "正式結案 · E09 鎖定",
+      "adr": "ADR-045",
+      "summary": "Owner 已核准依 ADR-045 正式結案單一 0050 主動方向與波動擇時研究；正式 E09 holdout 全程零接觸、零消耗；未來若有需求另案啟動 FR-01 多檔 ETF 橫斷面面板。",
+      "artifact": "decisions/ADR-045.md"
+    }
+  ],
+  "experiments": [
+    {
+      "round": "M3B · E06",
+      "target": "H5 確認之 20 日三態分類（含 15/20 過去重疊）",
+      "models": "單特徵 L2 Logistic vs 5 日 ±2% 固定規則",
+      "sample": "0050 · 2018–2024 · 4 折 (n=1,902)",
+      "metric": "Balanced Accuracy",
+      "result": "48.24% vs 46.98% (+1.25 pp)",
+      "ci_or_folds": "未達 +2 pp 門檻、CI 跨零、回撤增幅超限",
+      "verdict": "closed_reject",
+      "verdict_label": "未升級（保留規則）",
+      "source": "decisions/ADR-012.md"
+    },
+    {
+      "round": "M4A / M4B",
+      "target": "0050/現金摩擦壓力與 00632R 反向映射（含稅）",
+      "models": "Model-v0 固定規則 · 0050/00632R vs B4",
+      "sample": "0050 + 00632R · 2018–2024 · 4 折",
+      "metric": "平均淨報酬",
+      "result": "2× 摩擦 −1.14 pp · 00632R −8.96% vs +5.19%",
+      "ci_or_folds": "雙倍摩擦反轉；00632R 0/4 折勝出；R07B 進一步證實法定費率下 Model-v0 6 年虧 −4.47%",
+      "verdict": "closed_reject",
+      "verdict_label": "摩擦脆弱／反向否定",
+      "source": "research/r07b-handoff.md"
+    },
+    {
+      "round": "R04 Stage B",
+      "target": "H20 經濟報酬 T2-X-ER 與風險 economic_open_risk",
+      "models": "OLS 動能 (P-R1..R4) · NNLS 風險 (P-V1..V3)",
+      "sample": "CRE_LONG_6F · 6 折 (n=1,332)",
+      "metric": "MSE Skill / QLIKE 改善",
+      "result": "報酬全負 (−0.0012 至 −0.0119) · P-V3 +0.0237",
+      "ci_or_folds": "0/7 正式通過（P-V3 5/6 折正惟 Bonf 下界 −0.0074）",
+      "verdict": "closed_reject",
+      "verdict_label": "0/7 通過（已結案）",
+      "source": "research/r04-stage-b-handoff.md"
+    },
+    {
+      "round": "R05 · D1 & D2",
+      "target": "H5 下行事件 T3-X-ER 與 H20 下側半變異數",
+      "models": "L2 Logistic (D1) · NNLS SM_MULTI (D2)",
+      "sample": "CRE_LONG_6F · 6 折 (n=1,428 / 1,338)",
+      "metric": "Brier Skill / QLIKE 改善",
+      "result": "D1 全負 (−0.0058 至 −0.0274) · R5-S3 +0.0290",
+      "ci_or_folds": "0/6 正式通過（D1 基底率漂移；D2 Bonf 下界微跨零）",
+      "verdict": "closed_reject",
+      "verdict_label": "0/6 通過（已結案）",
+      "source": "research/r05-handoff.md"
+    },
+    {
+      "round": "R06 Core",
+      "target": "H20 風險／半變異數／報酬之 TAIEX 純增量",
+      "models": "VMX+TAIEX_3F · SM+TAIEX_3F · Ridge RS20/3F",
+      "sample": "CRE_LONG_6F · 6 折 (n=1,332 / 1,338)",
+      "metric": "QLIKE 改善 / MSE Skill",
+      "result": "V1 +0.0065 · S1 +0.0387 · R1/R2 負",
+      "ci_or_folds": "0/4 主通過（0/12 對照）；非除息日 V1 −0.0116 / S1 +0.0092（除息假象）",
+      "verdict": "closed_reject",
+      "verdict_label": "0/4 通過（除息假象）",
+      "source": "research/r06-handoff.md"
+    },
+    {
+      "round": "R06–R06B 診斷",
+      "target": "H20 經濟風險（多尺度／TXO 隱波 vs 均值基準 VB0）",
+      "models": "VMX · QLIKE_HAR_CC · VMX+IV_SQ · QLIKE_HAR_CC+IV vs VB0",
+      "sample": "CRE_LONG_6F · 6 折 (n=1,332)",
+      "metric": "配對 QLIKE 改善",
+      "result": "內生 +0.1179/+0.1100 · 含 TXO +0.1532/+0.1634",
+      "ci_or_folds": "全部 6/6 折全正 · Bonf 98.75% CI 均嚴格 > +0.0205（統計訊號成立，但未轉化為經濟超額）",
+      "verdict": "supported",
+      "verdict_label": "統計波動訊號成立",
+      "source": "research/r06b-handoff.md"
+    },
+    {
+      "round": "R07A · V & R",
+      "target": "H20 QLIKE-GLM／RS 重設 ＋ 純未來 H20 三態（內生）",
+      "models": "QLIKE_HAR_CC / RS_DECAY · SOFTMAX_EXP / DECAY",
+      "sample": "CRE_LONG_6F · 6 折 (n=1,332)",
+      "metric": "QLIKE 改善 / 多類 Brier Skill",
+      "result": "V1 −0.0079 · V2 −0.0243 · R1 −0.0059 · R2 −0.0133",
+      "ci_or_folds": "0/4 通過（對照 0/12）；BEAR 預測 0 次；衰減先驗反鞭 −0.0193",
+      "verdict": "closed_reject",
+      "verdict_label": "0/4 通過（已結案）",
+      "source": "research/r07-handoff.md"
+    },
+    {
+      "round": "R06-B · V & R",
+      "target": "TXO 合成遠期 ATM IV ＋ BFI82U／TXO 三態純增量",
+      "models": "CC+IV · VMX+IV_SQ · REGIME_FLOW (t-1) · REGIME_DERIV (t)",
+      "sample": "CRE_LONG_6F · 6 折 (n=1,332)",
+      "metric": "QLIKE 改善 / 多類 Brier Skill",
+      "result": "V1 +0.0534 · V2 +0.0353 · R1 −0.0156 · R2 −0.0051",
+      "ci_or_folds": "0/4 通過（對照 0/12）；BEAR=0/329、10/10 消融全負 → 永久關閉方向搜尋",
+      "verdict": "closed_reject",
+      "verdict_label": "0/4 通過（方向硬停損）",
+      "source": "research/r06b-handoff.md"
+    },
+    {
+      "round": "R07B · 主確認",
+      "target": "6 年連續台灣原生整張 5M 波動目標曝險縮放（法定費稅）",
+      "models": "VT_VMX · VT_QLIKE_CC · VT_QLIKE_CC_IV · VT_VMX_IV vs B1 / B4_STATIC",
+      "sample": "CRE_LONG_6F · 2019–2024 連續 1,458 日（5M × 1,000 股）",
+      "metric": "ΔSharpe（非分層＋Ledoit–Wolf）＋ MaxDD ＋ 2×摩擦",
+      "result": "V1 −0.0281 · V2 −0.0042 · V3 −0.0120 · V4 +0.0196 (p=0.81)",
+      "ci_or_folds": "0/4 通過（2× 全負、MaxDD 全遜靜態 B4、45 組高原全 < +0.05）→ 觸發經濟硬停損",
+      "verdict": "closed_reject",
+      "verdict_label": "0/4 通過（經濟硬停損）",
+      "source": "research/r07b-handoff.md"
+    },
+    {
+      "round": "R07B · 基準對照",
+      "target": "靜態無換手 vs 無模型波動 vs Model-v0（同 5M 法定費稅帳本）",
+      "models": "B1 · B1_NO_REINV (91%) · VT_RV20_CLEAN · MODEL_V0",
+      "sample": "CRE_LONG_6F · 2019–2024 連續 1,458 日（5M × 1,000 股）",
+      "metric": "CAGR / Sharpe / MaxDD / 總成本",
+      "result": "B1_NO_REINV 19.93% / 1.1065 / 30.88% · MODEL_V0 −0.79% / −0.041",
+      "ci_or_folds": "靜態 B1_NO_REINV（1 筆成本 1.2 萬）全面勝出；MODEL_V0 230 筆成本 313.5 萬顯著劣化 (p=0.028)",
+      "verdict": "closed_reject",
+      "verdict_label": "靜態基準全面勝出",
+      "source": "research/r07b-handoff.md"
+    },
+    {
+      "round": "R08-OOS · 2026（Track V/R）",
+      "target": "2024-12-31 凍結模型外樣本統計預測（2026-01-02..11-12）",
+      "models": "QLIKE_HAR_CC / OHLC_EXP / VMX vs VB0 · SOFTMAX vs RB_FREQ",
+      "sample": "0050 · OOS_2026 (n=207) / OOS_2025_2026 (n=445)",
+      "metric": "QLIKE 改善 (95% CI) / MBSS",
+      "result": "V: +1.0744 / +0.9365 [+0.465, +1.415] · R: MBSS −0.0214",
+      "ci_or_folds": "2026 波動預測大勝 VB0；兩年 IC +0.456 (2.42×)，但方向預測 BEAR = 0 / 445",
+      "verdict": "supported",
+      "verdict_label": "波動成立／方向無效",
+      "source": "research/r08-oos-handoff.md"
+    },
+    {
+      "round": "R08-OOS · 2025–2026 經濟",
+      "target": "2024 凍結模型 5M/1M 原生整張實證（2026 vs 2025 vs 2年合併）",
+      "models": "VT_VMX · VT_QLIKE_CC · VT_RV20 · MODEL_V0 vs B1 / B4_STATIC",
+      "sample": "0050 · 2026 (228d) · 2025 (238d) · 2025–26 (466d)",
+      "metric": "ΔSharpe (p_lw) / MaxDD / CAGR",
+      "result": "2026 VT_VMX +0.237 (p=0.40) · 2025 −0.310 · 2年 +0.039 (p=0.88)",
+      "ci_or_folds": "2026 砍回撤 −6.3 pp 但檢定力不足；2025 踏空反轉；2年 MaxDD 遜靜態 B4；Model-v0 −15.87%",
+      "verdict": "closed_reject",
+      "verdict_label": "單年亮眼·兩年不穩",
+      "source": "research/r08-oos-handoff.md"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H-MOM",
+      "category": "closed_reject",
+      "category_label": "已否定結案",
+      "claim": "單靠 0050 過去 5–60 日收盤價線性動能可預測未來 5–20 日報酬",
+      "evidence": "R04 Stage B（P-R1..R4）與 R06 X3（RET_M20）外樣本 MSE skill 全面為負（−0.0012 至 −0.0119）。",
+      "implication": "停止以純收盤線性動能預測短線報酬點估。"
+    },
+    {
+      "id": "H-INV",
+      "category": "closed_reject",
+      "category_label": "已否定結案",
+      "claim": "在 BEAR 狀態以反向 ETF（00632R）取代現金可提升風險調整後報酬",
+      "evidence": "M4B E07 含稅四折全部大幅落後（平均淨報酬 −8.96% vs 0050/現金 +5.19%）。",
+      "implication": "永久排除反向 ETF 持有映射。"
+    },
+    {
+      "id": "H-TAIEX",
+      "category": "closed_reject",
+      "category_label": "已否定結案",
+      "claim": "加入本地 TAIEX 加權指數收盤（MKT_RV20/DISP20/RS20）可帶來穩健跨斷面增量訊號",
+      "evidence": "R06 Core 主確認 0/4、對照 0/12；表面增益集中於 20 日除息窗，非除息一般日失效。",
+      "implication": "大盤收盤對 0050 無純跨斷面增量。"
+    },
+    {
+      "id": "H-R07-R06B-DIR",
+      "category": "closed_reject",
+      "category_label": "方向硬停損（ADR-042 永久結案）",
+      "claim": "以純內生 0050 OHLC、TWSE BFI82U 法人籌碼或 TAIFEX TXO 選擇權結構，可預測未來 20 日 BULL / FLAT / BEAR 方向機率",
+      "evidence": "R07A（0/2）與 R06-B（0/2；R6B-R1 Bonf 嚴格為負）所有方向模型於 6/6 折退縮 alpha=1.0、預測 BEAR = 0/329，且 10/10 敏感度消融全負。",
+      "implication": "永久終止單一 0050 方向訊號搜尋。"
+    },
+    {
+      "id": "H-MODELV0",
+      "category": "closed_reject",
+      "category_label": "已實證否定（R07B 法定費率潰敗）",
+      "claim": "Model-v0（5 日 ±2% 價差固定規則）能在台灣真實法定費稅與摩擦下提供正超額價值",
+      "evidence": "R07B 實測 5M 原生整張 6 年帳本：230 次換手累計成本 313.5 萬 TWD（62.7% 本金），6 年淨報酬 −4.47%、ΔSharpe = −1.1447（Bonf 98.75% [−2.396, −0.034] 嚴格為負），2× 摩擦更虧 −44.88%。",
+      "implication": "徹底否定作為可部署策略，永不送入正式 E09 holdout。"
+    },
+    {
+      "id": "H-R07B-VOLTARGET",
+      "category": "closed_reject",
+      "category_label": "觸發經濟硬停損（ADR-043）",
+      "claim": "將已實證之 0050 波動風險引擎接入低自由度倒數波動曝險縮放，於台灣原生整張法定費稅下可穩定超越買進持有（B1）與靜態同曝險組合（B4）",
+      "evidence": "R07B 主確認 0/4（VT_VMX −0.0281、VT_QLIKE_CC −0.0042、VT_QLIKE_CC_IV −0.0120、VT_VMX_IV +0.0196 p=0.811 且 2× 翻負 −0.0121）；6 年 MaxDD（32.6%–33.1%）全數輸給靜態同曝險基準（31.1%–32.1%）；45 組高原全 < +0.05；靜態 B1_NO_REINV 全面勝出。",
+      "implication": "觸發 ADR-043 硬停損：建議以選項 C 正式收尾單一 0050 擇時研究，僅保留波動引擎作為非交易性風險預警儀表。"
+    },
+    {
+      "id": "H-VOL",
+      "category": "supported",
+      "category_label": "統計成立（宜作風險預警儀表）",
+      "claim": "過去多尺度收盤波動率與前瞻 TXO 價平隱含波動能可靠預測未來 20 日 0050 波動狀態並辨識 2020 類型之急速波動危機",
+      "evidence": "VMX (+0.1179)、QLIKE_HAR_CC (+0.1100) 與含 TXO 模型 (+0.1532/+0.1634) 皆 6/6 折勝 VB0；TXO 折內 IC +0.1665 且於 2020 COVID 單年減回撤 −8.0 pp（19.98% vs 28.00%）。",
+      "implication": "雖不足以支撐高換手擇時超額，但具明確風險監控與壓力預警價值。"
+    }
+  ],
+  "blind_spots": [
+    {
+      "id": "BS-1",
+      "title": "快跌危機有效 vs 緩跌熊市失效（R07B 核心經濟發現）",
+      "finding": "波動管理在 2020 COVID 閃崩（TXO 壓低回撤 −8.0 pp）與 2024-08 閃崩有效，但在 2022 聯準會升息緩跌熊市因缺乏波動尖峰無法顯著減倉，導致 6 年最大回撤全面輸給同平均曝險靜態現金。",
+      "r07_fix": "R07B 以 B4_STATIC_MATCHED 與 B1_NO_REINV 徹底拆解此結構，避免被單一 2020 危機年視覺效果誤導。"
+    },
+    {
+      "id": "BS-2",
+      "title": "統計預測力不等於扣費稅後之經濟超額（R06-B → R07B 完整印證）",
+      "finding": "即使 TXO ATM IV 將折內波動排序 IC 由 −0.0892 推升至 +0.1665（6/6 正），其較高的換手率（71–94 筆、24.9–29.3 萬 TWD 摩擦）在 2× 壓力下反將微弱正點估（+0.0196）打成負值（−0.0121）。",
+      "r07_fix": "R07B 堅持保守法定 0.1425% 手續費＋0.1% 賣稅＋2× 摩擦，並檢核 45 組敏感度高原確認零穩健超額。"
+    },
+    {
+      "id": "BS-3",
+      "title": "台灣原生整張 09:00 合規與應計股息會計（R07B 工程完備）",
+      "finding": "TWSE 盤中零股遲至 2020-10-26 上線且首盤為 09:10；且未計入除息應收股息會造成除息日假性 −2.5% 暴跌。同時以 5M 原生整張、1M 風格化整股與 100k M4B 驗證均得出一致負向結論。",
+      "r07_fix": "全部 52,488 筆逐日帳本與 2,600 筆成交通過獨立無匯入零誤差對帳與 AST 零網路稽核。"
+    },
+    {
+      "id": "BS-4",
+      "title": "Model-v0 固定 20 元手續費低估真實高週轉成本（R07B 重大揭露）",
+      "finding": "M4A/M4B 舊口徑以 10 萬本金固定 20 元手續費掩蓋了 19.6× 年化高週轉的真實代價；切換至 500 萬台灣法定 0.1425% 費率後，Model-v0 6 年大虧 −4.47%（2× 摩擦虧 −44.88%）。",
+      "r07_fix": "正式紀錄於 R07B 交付報告，永久杜絕誤信舊固定規則之風險。"
+    },
+    {
+      "id": "BS-5",
+      "title": "單一 ETF × 6 年樣本與台積電權重集中天花板（最終確認）",
+      "finding": "單一 0050 僅約 24 個不重疊 60 日區塊、2 次大型熊市，且 2024 年台積電佔比逾 55%；全六輪 0/29 結果高度一致且具科學說服力。",
+      "r07_fix": "遵循 ADR-043 硬停損收尾單一 0050 開發；若未來另起新案，須改以 FR-01 多檔 ETF 橫斷面面板設計。"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "NEXT-FR01-OR-ARCHIVE",
+      "priority": "immediate",
+      "priority_label": "已結案（ADR-045）· 未來可選方向",
+      "question": "單一 0050 主動方向／波動擇時研究已依 ADR-045 正式結案，後續是否有其他量化題目待展開？",
+      "recommended": "單一 0050 研究至此完整封存收尾（僅保留 QLIKE_HAR_OHLC_EXP／VMX 作非交易性風險監控儀表）。若未來欲啟動新一輪量化研究，建議另案提出 FR-01 多檔 ETF 橫斷面面板設計與獨立 ADR 審查。",
+      "alternatives": "亦可維持現行靜態基準架構，不再額外開立單一 ETF 擇時專案。"
+    },
+    {
+      "id": "GATE-PIT-E09",
+      "priority": "standing",
+      "priority_label": "長期治理關卡（已完整保全）",
+      "question": "單一 0050 正式 E09 Holdout 處置狀態？",
+      "recommended": "維持 LOCKED · UNTOUCHED（全程零消耗），不為無開發優勢之策略浪費最終檢驗樣本。",
+      "alternatives": "僅於未來新立多 ETF 面板或全新資料／假說專案並重新通過完整開發閘門後另行定義。"
+    }
+  ],
+  "update_log": [
+    {
+      "date": "2026-12-08",
+      "step": "M0–M5 / E10 基線封存",
+      "note": "完成 M1A–M5 與 E10 合成離線流程（e10-baseline，128 項測試）；Model-v0 (m4b-baseline) 維持暫定候選，正式 E09 未啟動。"
+    },
+    {
+      "date": "2026-12-09",
+      "step": "R04 Stage A → CRE Amendment → Stage B → R05 完成",
+      "note": "建立雙層 CRE / Strict PIT 契約（ADR-032）；完成 R04 Stage B（0/7，196 測試）與 R05 下行／半變異數（0/6，200 測試）。"
+    },
+    {
+      "date": "2026-12-10",
+      "step": "R06 Core（本地 TAIEX）驗證完成",
+      "note": "乾淨暫存 clone 通過 206 測試與 30 檔逐位元重跑、無匯入稽核 PASS；主確認 0/4、揭露除息窗機制並發現 VMX vs VB0 6/6 折通過。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "R06 Core 結案（ADR-038）、R07A 完成與結案（ADR-039 / ADR-040）",
+      "note": "完成 R07A（216 測試、check_e10、無匯入稽核 PASS），主確認 0/4（純內生預測 BEAR=0/1,332）。Owner 裁定 R07-CLOSE-A 結案 R07A 並啟動 R06-B。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "R06-B 外部封存、純離線驗證、獨立無匯入稽核 PASS 與正式結案（ADR-041 / ADR-042）",
+      "note": "階段一封存 77 檔（0 TWD / 0 口誤差）；階段二通過 222 測試與無匯入稽核 PASS。主確認 0/4 觸發方向硬停損，Owner 裁定 R06B-CLOSE-A 永久結束單一 0050 方向搜尋並授權 R07B。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "R07B 波動管理經濟驗證、獨立無匯入稽核 PASS 與經濟硬停損判定（ADR-043）",
+      "note": "零新下載完成 5M 台灣原生整張 6 年連續帳本（1,458 日）、235 測試、check_e10、7 檔雙重播位元一致與獨立無匯入稽核 PASS。主確認 0/4（累計 0/29）觸發硬停損（2022 緩跌與費稅使 6 年 MaxDD 全遜靜態基準，B1_NO_REINV 全面勝出，Model-v0 法定費率 6 年虧 −4.47%）。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "R08-OOS · 2024 年底凍結模型於 2025–2026 真實樣本外檢驗（ADR-044）",
+      "note": "抓取封存 TWSE 466 日＋FinMind 4/4 配息與 2025-06-18 1 拆 4 分割（57/57 SHA256SUMS OK），245 測試與無匯入稽核 Checks 2–6/workspace Check 1 PASS。2026 波動預測大勝 VB0 (+1.074 QLIKE)，惟方向 BEAR=0/445、Model-v0 2026 −15.87%、VT_VMX 2026 +0.237 (p=0.40) 但 2025 −0.310，兩年合併 +0.039 (p=0.883) 仍不敵靜態配置。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "正式結案單一 0050 主動擇時研究並完成本地 Git 提交（ADR-045）",
+      "note": "Owner 核准正式結案（R07B-CLOSE-C 與 R08-OOS 後最終收尾）並授權建立本地 Git commit（不 push）。保留 Model-v0 不升級、正式 E09 holdout 鎖定未消耗，僅保留波動風險引擎作非交易性預警雷達。"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const themes = ["auto", "light", "dark"];
+  const themeLabels = { auto: "主題：自動", light: "主題：淺色", dark: "主題：深色" };
+  let themeIdx = 0;
+
+  themeBtn.addEventListener("click", () => {
+    themeIdx = (themeIdx + 1) % themes.length;
+    const mode = themes[themeIdx];
+    if (mode === "auto") {
+      root.removeAttribute("data-theme");
+    } else {
+      root.setAttribute("data-theme", mode);
+    }
+    themeBtn.textContent = themeLabels[mode];
+  });
+
+  // Accessible tabs with keyboard navigation + hidden="until-found" beforematch sync
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((tab) => document.getElementById(tab.id.replace("tab-", "panel-")));
+
+  function selectTab(index, shouldFocus = false) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      const panel = panels[i];
+      if (active) {
+        panel.hidden = false;
+        panel.tabIndex = 0;
+      } else {
+        panel.hidden = "until-found";
+        panel.removeAttribute("tabindex");
+      }
+    });
+    if (shouldFocus) {
+      tabs[index].focus();
+      tabs[index].scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => selectTab(idx, false));
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        event.preventDefault();
+        selectTab(next, true);
+      }
+    });
+  });
+
+  panels.forEach((panel, idx) => {
+    panel.addEventListener("beforematch", () => selectTab(idx, false));
+  });
+
+  // Roadmap filter
+  const rmButtons = Array.from(document.querySelectorAll(".roadmap-filter"));
+  const rmItems = Array.from(document.querySelectorAll("#roadmap-list .timeline-item"));
+  rmButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      rmButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const mode = btn.dataset.filter;
+      rmItems.forEach((item) => {
+        const st = item.dataset.status;
+        const show =
+          mode === "all" ||
+          (mode === "open" ? ["pending", "deferred", "locked"].includes(st) : st === mode);
+        item.hidden = !show;
+      });
+    });
+  });
+
+  // Experiments verdict + search filter
+  const expButtons = Array.from(document.querySelectorAll(".exp-filter"));
+  const expRows = Array.from(document.querySelectorAll("#exp-tbody tr"));
+  const expSearch = document.getElementById("exp-search");
+  let activeExpVerdict = "all";
+
+  function applyExpFilters() {
+    const q = (expSearch.value || "").trim().toLowerCase();
+    const allowed = activeExpVerdict.split(",");
+    expRows.forEach((row) => {
+      const verdictOk = activeExpVerdict === "all" || allowed.includes(row.dataset.verdict);
+      const textOk = !q || (row.dataset.search || "").includes(q);
+      row.hidden = !(verdictOk && textOk);
+    });
+  }
+  expButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      expButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      activeExpVerdict = btn.dataset.filter;
+      applyExpFilters();
+    });
+  });
+  expSearch.addEventListener("input", applyExpFilters);
+
+  // Hypothesis filter
+  const hypButtons = Array.from(document.querySelectorAll(".hyp-filter"));
+  const hypCards = Array.from(document.querySelectorAll("#hyp-grid .hyp-card"));
+  hypButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      hypButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const allowed = btn.dataset.filter.split(",");
+      hypCards.forEach((card) => {
+        card.hidden = !(btn.dataset.filter === "all" || allowed.includes(card.dataset.category));
+      });
+    });
+  });
+
+  // Blind spots accordion expand/collapse all
+  const acc = document.getElementById("bs-accordion");
+  const toggleAll = document.getElementById("bs-toggle-all");
+  const detailsList = Array.from(acc.querySelectorAll(":scope > details"));
+  function syncToggleAll() {
+    toggleAll.setAttribute("aria-expanded", String(detailsList.every((d) => d.open)));
+  }
+  toggleAll.addEventListener("click", () => {
+    const expand = toggleAll.getAttribute("aria-expanded") !== "true";
+    detailsList.forEach((d) => { d.open = expand; });
+    syncToggleAll();
+  });
+  acc.addEventListener("toggle", syncToggleAll, { capture: true });
+  syncToggleAll();
+
+  // Client-side JSON snapshot export
+  document.getElementById("export-json").addEventListener("click", () => {
+    const raw = document.getElementById("dashboard-data").textContent.trim();
+    const blob = new Blob([raw + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "etf-regime-lab-dashboard-data.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id":"R04-Stage-A-v1.0",
+  "timezone":"Asia/Taipei",
+  "owner_cutoff_selection":"undefined; no change adopted",
+  "preferred_investigation":"DC1",
+  "candidates":{
+    "DC0":{"local_time":"13:30","anchor":"legacy close event, displayed as nominal","offset":"same_session","execution":"existing next eligible open","adopted":"original frozen scope only"},
+    "DC1":{"local_time":"18:00","anchor":"day t","offset":"same_session","execution":"next eligible open","adopted":false},
+    "DC2":{"local_time":"22:00","anchor":"day t","offset":"same_session","execution":"next eligible open","adopted":false},
+    "DC3":{"local_time":"08:30","anchor":"next known market session","offset":"next_session","execution":"subsequent eligible open subject to timing and feasibility","adopted":false}
+  }
+}

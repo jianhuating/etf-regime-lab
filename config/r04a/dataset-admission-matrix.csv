@@ -1,0 +1,9 @@
+dataset,interval,scope,contracts,horizon,route,verification_depth,status,new_observations,reason
+0050-m3b-v1,2018-2024,existing frozen price features and Legacy Core controls,DC0,H5,PITC as new audit; frozen contract preserved,V1 prior,READY legacy scope,0,existing research acceptance unchanged
+0050-m3b-v1,2018-2024,new price Momentum or risk features / price windows,DC0–DC3,H5 H20 H60,PITC,V1 prior,RESTRICTED geometry; BLOCKED strict,0,new vintage and exact availability not certified
+0050-m3b-v1,2018-2024,economic returns / economic downside,DC0–DC3,H5 H20 H60,PITC/Vintage PITA for 14 individual final filings,V1/V2 by input,RESTRICTED retrospective; BLOCKED strict,0,scope maturity only and complete feature or execution certification absent
+0050-r03a-extension-v1,2010-2017,price OHLCV and original volatility/Momentum geometry,DC0–DC3,H5 H20 H60,PITC or PITX,V1 interval/V2 individual fields,RESTRICTED geometry; BLOCKED strict,0,calendar and vendor-only gaps; authoritative release/version missing
+0050-r03a-extension-v1,2010-2017,entitlement economic,DC0–DC3,H5 H20 H60,PITC or PITX/Vintage PITA for 4 original filings,V1 C1/C2/C3 separately,BLOCKED strict,0,calendar/source/version gaps and unresolved action completeness
+0050-r03a-combined-v1,2010-2024,stitched price and economic / squared-return risk,DC0–DC3,H5 H20 H60,PITC or PITX,V1 composite,RESTRICTED geometry; BLOCKED strict,0,no issue resolved simply by stitching
+all,applicable dates,stateful context and event dependencies,DC0–DC3,H5 H20 H60,PITC/PITX,V1,NOT EVALUATED as candidate target training,0,requires initialization and state propagation
+all,applicable dates,P2 economic index,all,all,PITC/PITX,previous scope,AUDIT_ONLY,0,no adoption

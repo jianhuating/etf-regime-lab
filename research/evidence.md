@@ -42,3 +42,11 @@ SHA-256 `9f2fe4b079e73f69d49006be159625682e7e500adb3faf00761274f54e62b4f9`）。
 
 追溯關係為 R13–R14 → Alpha Decay、E06，R15–R17 → Crowding Stress、E08。
 使用者核准的是研究方向與候選範圍，專案的實證結果仍需另行取得。
+
+## R04 Stage A
+
+封存於 `owner/benchmark/r04-stage-a-v1.0/`。R03A 還原 442 檔，已保存原決議與原資料版本。Stage A 有 972 組純描述窗，模型訓練與策略回測未執行。
+
+## 2026-12-09 · R04 Temporal Evidence Contract Amendment（ADR-032）
+
+詳見 [r04-temporal-evidence-contract-amendment.md](r04-temporal-evidence-contract-amendment.md) §2（`E-AC1` Arnott, Harvey & Markowitz 2019 DOI `10.3905/jfds.2019.1.064`；`E-AC2` López de Prado 2018 & Bailey et al. 2014；`E-AC3` CRSP 市場成交價與 Compustat PIT 會計重編區分；`E-TW1..E-TW6` 本機凍結 TWSE 2012/2019/2020/2022 規則、使用條款與 18 件 MOPS T3 公告封存）。所有補充查核均符合 Free-first 與個人非商業研究條款，僅支持離線 `CRE_DEVELOPMENT_ONLY`，不改變 Strict PIT `Q1–Q6` 或原 `dataset-admission-matrix.csv`。

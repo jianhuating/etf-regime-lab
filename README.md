@@ -1,5 +1,7 @@
 # ETF Regime Lab — Taiwan 0050 Replication Package & Working Paper
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25114439.svg)](https://doi.org/10.5281/zenodo.25114439)
+
 > **單一指數 ETF 之方向預測、波動持續性與波動率管理投資組合：台灣 0050 十年事前登錄實證與 2025–2026 凍結樣本外檢驗**  
 > *Directional Predictability, Volatility Persistence, and Volatility-Managed Portfolios in a Single Index ETF: A Pre-Registered Empirical Study of Taiwan 0050 (2015–2024) and Frozen Out-of-Sample Evaluation (2025–2026)*
 >
@@ -107,6 +109,8 @@ GitHub renders structured citation metadata automatically from [`CITATION.cff`](
   title  = {Directional Predictability, Volatility Persistence, and Volatility-Managed Portfolios in a Single Index ETF: A Pre-Registered Empirical Study of Taiwan 0050 (2015--2024) and Frozen Out-of-Sample Evaluation (2025--2026)},
   year   = {2026},
   month  = dec,
+  doi    = {10.5281/zenodo.25114439},
+  url    = {https://doi.org/10.5281/zenodo.25114439},
   note   = {Working paper (Traditional Chinese first draft) and replication package, ETF Regime Lab}
 }
 ```

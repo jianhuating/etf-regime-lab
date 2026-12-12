@@ -26,6 +26,7 @@ keywords:
   - "transaction cost microstructure"
 # Zenodo requires a single SPDX string for `license`; dual license (MIT for code, CC-BY-4.0 for paper/docs) is documented in LICENSE.
 license: MIT
+doi: "10.5281/zenodo.25114439"
 repository-code: "https://github.com/jianhuating/etf-regime-lab"
 url: "https://github.com/jianhuating/etf-regime-lab"
 preferred-citation:
@@ -37,4 +38,5 @@ preferred-citation:
   title: "單一指數 ETF 之方向預測、波動持續性與波動率管理投資組合：台灣 0050 十年事前登錄實證與 2025–2026 凍結樣本外檢驗 (Directional Predictability, Volatility Persistence, and Volatility-Managed Portfolios in a Single Index ETF: Taiwan 0050, 2015–2026)"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.25114439"
   status: preprint

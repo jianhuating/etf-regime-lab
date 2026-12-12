@@ -24,9 +24,8 @@ keywords:
   - "Taiwan 0050 ETF"
   - "pre-registered hypothesis testing"
   - "transaction cost microstructure"
-license:
-  - MIT
-  - CC-BY-4.0
+# Zenodo requires a single SPDX string for `license`; dual license (MIT for code, CC-BY-4.0 for paper/docs) is documented in LICENSE.
+license: MIT
 repository-code: "https://github.com/jianhuating/etf-regime-lab"
 url: "https://github.com/jianhuating/etf-regime-lab"
 preferred-citation:

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code, methodology, or working paper in your research, please cite it as below."
+type: software
+title: "ETF Regime Lab: Pre-Registered Empirical Study of Taiwan 0050 Directional Predictability, Volatility Persistence, and Volatility-Managed Portfolios (2015–2026)"
+version: "1.0.0-zh-tw"
+date-released: "2026-12-12"
+authors:
+  - family-names: "Ting"
+    given-names: "Jian-Hua"
+    alias: "丁建華"
+    affiliation: "Independent Quantitative Research"
+abstract: >-
+  Replication code, pre-registered experimental protocols, architectural decision
+  records (ADR-000 to ADR-046), synthetic verification harness, and Traditional
+  Chinese working paper first draft examining directional regime predictability,
+  20-day volatility persistence, and unleveraged volatility-managed exposure
+  sizing for Taiwan 0050 ETF over 2015–2024 (development) and 2025–2026 (frozen
+  out-of-sample evaluation) under a Two-Tier Temporal Evidence Architecture.
+keywords:
+  - "market regime prediction"
+  - "volatility persistence"
+  - "volatility-managed portfolios"
+  - "point-in-time evidence architecture"
+  - "Taiwan 0050 ETF"
+  - "pre-registered hypothesis testing"
+  - "transaction cost microstructure"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/jianhuating/etf-regime-lab"
+url: "https://github.com/jianhuating/etf-regime-lab"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Ting"
+      given-names: "Jian-Hua"
+      affiliation: "Independent Quantitative Research"
+  title: "單一指數 ETF 之方向預測、波動持續性與波動率管理投資組合：台灣 0050 十年事前登錄實證與 2025–2026 凍結樣本外檢驗 (Directional Predictability, Volatility Persistence, and Volatility-Managed Portfolios in a Single Index ETF: Taiwan 0050, 2015–2026)"
+  year: 2026
+  month: 12
+  status: preprint

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="圖 1｜雙層時間點證據架構、事前登錄六輪檢定與凍結樣本外治理流程">
+<defs>
+<style>
+  .t-title { font: 700 16px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .t-sub { font: 400 11.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .t-panel { font: 700 12.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #1B365D; }
+  .t-axis { font: 400 10.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .t-label { font: 500 10px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .t-small { font: 400 9.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #64748B; }
+  .t-bold { font: 700 10.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .t-foot { font: 400 9.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #64748B; }
+</style>
+</defs>
+<rect width="960" height="540" fill="#FFFFFF"/>
+<text x="28" y="30" class="t-title">圖 1｜雙層時間點證據架構、事前登錄六輪檢定與凍結樣本外治理流程</text>
+<text x="28" y="49" class="t-sub">Tier 1 CRE（開發研究）與 Tier 2 Strict PIT（嚴格認證）隔離；R04–R07B 累計 0/29 與 R08-OOS（2025–2026）</text>
+<rect x="28" y="72" width="285" height="118" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+<text x="40" y="92" class="t-panel" style="fill:#1B365D;font-size:11.5px;">R04 Stage A 原始盤點（Strict PIT Q1–Q6）</text>
+<text x="40" y="110" class="t-small" style="fill:#0F172A;">• 免費歷史檔案缺 Q3 逐日上架時間與 Q4 更正帳本</text>
+<text x="40" y="125" class="t-small" style="fill:#0F172A;">• 新增 Strict PIT 觀察數 = 0</text>
+<text x="40" y="140" class="t-small" style="fill:#0F172A;">• 18 件 MOPS T3 股息公告具窄用途 PITA</text>
+<text x="40" y="155" class="t-small" style="fill:#0F172A;">• 原 dataset-admission-matrix.csv 凍結不變</text>
+<rect x="345" y="72" width="320" height="118" rx="6" fill="#EFF6FF" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="357" y="92" class="t-panel" style="fill:#2B6CB0;font-size:11.5px;">Tier 1：CRE 雙層契約（ADR-032）</text>
+<text x="357" y="110" class="t-small" style="fill:#0F172A;">• 機械驗收 CRE-1..CRE-7（零未還原跳空、零未知日）</text>
+<text x="357" y="125" class="t-small" style="fill:#0F172A;">• 主集合 0050-cre-long-2015-2024（2,364 日）</text>
+<text x="357" y="140" class="t-small" style="fill:#0F172A;">• 決策時鐘 DC1（台北 18:00）→ 次日 09:00 開盤代理</text>
+<text x="357" y="155" class="t-small" style="fill:#0F172A;">• 強制標註 CRE_DEVELOPMENT_ONLY（嚴禁自動升級）</text>
+<rect x="697" y="72" width="235" height="118" rx="6" fill="#FEF2F2" stroke="#C53030" stroke-width="1.5"/>
+<text x="709" y="92" class="t-panel" style="fill:#C53030;font-size:11.5px;">Tier 2：Strict PIT 與 E09 護欄</text>
+<text x="709" y="110" class="t-small" style="fill:#0F172A;">• 需 Q1–Q6 全過始得開啟</text>
+<text x="709" y="125" class="t-small" style="fill:#0F172A;">• 正式 E09 Holdout：</text>
+<text x="709" y="140" class="t-small" style="fill:#0F172A;">  LOCKED · UNTOUCHED</text>
+<text x="709" y="155" class="t-small" style="fill:#0F172A;">• 既有基準 Model-v0（m4b）不升級</text>
+<line x1="313" y1="131" x2="345" y2="131" stroke="#2B6CB0" stroke-width="1.6"/>
+<polygon points="345.0,131.0 338.0,135.0 338.0,127.0" fill="#2B6CB0"/>
+<line x1="665" y1="131" x2="697" y2="131" stroke="#C53030" stroke-width="1.6"/>
+<polygon points="697.0,131.0 690.0,135.0 690.0,127.0" fill="#C53030"/>
+<rect x="28" y="212" width="904" height="148" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="42" y="233" class="t-panel">開發期六輪事前登錄確認檢定（CRE_LONG_6F · 2015–2024 · Bonferroni 多重校正 · 累計 0 / 29 通過）</text>
+<rect x="40" y="246" width="138" height="100" rx="5" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="48" y="264" class="t-bold" style="fill:#2B6CB0;">R04 Stage B</text>
+<rect x="134" y="252" width="36" height="16" rx="3" fill="#2B6CB0"/>
+<text x="152" y="263.5" text-anchor="middle" class="t-small" style="fill:#FFFFFF;font-weight:700;">0 / 7</text>
+<text x="48" y="286" class="t-small" style="fill:#0F172A;">H20 報酬 OLS 負</text>
+<text x="48" y="302" class="t-small" style="fill:#0F172A;">VMX 點估 +0.0237</text>
+<text x="48" y="318" class="t-small" style="fill:#0F172A;">Bonf 跨零未過</text>
+<line x1="178" y1="296" x2="188" y2="296" stroke="#64748B" stroke-width="1.6"/>
+<polygon points="188.0,296.0 181.0,300.0 181.0,292.0" fill="#64748B"/>
+<rect x="188" y="246" width="138" height="100" rx="5" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="196" y="264" class="t-bold" style="fill:#2B6CB0;">R05 下行目標</text>
+<rect x="282" y="252" width="36" height="16" rx="3" fill="#2B6CB0"/>
+<text x="300" y="263.5" text-anchor="middle" class="t-small" style="fill:#FFFFFF;font-weight:700;">0 / 6</text>
+<text x="196" y="286" class="t-small" style="fill:#0F172A;">D1 H5 Brier 負</text>
+<text x="196" y="302" class="t-small" style="fill:#0F172A;">D2 半變異數 +0.029</text>
+<text x="196" y="318" class="t-small" style="fill:#0F172A;">Bonf 跨零未過</text>
+<line x1="326" y1="296" x2="336" y2="296" stroke="#64748B" stroke-width="1.6"/>
+<polygon points="336.0,296.0 329.0,300.0 329.0,292.0" fill="#64748B"/>
+<rect x="336" y="246" width="138" height="100" rx="5" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="344" y="264" class="t-bold" style="fill:#2B6CB0;">R06 Core</text>
+<rect x="430" y="252" width="36" height="16" rx="3" fill="#2B6CB0"/>
+<text x="448" y="263.5" text-anchor="middle" class="t-small" style="fill:#FFFFFF;font-weight:700;">0 / 4</text>
+<text x="344" y="286" class="t-small" style="fill:#0F172A;">本地 TAIEX 跨斷面</text>
+<text x="344" y="302" class="t-small" style="fill:#0F172A;">除息窗假象揭露</text>
+<text x="344" y="318" class="t-small" style="fill:#0F172A;">非除息日 −0.012</text>
+<line x1="474" y1="296" x2="484" y2="296" stroke="#64748B" stroke-width="1.6"/>
+<polygon points="484.0,296.0 477.0,300.0 477.0,292.0" fill="#64748B"/>
+<rect x="484" y="246" width="138" height="100" rx="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3"/>
+<text x="492" y="264" class="t-bold" style="fill:#0D9488;">R07A 內生重設</text>
+<rect x="578" y="252" width="36" height="16" rx="3" fill="#0D9488"/>
+<text x="596" y="263.5" text-anchor="middle" class="t-small" style="fill:#FFFFFF;font-weight:700;">0 / 4</text>
+<text x="492" y="286" class="t-small" style="fill:#0F172A;">QLIKE-GLM / RS</text>
+<text x="492" y="302" class="t-small" style="fill:#0F172A;">Softmax BEAR=0</text>
+<text x="492" y="318" class="t-small" style="fill:#0F172A;">波動持續性 6/6 正</text>
+<line x1="622" y1="296" x2="632" y2="296" stroke="#64748B" stroke-width="1.6"/>
+<polygon points="632.0,296.0 625.0,300.0 625.0,292.0" fill="#64748B"/>
+<rect x="632" y="246" width="138" height="100" rx="5" fill="#FFF5F5" stroke="#C53030" stroke-width="1.3"/>
+<text x="640" y="264" class="t-bold" style="fill:#C53030;">R06-B 外部因子</text>
+<rect x="726" y="252" width="36" height="16" rx="3" fill="#C53030"/>
+<text x="744" y="263.5" text-anchor="middle" class="t-small" style="fill:#FFFFFF;font-weight:700;">0 / 4</text>
+<text x="640" y="286" class="t-small" style="fill:#0F172A;">BFI82U &amp; TX/TXO</text>
+<text x="640" y="302" class="t-small" style="fill:#0F172A;">BEAR=0 · 10/10 負</text>
+<text x="640" y="318" class="t-small" style="fill:#0F172A;">觸發方向硬停損</text>
+<line x1="770" y1="296" x2="780" y2="296" stroke="#64748B" stroke-width="1.6"/>
+<polygon points="780.0,296.0 773.0,300.0 773.0,292.0" fill="#64748B"/>
+<rect x="780" y="246" width="138" height="100" rx="5" fill="#FFF5F5" stroke="#C53030" stroke-width="1.3"/>
+<text x="788" y="264" class="t-bold" style="fill:#C53030;">R07B 波動管理</text>
+<rect x="874" y="252" width="36" height="16" rx="3" fill="#C53030"/>
+<text x="892" y="263.5" text-anchor="middle" class="t-small" style="fill:#FFFFFF;font-weight:700;">0 / 4</text>
+<text x="788" y="286" class="t-small" style="fill:#0F172A;">5M 整張實戰帳本</text>
+<text x="788" y="302" class="t-small" style="fill:#0F172A;">2020勝 / 2022敗</text>
+<text x="788" y="318" class="t-small" style="fill:#0F172A;">觸發經濟硬停損</text>
+<rect x="28" y="382" width="442" height="112" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="40" y="402" class="t-panel" style="fill:#0D9488;font-size:11.5px;">R08-OOS · 2024 年底凍結模型之 2025–2026 真實樣本外檢驗（466 日）</text>
+<text x="40" y="420" class="t-small" style="fill:#0F172A;">• 含 2025-06-18「1 拆 4」分割、4/4 除息對帳；標記為已消耗 OOS 診斷</text>
+<text x="40" y="435" class="t-small" style="fill:#0F172A;">• Track V 強成立：2026 波動 36.1%，HAR/OHLC QLIKE +0.94..+1.07（IC +0.456）</text>
+<text x="40" y="450" class="t-small" style="fill:#0F172A;">• Track R 與 Model-v0 續敗：BEAR = 0/445；Model-v0 兩年虧 −15.27%</text>
+<text x="40" y="465" class="t-small" style="fill:#0F172A;">• 波動擇時：2026 +0.237 但 2025 V轉 −0.310 → 兩年合併 +0.039 (p=0.883)</text>
+<rect x="494" y="382" width="438" height="112" rx="6" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.5"/>
+<text x="506" y="402" class="t-panel" style="fill:#1B365D;font-size:11.5px;">ADR-045 正式結案處置與未來議程（2026-12-11）</text>
+<text x="506" y="420" class="t-small" style="fill:#0F172A;">• 正式結束單一 0050 主動方向預測與波動目標擇時開發週期</text>
+<text x="506" y="435" class="t-small" style="fill:#0F172A;">• 保留 QLIKE_HAR_OHLC_EXP / VMX 作為「非交易性危機風險監控雷達」</text>
+<text x="506" y="450" class="t-small" style="fill:#0F172A;">• 維持 Model-v0 不升級、正式 E09 Holdout 鎖定空白零消耗</text>
+<text x="506" y="465" class="t-small" style="fill:#0F172A;">• 未來若另起新案：依 FR-01 多檔 ETF 橫斷面面板突破單標的檢定力限制</text>
+<line x1="480" y1="360" x2="260" y2="382" stroke="#0D9488" stroke-width="1.6"/>
+<polygon points="260.0,382.0 266.6,377.3 267.4,385.3" fill="#0D9488"/>
+<line x1="470" y1="438" x2="494" y2="438" stroke="#1B365D" stroke-width="1.6"/>
+<polygon points="494.0,438.0 487.0,442.0 487.0,434.0" fill="#1B365D"/>
+<line x1="28" y1="508" x2="932" y2="508" stroke="#E2E8F0" stroke-width="1"/>
+<text x="28" y="526" class="t-foot">資料來源：ADR-032 至 ADR-045、R04–R07B 凍結確認輸出與 R08-OOS 樣本外產物（evidence_tier = CRE_DEVELOPMENT_ONLY）。</text>
+</svg>

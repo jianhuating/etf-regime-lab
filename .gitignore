@@ -16,3 +16,6 @@ runs/*/raw/
 .runtime/
 .output/
 .ruff_cache/
+# Compiled paper PDFs are published as GitHub Release assets rather than tracked in Git
+paper/**/*.pdf
+.licenses/

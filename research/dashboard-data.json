@@ -3,11 +3,11 @@
   "meta": {
     "project": "ETF Regime Lab",
     "subtitle": "0050 ETF 市場狀態預測、波動風險管理與研究進度儀表板",
-    "updated_at": "2026-12-11T22:55:00+08:00",
+    "updated_at": "2026-12-11T23:30:00+08:00",
     "branch": "research/r04-temporal-amendment",
     "base_commit": "31b525abec2095bed33289911af84c5f8dbcc9c1",
-    "active_phase": "單一 0050 主動擇時研究正式結案（ADR-045 · E09 鎖定未消耗）",
-    "active_adr": "ADR-045",
+    "active_phase": "單一 0050 實證研究正式結案 · 正體中文論文初稿已完成（ADR-046）",
+    "active_adr": "ADR-046",
     "evidence_tier": "CRE_DEVELOPMENT_ONLY",
     "strict_pit_new": 0,
     "incumbent_model": "Model-v0 (m4b-baseline · 5日±2%固定規則 — R07B −4.47% · 2026 −15.87%)",
@@ -15,7 +15,7 @@
     "e09_holdout_untouched": true,
     "r06b_authorized": true,
     "frozen_admission_matrix_sha256": "9ac58eb3c7bedaf39316660d48b90c8a2b76dcda9a766018a7b7a833c0994066",
-    "offline_tests_passing": 245,
+    "offline_tests_passing": 251,
     "update_command": "python3 -m scripts.render_dashboard"
   },
   "kpis": [
@@ -486,6 +486,11 @@
       "date": "2026-12-11",
       "step": "正式結案單一 0050 主動擇時研究並完成本地 Git 提交（ADR-045）",
       "note": "Owner 核准正式結案（R07B-CLOSE-C 與 R08-OOS 後最終收尾）並授權建立本地 Git commit（不 push）。保留 Model-v0 不升級、正式 E09 holdout 鎖定未消耗，僅保留波動風險引擎作非交易性預警雷達。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "正體中文學術工作論文初稿與確定性圖表稽核完成（ADR-046）",
+      "note": "完成 paper/zh-TW/manuscript.md、references.bib（29 篇已驗證引文）、6 張純標準庫向量 SVG 圖表、單檔可列印 manuscript.html 及自動化數值稽核（PAPER_AUDIT=PASS，通過 251 項離線測試）；工作區保留未提交待 Owner 審閱。"
     }
   ]
 }

@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="845" viewBox="0 0 960 845" role="img" aria-label="圖 2｜R04–R07B 全部 29 項事前登錄主確認比較之點估計與 Bonferroni 信賴區間（0 / 29 通過）">
+<defs>
+<style>
+  .t-title { font: 700 16px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .t-sub { font: 400 11.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .t-panel { font: 700 12.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #1B365D; }
+  .t-axis { font: 400 10.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+  .t-label { font: 500 10px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .t-small { font: 400 9.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #64748B; }
+  .t-bold { font: 700 10.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+  .t-foot { font: 400 9.5px 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif; fill: #64748B; }
+</style>
+</defs>
+<rect width="960" height="845" fill="#FFFFFF"/>
+<text x="28" y="30" class="t-title">圖 2｜R04–R07B 全部 29 項事前登錄主確認比較之點估計與 Bonferroni 信賴區間（0 / 29 通過）</text>
+<text x="28" y="49" class="t-sub">主評估集 CRE_LONG_6F（經濟域）；實線橫條為多重校正雙側區間，垂直虛線為零線與事前登錄最低通過門檻</text>
+<text x="28" y="84" class="t-panel">Panel A｜報酬 MSE Skill 與多類方向 Brier Skill（13 項 · 門檻 ≥ +0.02）</text>
+<rect x="315.0" y="103" width="445.0" height="240.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="333.5" y1="103" x2="333.5" y2="343.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="333.5" y="356.5" text-anchor="middle" class="t-small">-0.15</text>
+<line x1="426.2" y1="103" x2="426.2" y2="343.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="426.2" y="356.5" text-anchor="middle" class="t-small">-0.10</text>
+<line x1="519.0" y1="103" x2="519.0" y2="343.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="519.0" y="356.5" text-anchor="middle" class="t-small">-0.05</text>
+<line x1="611.7" y1="103" x2="611.7" y2="343.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="611.7" y="356.5" text-anchor="middle" class="t-small">+0.00</text>
+<line x1="704.4" y1="103" x2="704.4" y2="343.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="704.4" y="356.5" text-anchor="middle" class="t-small">+0.05</text>
+<line x1="611.7" y1="103" x2="611.7" y2="343.5" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="648.8" y1="103" x2="648.8" y2="343.5" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="651.8" y="99" class="t-small" style="fill:#0D9488;font-weight:700;">門檻 +0.02</text>
+<text x="34" y="115.75" class="t-label">P-R1 (RM5 vs RB1)</text>
+<line x1="603.5" y1="112.2" x2="614.1" y2="112.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="609.4" cy="112.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="115.75" class="t-small" style="fill:#0F172A;">-0.0012 [-0.004, +0.001] (1/6)</text>
+<rect x="315.0" y="121.5" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="134.25" class="t-label">P-R2 (RM20 vs RB1)</text>
+<line x1="567.0" y1="130.8" x2="632.0" y2="130.8" stroke="#D97706" stroke-width="2"/>
+<circle cx="598.2" cy="130.8" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="134.25" class="t-small" style="fill:#0F172A;">-0.0073 [-0.024, +0.011] (2/6)</text>
+<text x="34" y="152.75" class="t-label">P-R3 (RM60 vs RB1)</text>
+<line x1="488.1" y1="149.2" x2="673.3" y2="149.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="589.5" cy="149.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="152.75" class="t-small" style="fill:#0F172A;">-0.0119 [-0.067, +0.033] (2/6)</text>
+<rect x="315.0" y="158.5" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="171.25" class="t-label">P-R4 (RMX vs RM20)</text>
+<line x1="512.9" y1="167.8" x2="649.0" y2="167.8" stroke="#D97706" stroke-width="2"/>
+<circle cx="590.0" cy="167.8" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="171.25" class="t-small" style="fill:#0F172A;">-0.0117 [-0.053, +0.020] (0/6)</text>
+<text x="34" y="189.75" class="t-label">R5-D1 (LR_RV20 vs DB0)</text>
+<line x1="512.5" y1="186.2" x2="654.4" y2="186.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="600.8" cy="186.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="189.75" class="t-small" style="fill:#0F172A;">-0.0058 [-0.053, +0.023] (4/6)</text>
+<rect x="315.0" y="195.5" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="208.25" class="t-label">R5-D2 (LR_RVN20 vs LR_RV20)</text>
+<line x1="557.2" y1="204.8" x2="632.7" y2="204.8" stroke="#D97706" stroke-width="2"/>
+<circle cx="599.2" cy="204.8" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="208.25" class="t-small" style="fill:#0F172A;">-0.0067 [-0.029, +0.011] (4/6)</text>
+<text x="34" y="226.75" class="t-label">R5-D3 (LR_MULTI vs LR_RV20)</text>
+<line x1="344.9" y1="223.2" x2="704.0" y2="223.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="561.0" cy="223.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="226.75" class="t-small" style="fill:#0F172A;">-0.0274 [-0.144, +0.050] (3/6)</text>
+<rect x="315.0" y="232.5" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="245.25" class="t-label">R6-R1 (RET_RS20 vs RB1)</text>
+<line x1="602.8" y1="241.8" x2="618.3" y2="241.8" stroke="#D97706" stroke-width="2"/>
+<circle cx="610.7" cy="241.8" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="245.25" class="t-small" style="fill:#0F172A;">-0.0005 [-0.005, +0.004] (2/6)</text>
+<text x="34" y="263.75" class="t-label">R6-R2 (RET_TAIEX_3F vs RB1)</text>
+<line x1="571.4" y1="260.2" x2="633.2" y2="260.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="603.3" cy="260.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="263.75" class="t-small" style="fill:#0F172A;">-0.0045 [-0.022, +0.012] (4/6)</text>
+<rect x="315.0" y="269.5" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="282.25" class="t-label">R7-R1 (REGIME_SOFTMAX_EXP vs RB_FREQ)</text>
+<line x1="578.4" y1="278.8" x2="625.0" y2="278.8" stroke="#D97706" stroke-width="2"/>
+<circle cx="600.8" cy="278.8" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="282.25" class="t-small" style="fill:#0F172A;">-0.0059 [-0.018, +0.007] (1/6)</text>
+<text x="34" y="300.75" class="t-label">R7-R2 (REGIME_SOFTMAX_DECAY vs RB_FREQ_DECAY)</text>
+<line x1="561.5" y1="297.2" x2="613.4" y2="297.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="587.0" cy="297.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="300.75" class="t-small" style="fill:#0F172A;">-0.0133 [-0.027, +0.001] (1/6)</text>
+<rect x="315.0" y="306.5" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="319.25" class="t-label">R6B-R1 (REGIME_FLOW vs RB_FREQ)</text>
+<line x1="560.0" y1="315.8" x2="606.8" y2="315.8" stroke="#C53030" stroke-width="2"/>
+<circle cx="582.8" cy="315.8" r="3.6" fill="#C53030" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="319.25" class="t-small" style="fill:#0F172A;">-0.0156 [-0.028, -0.003] (1/6)</text>
+<text x="34" y="337.75" class="t-label">R6B-R2 (REGIME_DERIV vs RB_FREQ)</text>
+<line x1="588.9" y1="334.2" x2="616.7" y2="334.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="602.3" cy="334.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="337.75" class="t-small" style="fill:#0F172A;">-0.0051 [-0.012, +0.003] (2/6)</text>
+<text x="28" y="380.5" class="t-panel">Panel B｜變異數與下側半變異數 QLIKE 改善（12 項 · 門檻 ≥ +0.01；R5-S1/S2 越界以箭頭截斷標示）</text>
+<rect x="315.0" y="399.5" width="445.0" height="222.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="315.0" y1="399.5" x2="315.0" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="315.0" y="634.5" text-anchor="middle" class="t-small">-0.20</text>
+<line x1="389.2" y1="399.5" x2="389.2" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="389.2" y="634.5" text-anchor="middle" class="t-small">-0.10</text>
+<line x1="463.3" y1="399.5" x2="463.3" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="463.3" y="634.5" text-anchor="middle" class="t-small">+0.00</text>
+<line x1="537.5" y1="399.5" x2="537.5" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="537.5" y="634.5" text-anchor="middle" class="t-small">+0.10</text>
+<line x1="611.7" y1="399.5" x2="611.7" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="611.7" y="634.5" text-anchor="middle" class="t-small">+0.20</text>
+<line x1="685.8" y1="399.5" x2="685.8" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="685.8" y="634.5" text-anchor="middle" class="t-small">+0.30</text>
+<line x1="760.0" y1="399.5" x2="760.0" y2="621.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="760.0" y="634.5" text-anchor="middle" class="t-small">+0.40</text>
+<line x1="463.3" y1="399.5" x2="463.3" y2="621.5" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="470.8" y1="399.5" x2="470.8" y2="621.5" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="473.8" y="395.5" class="t-small" style="fill:#0D9488;font-weight:700;">門檻 +0.01</text>
+<text x="34" y="412.25" class="t-label">P-V1 (VB20 vs VB0)</text>
+<line x1="387.4" y1="408.8" x2="738.8" y2="408.8" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="543.3" cy="408.8" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="412.25" class="t-small" style="fill:#0F172A;">+0.1078 [-0.102, +0.371] (4/6)</text>
+<rect x="315.0" y="418.0" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="430.75" class="t-label">P-V2 (VM20 vs VB20)</text>
+<line x1="334.6" y1="427.2" x2="556.0" y2="427.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="453.2" cy="427.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="430.75" class="t-small" style="fill:#0F172A;">-0.0136 [-0.174, +0.125] (2/6)</text>
+<text x="34" y="449.25" class="t-label">P-V3 (VMX vs VM20)</text>
+<line x1="457.9" y1="445.8" x2="511.8" y2="445.8" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="480.9" cy="445.8" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="449.25" class="t-small" style="fill:#0F172A;">+0.0237 [-0.007, +0.065] (5/6)</text>
+<rect x="315.0" y="455.0" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="467.75" class="t-label">R5-S1 (SB_RVN20 vs SB0)</text>
+<line x1="315.0" y1="464.2" x2="525.1" y2="464.2" stroke="#D97706" stroke-width="2"/>
+<polygon points="315.0,464.2 321.0,460.8 321.0,467.8" fill="#D97706"/>
+<text x="768.0" y="467.75" class="t-small" style="fill:#0F172A;">-0.3485 [-0.804, +0.083] (2/6)</text>
+<text x="34" y="486.25" class="t-label">R5-S2 (SM_RVN20 vs SB_RVN20)</text>
+<line x1="452.6" y1="482.8" x2="760.0" y2="482.8" stroke="#2B6CB0" stroke-width="2"/>
+<polygon points="760.0,482.8 754.0,479.2 754.0,486.2" fill="#2B6CB0"/>
+<circle cx="752.1" cy="482.8" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="486.25" class="t-small" style="fill:#0F172A;">+0.3894 [-0.014, +0.816] (4/6)</text>
+<rect x="315.0" y="492.0" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="504.75" class="t-label">R5-S3 (SM_MULTI vs SM_RVN20)</text>
+<line x1="459.0" y1="501.2" x2="521.5" y2="501.2" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="484.9" cy="501.2" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="504.75" class="t-small" style="fill:#0F172A;">+0.0290 [-0.006, +0.078] (5/6)</text>
+<text x="34" y="523.25" class="t-label">R6-V1 (VMX+TAIEX_3F vs VMX)</text>
+<line x1="450.7" y1="519.8" x2="487.2" y2="519.8" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="468.1" cy="519.8" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="523.25" class="t-small" style="fill:#0F172A;">+0.0065 [-0.017, +0.032] (4/6)</text>
+<rect x="315.0" y="529.0" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="541.75" class="t-label">R6-S1 (SM_MULTI+TAIEX_3F vs SM_MULTI)</text>
+<line x1="450.4" y1="538.2" x2="544.4" y2="538.2" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="492.0" cy="538.2" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="541.75" class="t-small" style="fill:#0F172A;">+0.0387 [-0.017, +0.109] (4/6)</text>
+<text x="34" y="560.25" class="t-label">R7-V1 (QLIKE_HAR_CC vs VMX)</text>
+<line x1="410.1" y1="556.8" x2="496.3" y2="556.8" stroke="#D97706" stroke-width="2"/>
+<circle cx="457.5" cy="556.8" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="560.25" class="t-small" style="fill:#0F172A;">-0.0079 [-0.072, +0.044] (4/6)</text>
+<rect x="315.0" y="566.0" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="578.75" class="t-label">R7-V2 (QLIKE_HAR_RS_DECAY vs QLIKE_HAR_CC)</text>
+<line x1="402.7" y1="575.2" x2="480.5" y2="575.2" stroke="#D97706" stroke-width="2"/>
+<circle cx="445.3" cy="575.2" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="578.75" class="t-small" style="fill:#0F172A;">-0.0243 [-0.082, +0.023] (3/6)</text>
+<text x="34" y="597.25" class="t-label">R6B-V1 (QLIKE_HAR_CC+IV vs QLIKE_HAR_CC)</text>
+<line x1="447.5" y1="593.8" x2="590.1" y2="593.8" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="502.9" cy="593.8" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="597.25" class="t-small" style="fill:#0F172A;">+0.0534 [-0.021, +0.171] (5/6)</text>
+<rect x="315.0" y="603.0" width="445.0" height="18.5" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="615.75" class="t-label">R6B-V2 (VMX+IV_SQ vs VMX)</text>
+<line x1="450.8" y1="612.2" x2="546.5" y2="612.2" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="489.5" cy="612.2" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="615.75" class="t-small" style="fill:#0F172A;">+0.0353 [-0.017, +0.112] (5/6)</text>
+<text x="28" y="658.5" class="t-panel">Panel C｜波動目標經濟組合 ΔSharpe（4 項 · TW_BOARDLOT_5M base 1× · 門檻 ≥ +0.05）</text>
+<rect x="315.0" y="677.5" width="445.0" height="88.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="359.5" y1="677.5" x2="359.5" y2="765.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="359.5" y="778.5" text-anchor="middle" class="t-small">-0.20</text>
+<line x1="448.5" y1="677.5" x2="448.5" y2="765.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="448.5" y="778.5" text-anchor="middle" class="t-small">-0.10</text>
+<line x1="537.5" y1="677.5" x2="537.5" y2="765.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="537.5" y="778.5" text-anchor="middle" class="t-small">+0.00</text>
+<line x1="626.5" y1="677.5" x2="626.5" y2="765.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="626.5" y="778.5" text-anchor="middle" class="t-small">+0.10</text>
+<line x1="715.5" y1="677.5" x2="715.5" y2="765.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="715.5" y="778.5" text-anchor="middle" class="t-small">+0.20</text>
+<line x1="537.5" y1="677.5" x2="537.5" y2="765.5" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="582.0" y1="677.5" x2="582.0" y2="765.5" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="585.0" y="673.5" class="t-small" style="fill:#0D9488;font-weight:700;">門檻 +0.05</text>
+<text x="34" y="692.0" class="t-label">R7B-V1 (VT_VMX vs B1)</text>
+<line x1="385.1" y1="688.5" x2="617.9" y2="688.5" stroke="#D97706" stroke-width="2"/>
+<circle cx="512.5" cy="688.5" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="692.0" class="t-small" style="fill:#0F172A;">-0.0281 [-0.171, +0.090] (3/6yr · p=0.591)</text>
+<rect x="315.0" y="699.5" width="445.0" height="22.0" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="714.0" class="t-label">R7B-V2 (VT_QLIKE_CC vs B1)</text>
+<line x1="437.9" y1="710.5" x2="650.4" y2="710.5" stroke="#D97706" stroke-width="2"/>
+<circle cx="533.8" cy="710.5" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="714.0" class="t-small" style="fill:#0F172A;">-0.0042 [-0.112, +0.127] (3/4yr · p=0.936)</text>
+<text x="34" y="736.0" class="t-label">R7B-V3 (VT_QLIKE_CC_IV vs B1)</text>
+<line x1="380.4" y1="732.5" x2="681.6" y2="732.5" stroke="#D97706" stroke-width="2"/>
+<circle cx="526.8" cy="732.5" r="3.6" fill="#D97706" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="736.0" class="t-small" style="fill:#0F172A;">-0.0120 [-0.177, +0.162] (2/5yr · p=0.883)</text>
+<rect x="315.0" y="743.5" width="445.0" height="22.0" fill="#FFFFFF" opacity="0.55"/>
+<text x="34" y="758.0" class="t-label">R7B-V4 (VT_VMX_IV vs B1)</text>
+<line x1="404.1" y1="754.5" x2="706.8" y2="754.5" stroke="#2B6CB0" stroke-width="2"/>
+<circle cx="554.9" cy="754.5" r="3.6" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="768.0" y="758.0" class="t-small" style="fill:#0F172A;">+0.0196 [-0.150, +0.190] (2/5yr · p=0.811)</text>
+<line x1="28" y1="813" x2="932" y2="813" stroke="#E2E8F0" stroke-width="1"/>
+<text x="28" y="831" class="t-foot">資料來源：.output/r04-stage-b-freeze 至 r07b-freeze 之 primary-comparisons.csv。所有 29 項比較均未能使 Bonferroni 下界高於 0。</text>
+</svg>

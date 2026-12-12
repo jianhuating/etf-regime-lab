@@ -752,12 +752,12 @@ footer.foot .wrap {
       </div>
     </div>
     <div class="hero-meta">
-      <span>更新時間：<code>2026-12-11T22:55:00+08:00</code></span>
+      <span>更新時間：<code>2026-12-11T23:30:00+08:00</code></span>
       <span>分支：<code>research/r04-temporal-amendment</code></span>
-      <span>有效決議：<code>ADR-045</code></span>
+      <span>有效決議：<code>ADR-046</code></span>
       <span>保留基準：<code>Model-v0 (m4b-baseline · 5日±2%固定規則 — R07B −4.47% · 2026 −15.87%)</code></span>
-      <span>離線測試：<code>245 passed</code></span>
-      <span>快照雜湊：<code>5806f4692450</code></span>
+      <span>離線測試：<code>251 passed</code></span>
+      <span>快照雜湊：<code>46d192d1294f</code></span>
     </div>
   </div>
 </header>
@@ -784,7 +784,7 @@ footer.foot .wrap {
         <section class="section-card">
           <div class="section-head">
             <h2>研究目標與策略方向（Goal &amp; Direction）</h2>
-            <p class="section-note">目前階段：單一 0050 主動擇時研究正式結案（ADR-045 · E09 鎖定未消耗）</p>
+            <p class="section-note">目前階段：單一 0050 實證研究正式結案 · 正體中文論文初稿已完成（ADR-046）</p>
           </div>
           <div class="two-col">
             <div class="info-box">
@@ -970,7 +970,8 @@ footer.foot .wrap {
             <p class="section-note">重繪指令：<code>python3 -m scripts.render_dashboard</code></p>
           </div>
           <ol class="log-list">
-            <li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>正式結案單一 0050 主動擇時研究並完成本地 Git 提交（ADR-045）</strong><p>Owner 核准正式結案（R07B-CLOSE-C 與 R08-OOS 後最終收尾）並授權建立本地 Git commit（不 push）。保留 Model-v0 不升級、正式 E09 holdout 鎖定未消耗，僅保留波動風險引擎作非交易性預警雷達。</p></div></li>
+            <li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>正體中文學術工作論文初稿與確定性圖表稽核完成（ADR-046）</strong><p>完成 paper/zh-TW/manuscript.md、references.bib（29 篇已驗證引文）、6 張純標準庫向量 SVG 圖表、單檔可列印 manuscript.html 及自動化數值稽核（PAPER_AUDIT=PASS，通過 251 項離線測試）；工作區保留未提交待 Owner 審閱。</p></div></li>
+<li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>正式結案單一 0050 主動擇時研究並完成本地 Git 提交（ADR-045）</strong><p>Owner 核准正式結案（R07B-CLOSE-C 與 R08-OOS 後最終收尾）並授權建立本地 Git commit（不 push）。保留 Model-v0 不升級、正式 E09 holdout 鎖定未消耗，僅保留波動風險引擎作非交易性預警雷達。</p></div></li>
 <li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R08-OOS · 2024 年底凍結模型於 2025–2026 真實樣本外檢驗（ADR-044）</strong><p>抓取封存 TWSE 466 日＋FinMind 4/4 配息與 2025-06-18 1 拆 4 分割（57/57 SHA256SUMS OK），245 測試與無匯入稽核 Checks 2–6/workspace Check 1 PASS。2026 波動預測大勝 VB0 (+1.074 QLIKE)，惟方向 BEAR=0/445、Model-v0 2026 −15.87%、VT_VMX 2026 +0.237 (p=0.40) 但 2025 −0.310，兩年合併 +0.039 (p=0.883) 仍不敵靜態配置。</p></div></li>
 <li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R07B 波動管理經濟驗證、獨立無匯入稽核 PASS 與經濟硬停損判定（ADR-043）</strong><p>零新下載完成 5M 台灣原生整張 6 年連續帳本（1,458 日）、235 測試、check_e10、7 檔雙重播位元一致與獨立無匯入稽核 PASS。主確認 0/4（累計 0/29）觸發硬停損（2022 緩跌與費稅使 6 年 MaxDD 全遜靜態基準，B1_NO_REINV 全面勝出，Model-v0 法定費率 6 年虧 −4.47%）。</p></div></li>
 <li class="log-item"><time class="log-date">2026-12-11</time><div class="log-content"><strong>R06-B 外部封存、純離線驗證、獨立無匯入稽核 PASS 與正式結案（ADR-041 / ADR-042）</strong><p>階段一封存 77 檔（0 TWD / 0 口誤差）；階段二通過 222 測試與無匯入稽核 PASS。主確認 0/4 觸發方向硬停損，Owner 裁定 R06B-CLOSE-A 永久結束單一 0050 方向搜尋並授權 R07B。</p></div></li>
@@ -988,7 +989,7 @@ footer.foot .wrap {
 <footer class="foot">
   <div class="wrap">
     <span>原准入矩陣 SHA-256（未變動）：<code>9ac58eb3c7bedaf39316660d48b90c8a2b76dcda9a766018a7b7a833c0994066</code></span>
-    <span>基底提交：<code>31b525abec20</code> · 資料快照 SHA-256：<code>5806f46924503e264c2bf8e56f69a6e6e18d0b9cac014c4d7b63745a34452c5f</code></span>
+    <span>基底提交：<code>31b525abec20</code> · 資料快照 SHA-256：<code>46d192d1294f19d3ca66b73c7cd5b8dae166be18886c86dab01ef356afa12a6c</code></span>
   </div>
 </footer>
 
@@ -998,11 +999,11 @@ footer.foot .wrap {
   "meta": {
     "project": "ETF Regime Lab",
     "subtitle": "0050 ETF 市場狀態預測、波動風險管理與研究進度儀表板",
-    "updated_at": "2026-12-11T22:55:00+08:00",
+    "updated_at": "2026-12-11T23:30:00+08:00",
     "branch": "research/r04-temporal-amendment",
     "base_commit": "31b525abec2095bed33289911af84c5f8dbcc9c1",
-    "active_phase": "單一 0050 主動擇時研究正式結案（ADR-045 · E09 鎖定未消耗）",
-    "active_adr": "ADR-045",
+    "active_phase": "單一 0050 實證研究正式結案 · 正體中文論文初稿已完成（ADR-046）",
+    "active_adr": "ADR-046",
     "evidence_tier": "CRE_DEVELOPMENT_ONLY",
     "strict_pit_new": 0,
     "incumbent_model": "Model-v0 (m4b-baseline · 5日±2%固定規則 — R07B −4.47% · 2026 −15.87%)",
@@ -1010,7 +1011,7 @@ footer.foot .wrap {
     "e09_holdout_untouched": true,
     "r06b_authorized": true,
     "frozen_admission_matrix_sha256": "9ac58eb3c7bedaf39316660d48b90c8a2b76dcda9a766018a7b7a833c0994066",
-    "offline_tests_passing": 245,
+    "offline_tests_passing": 251,
     "update_command": "python3 -m scripts.render_dashboard"
   },
   "kpis": [
@@ -1481,6 +1482,11 @@ footer.foot .wrap {
       "date": "2026-12-11",
       "step": "正式結案單一 0050 主動擇時研究並完成本地 Git 提交（ADR-045）",
       "note": "Owner 核准正式結案（R07B-CLOSE-C 與 R08-OOS 後最終收尾）並授權建立本地 Git commit（不 push）。保留 Model-v0 不升級、正式 E09 holdout 鎖定未消耗，僅保留波動風險引擎作非交易性預警雷達。"
+    },
+    {
+      "date": "2026-12-11",
+      "step": "正體中文學術工作論文初稿與確定性圖表稽核完成（ADR-046）",
+      "note": "完成 paper/zh-TW/manuscript.md、references.bib（29 篇已驗證引文）、6 張純標準庫向量 SVG 圖表、單檔可列印 manuscript.html 及自動化數值稽核（PAPER_AUDIT=PASS，通過 251 項離線測試）；工作區保留未提交待 Owner 審閱。"
     }
   ]
 }

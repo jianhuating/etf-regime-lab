@@ -221,3 +221,7 @@ Owner 核准 **`OOS-A` + `MOD-A` + `WIN-A` + `CAP-A`**（[ADR-044](decisions/ADR
 ## 單一 `0050` 主動擇時研究正式結案（ADR-045） · 2026-12-11（台北）
 
 Owner 核准依建議正式結案（[ADR-045](decisions/ADR-045.md) · `R07B-CLOSE-C` 與 `R08-OOS` 後收尾）並授權建立本地 Git commit（不執行 `git push`）。正式結束單一 `0050` 日頻方向預測與波動目標擇時開發週期（R04–R07B 累計 `0/29`，`2025–2026` OOS 標記已消耗）；僅保留 `QLIKE_HAR_OHLC_EXP`／`VMX` 作為非交易性風險預警儀表。維持 `Model-v0` 不升級、原 `dataset-admission-matrix.csv` 不變、新增 Strict PIT `0`、受保護 `main`（`31b525a`）不動、正式 `E09` holdout 維持鎖定空白未消耗。未來若有需求，另案依 `FR-01` 多檔 ETF 橫斷面面板啟動新研究。
+
+## 正式研究論文初稿（正體中文，ADR-046） · 2026-12-11（台北）
+
+依 Owner `/grill-me` 核准（[ADR-046](decisions/ADR-046.md)），完成正體中文學術實證工作論文第一版初稿（[paper/zh-TW/manuscript.md](paper/zh-TW/manuscript.md)、[paper/zh-TW/references.bib](paper/zh-TW/references.bib)、6 張純標準庫確定性向量 SVG 圖表於 `paper/zh-TW/figures/`、單檔可列印排版 [paper/zh-TW/manuscript.html](paper/zh-TW/manuscript.html) 與 26 頁 A4 成稿 [paper/zh-TW/manuscript.pdf](paper/zh-TW/manuscript.pdf)），並建立 [scripts/build_paper_assets.py](scripts/build_paper_assets.py) 與 [tests/test_paper_assets.py](tests/test_paper_assets.py) 執行引文閉合、HTML 無洩漏與凍結產物數值自動化稽核。既有凍結研究腳本、原准入矩陣、`Model-v0`、受保護 `main` 與正式 `E09` holdout 維持零變動；保留工作區未提交，待 Owner 審閱後決定 Git commit 與英文版本轉譯時機。
